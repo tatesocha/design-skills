@@ -1,0 +1,22 @@
+[
+  {
+    "file": "vendor/apple-design/skills/apple-design/references/hig/liquid-glass.md",
+    "target": "*.md*",
+    "why": "Links to Apple's HIG pages, which are Apple's text and left out of this public copy; scripts/pull-hig.mjs writes them locally (vendor/apple-design/PROVENANCE.md)."
+  },
+  {
+    "file": "vendor/marketingskills/tools/PARTNERS.md",
+    "target": "../*",
+    "why": "Upstream maintainer files (CONTRIBUTING.md, partners.json, evals, scripts) that the skills never read and this copy doesn't carry."
+  },
+  {
+    "file": "vendor/marketingskills/tools/REGISTRY.md",
+    "target": "../CONTRIBUTING.md*",
+    "why": "Upstream contributor guide, not carried."
+  },
+  {
+    "file": "vendor/marketingskills/skills/site-architecture/SKILL.md",
+    "target": "/features/analytics",
+    "why": "An example link inside a table about internal linking, not a file."
+  }
+]

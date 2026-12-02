@@ -1,23 +1,43 @@
 # Working in design-skills
 
-## Working in this copy
+A public marketplace of design, marketing and content skills for Claude Code, Codex and any agent that reads
+`SKILL.md`. People arrive looking for one skill, so the READMEs come first and links must never break.
 
-This repository is Tate Socha's copy of Charles Liu's [charles-skills](https://github.com/LemonFace0309/charles-skills),
-pinned and explained in `UPSTREAM.md`. The rest of this file is Charles' own guide, kept so agents follow his
-conventions; where it names Charles' Macs, his ManyChat short links or "only when Charles asks", read it as describing
-upstream, not this copy.
+## Where things go
 
-- Keep the skills as Charles wrote them. Fix a skill upstream-first in spirit: change one here only when Tate asks, and
-  note the change in `UPSTREAM.md` so the next sync keeps it.
-- Never rename a skill or drop the `charles-` prefix: the names are how installs, the marketplace and his credit find
-  them.
-- Keep `LICENSE`, the CC BY credit in `charles-unslop`, every `OFL-*`/`LICENSE-*` file beside its font and every
-  `NOTICE.md`. `tests/test_copy.py` fails if one goes missing.
-- Install lines name `tatesocha/design-skills` (`scripts/skills.mjs` `REPO`); `scripts/check.mjs` fails one that doesn't.
-- The repository is public. Never commit a `.glb` or other AI-generated model: the three upstream models were left
-  out for licence reasons (`UPSTREAM.md`), and `tests/test_copy.py` fails if one comes back.
+- `skills/<shelf>/<name>/`: the 21 core skills on four shelves (`design`, `drops`, `editing`, `qol`). Each has
+  `SKILL.md` for the agent, `README.md` for people, `examples/` for pictures, and `references/`, `scripts/` or `kit/` for
+  the rest. The folder name is the `name` in `SKILL.md`. Each shelf has a README listing its skills by when to use them.
+- `vendor/<source>/`: collections copied from other repositories, each with its `LICENSE` (and `NOTICE.md` where the
+  source has one) and a `PROVENANCE.md` naming the source commit. Change them only by copying a newer upstream commit;
+  fixes belong upstream.
+- `.claude-plugin/marketplace.json`: one plugin per shelf plus one per vendored collection (`source` is its folder).
+- `UPSTREAM.md` and `NOTICE.md`: where everything comes from and its licence. Keep both current.
 
-Before you hand back a change, run all three and quote the results:
+## Licences (hard rules)
+
+- Never delete or edit a `LICENSE`, `NOTICE.md`, `OFL-*`/`LICENSE-*` font licence, the CC BY credit in
+  `skills/design/unslop/SKILL.md`, or a `PROVENANCE.md`. `tests/test_copy.py` fails if one goes missing or changes.
+- Never commit Apple's HIG pages (`vendor/apple-design/.../references/hig/*.md` other than `liquid-glass.md` and
+  `README.md`), or any `.glb` or other AI-generated model. Both are left out for licence reasons (`UPSTREAM.md`).
+- Don't describe the copied skills as written here. The README's Credits section and `NOTICE.md` say whose they are.
+
+## Adding or changing a skill
+
+- New skill: copy `templates/skill/` to `skills/<shelf>/<name>/`, drop `.template` from its two file names, and add it
+  to its shelf README, the root README and the marketplace.
+- Renaming a skill breaks every install that uses the old name. Only do it when Tate asks.
+- The description is what an agent reads before loading a skill, and every installed skill shares one listing. Write
+  it in the third person and under 400 characters: what it makes or fixes, when to use it in the words people type,
+  and the sibling it hands off to. `scripts/check.mjs` fails one over 500 characters on the design, editing and qol
+  shelves.
+- Every skill on design, editing and qol has `evals/` (two `trigger-*`, one `no-trigger-*`, one `outcome-*`). After
+  changing a description or a rule, run `node scripts/eval.mjs <skill>` from a terminal signed in to Claude Code.
+- `scripts/copies.json` lists files that must stay identical copies of one source; change the source and copy it across.
+
+## Before you hand back a change
+
+Run all three and quote the results:
 
 ```bash
 node scripts/check.mjs
@@ -25,78 +45,5 @@ python3 -I scripts/check_links.py
 python3 -m unittest discover -s tests -t . -v
 ```
 
-Run `claude plugin validate .` after touching `.claude-plugin/` or `skills/`, and `node scripts/upstream-status.mjs`
-before a sync.
-
----
-
-
-Charles' public skills for Claude Code, Codex and any agent that reads `SKILL.md`. Most visitors arrive from an
-Instagram DM on their phone, looking for one skill, so the READMEs come first and the links must never break.
-
-## Where things go
-
-- A skill is `skills/<shelf>/charles-<name>/`: `SKILL.md` for the agent, `README.md` for people, `examples/` for the
-  pictures and clips the README shows, and `references/`, `scripts/` or `kit/` for the rest. The folder name is the
-  `name` in `SKILL.md`.
-- The shelves: `design` (UI craft he uses on his own apps), `editing` (his reel pipeline), `qol` (small everyday
-  helpers) and `drops` (specialist skills that each go deep on one craft; each launched with a reel). Each shelf has a
-  README listing its skills by when to use them. Describe drops by what they do for people.
-- This repo is the only copy of these skills. Charles' computers link the design, editing and qol shelves into
-  `~/.claude/skills` and `~/.agents/skills` (`scripts/link-skills.sh design editing qol`), never drops (Charles, 20
-  Nov 2026). claude-editing keeps no copies or links of these skills (Charles, 20 Nov 2026), so an edit made from any
-  session lands in this repo: commit and push it from here. claude-editing's tools run some kits straight from this
-  clone, at `../charles-skills/skills/<shelf>/<name>/`.
-- Each of Charles' Macs (his laptop and the Mac mini) keeps its clone current by itself. `scripts/install-auto-update.sh`,
-  run once per Mac, has launchd run `scripts/auto-update.sh` hourly and at login (fast-forward to origin/main, then
-  relink design, editing and qol), and adds a SessionStart hook that warns in every Claude Code session once the pull
-  has been stuck for 3 hours. It never commits, stashes or discards anyone's work, so an uncommitted edit that clashes
-  with new commits stops every update on that Mac until someone commits it: one did for five days in Nov 2026. Commit
-  and push your own changes as soon as they work, and never leave this clone on another branch.
-
-## Adding, moving or renaming a skill
-
-- New skill: copy `templates/skill/` to `skills/<shelf>/charles-<name>/` and drop `.template` from its two file names
-  (they carry it so installers don't mistake the template for a skill). Write the README in the template's order (real
-  output under the title, one sentence, the install line, then the rest), and add the skill to its shelf README, the
-  root README and
-  `.claude-plugin/marketplace.json`. Then run `scripts/link-skills.sh design editing qol` so this computer's agents load it (a new drop stays unlinked).
-- Moving a skill to another shelf: `git mv` it, update the two shelf READMEs, the root README and `marketplace.json`,
-  and rerun `scripts/link-skills.sh design editing qol`. Installs and short links find skills by name, but claude-editing's tools
-  reach some kits by shelf: update its paths in the same change (`git grep skills/<old-shelf>/<name>` there).
-- Renaming a skill breaks every install and every link that uses the old name. Only do it when Charles asks, and then
-  add the old name to `site/links.json` so the short link keeps working.
-
-## Writing a skill
-
-- The description is what an agent reads before it decides to load a skill, and every installed skill shares one
-  listing, cut to fit a budget: 1% of the context by default, 2% on Charles' Macs, where over 100 skills share it.
-  Past the budget, the least-used skills lose their descriptions and stop loading on their own. Write it in the third
-  person and under 400 characters: what it makes or fixes, when to use it in the words people type, and the sibling
-  it hands off to. `scripts/check.mjs` fails one over 500 characters or written with "I" or "my".
-- Every skill on design, editing and qol has `evals/`: two `trigger-*` cases that must load it, a `no-trigger-*` near
-  miss that must not, and an `outcome-*` case with a known answer (`templates/skill/evals/` shows the shapes). After
-  changing a description or a rule, run `node scripts/eval.mjs <skill>` and `node scripts/eval.mjs <skill> outcomes`
-  from a terminal signed in to Claude Code. Known answers live only in `graders/`, never where the skill reads.
-- A skill works in any folder. A path into claude-editing (tools/reelkit, formats/, videos/, assets/music/) is "when
-  present", with a fallback, and `compatibility:` in the frontmatter says what the skill needs beyond the agent.
-- `scripts/copies.json` lists files that are copies of one source: the editing skills' `reel-spec.json`, which
-  charles-claude-editing owns, and charles-polish's capture scripts, which come from charles-unreasonable-craft.
-  Change the source, copy it across, and the check confirms they match.
-
-## Links
-
-- ManyChat's "Get the skill" buttons point at short links, `https://lemonface0309.github.io/charles-skills/<keyword>/`,
-  never at a GitHub folder. `site/links.json` maps each comment keyword to a skill name; add one when a reel gets a new
-  keyword. `site/README.md` explains the rest.
-
-## Before you commit
-
-- Run `node scripts/check.mjs`. GitHub runs it on every push, and it fails on a broken link, a missing install line, a
-  `SKILL.md` name that doesn't match its folder, frontmatter `npx skills` can't parse (it skips that skill), or a skill
-  missing from a README or the plugin list. On design, editing and qol it also fails on a long or first-person
-  description, a copy that differs from its source, a reference over 100 lines with no contents line, a skill path
-  with no shelf, and a skill without its evals.
-- Write READMEs the way the existing ones read: first person, plain words, short sentences, real examples. A README
-  carrying `<!-- text-only -->` under its title is one Charles decided needs no picture; leave it that way.
-- Several sessions can share a checkout. Stage only your own paths and commit right away.
+Run `claude plugin validate .` after touching `.claude-plugin/`, `skills/` or `vendor/`, and
+`node scripts/upstream-status.mjs` before pulling in upstream changes.

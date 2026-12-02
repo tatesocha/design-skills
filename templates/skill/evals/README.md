@@ -3,8 +3,8 @@
 Rename these three cases for the new skill, then run them from the repository root:
 
 ```bash
-node scripts/eval.mjs charles-NAME             # the trigger cases
-node scripts/eval.mjs charles-NAME outcomes    # the outcome cases, against a run without the skill
+node scripts/eval.mjs NAME             # the trigger cases
+node scripts/eval.mjs NAME outcomes    # the outcome cases, against a run without the skill
 ```
 
 - `trigger-*`: a request in the words people type, never naming the skill. The skill must load. Write two.

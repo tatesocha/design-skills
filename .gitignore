@@ -3,7 +3,6 @@ node_modules/
 .venv/
 __pycache__/
 .env*
-_site/
 
 # claude plugin eval writes each run here
 evals/results/

@@ -2,6 +2,8 @@
 
 Date reflected: 2 Dec 2026
 
+## skills/: Charles Liu's charles-skills
+
 | | |
 | --- | --- |
 | Source | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) by Charles Liu |
@@ -9,77 +11,93 @@ Date reflected: 2 Dec 2026
 | Copied | 2 Dec 2026, with his git history (every upstream commit keeps his name), minus three model files (below) |
 | License | MIT, copyright (c) 2026 Charles Liu, in [LICENSE](LICENSE) unchanged |
 
-This is a copy, not a live link: his later changes arrive only when someone pulls them in (below). A copy is a
-snapshot, which is why the commit is pinned here and checked by `tests/test_copy.py`.
+This is a copy, not a live link: his later changes arrive only when someone pulls them in (below). The commit is
+pinned here and checked by `tests/test_copy.py`.
 
-## What this copy changes
+### What this copy changes
 
-Only what makes it install from this repository and safe to publish. The skills' instructions are untouched.
-
-- Install lines point at `tatesocha/design-skills` (skill, shelf and root READMEs, and the skill template), because the
-  check fails a README whose install line names another repository.
-- `.claude-plugin/marketplace.json` is named `design-skills` and owned by Tate Socha, so it can sit beside the
-  upstream marketplace without a name clash. The four plugins and their skill lists are as upstream.
-- The root README is rewritten in the third person with this credit; the shelf READMEs carry a one-line note that the
-  words are Charles'.
-- `AGENTS.md` opens with how to work in this copy. Upstream's own rules follow it unchanged.
+- Skill names drop the `charles-` prefix (`charles-unslop` is `unslop`), in folder names, frontmatter,
+  cross-references, evals, `scripts/copies.json` and the marketplace.
+- Install lines point at `tatesocha/design-skills`; `.claude-plugin/marketplace.json` is named `design-skills`.
+- The root README is rewritten for this repository, the shelf and skill READMEs lose their first-person lines, and the
+  credit lives in [NOTICE.md](NOTICE.md) and the README's last section.
+- The editing skills' instructions (`SKILL.md` and references) still describe the creator they were built for, by
+  name, because their behaviour depends on his voice files and folders. Making them anyone else's means rewriting them
+  against that person's own voice and reels.
+- The short-links site (`site/`, `pages.yml`, `scripts/build-site.mjs`) is removed: it served his Instagram buttons.
+- `AGENTS.md` is rewritten for this repository.
 - CI runs as `.github/workflows/checks.yml` in the style of
-  [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): upstream's `scripts/check.mjs`,
-  the playbook's link check (`scripts/check_links.py`) and `tests/`. The short-links site (`pages.yml`) only runs by
-  hand, because it builds the short links behind Charles' Instagram buttons, which point at his own site.
+  [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): `scripts/check.mjs`, the
+  playbook's link check (`scripts/check_links.py`, with reasoned exceptions in `scripts/link-ignore.json`) and `tests/`.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
-- The three generated 3D models in `skills/editing/charles-3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,
+- The three generated 3D models in `skills/editing/3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,
   `hand.glb`) are removed from the files and from every commit, because this repository is public: fal.ai's terms grant
   "personal or internal business use", and Tencent's Hunyuan 3D community license grants distribution "exclusively in
   the Territory", which excludes the EU, the UK and South Korea. Read 2 Dec 2026 (fal terms updated 8 Sep 2026;
-  Hunyuan3D 2.1 license). That folder's `README.md` and `.gitignore`, and one sentence in
-  `references/kit.md`, say so. Because of this rewrite, commit IDs here differ from upstream's.
+  Hunyuan3D 2.1 license). That folder's `README.md` and `.gitignore`, and one sentence in `references/kit.md`, say so.
+  Because of this rewrite, commit IDs here differ from upstream's.
 
-## The skills and their licences
+### The skills and their licences
 
 | Skill | Shelf | Licence |
 | --- | --- | --- |
-| [charles-color-analysis](skills/design/charles-color-analysis/) | design | MIT |
-| [charles-create-graphics](skills/design/charles-create-graphics/) | design | MIT |
-| [charles-polish](skills/design/charles-polish/) | design | MIT |
-| [charles-store-screenshots](skills/design/charles-store-screenshots/) | design | MIT |
-| [charles-unreasonable-craft](skills/design/charles-unreasonable-craft/) | design | MIT |
-| [charles-unslop](skills/design/charles-unslop/) | design | CC BY 4.0 |
-| [charles-ux-animation](skills/design/charles-ux-animation/) | design | MIT |
-| [charles-3d-explainers](skills/editing/charles-3d-explainers/) | editing | MIT |
-| [charles-arcade-assets](skills/editing/charles-arcade-assets/) | editing | MIT |
-| [charles-claude-editing](skills/editing/charles-claude-editing/) | editing | MIT |
-| [charles-explainers-assets](skills/editing/charles-explainers-assets/) | editing | MIT |
-| [charles-reel-plans](skills/editing/charles-reel-plans/) | editing | MIT |
-| [charles-scripting-voice](skills/editing/charles-scripting-voice/) | editing | MIT |
-| [charles-eli14](skills/qol/charles-eli14/) | qol | MIT |
-| [charles-learn-anything](skills/qol/charles-learn-anything/) | qol | MIT |
-| [charles-storage-cleanup](skills/qol/charles-storage-cleanup/) | qol | MIT |
-| [charles-app-audit](skills/drops/charles-app-audit/) | drops | MIT |
-| [charles-create-posters](skills/drops/charles-create-posters/) | drops | MIT |
-| [charles-design-laws](skills/drops/charles-design-laws/) | drops | MIT |
-| [charles-design-tips](skills/drops/charles-design-tips/) | drops | MIT |
-| [charles-hero-mockups](skills/drops/charles-hero-mockups/) | drops | MIT |
+| [color-analysis](skills/design/color-analysis/) | design | MIT |
+| [create-graphics](skills/design/create-graphics/) | design | MIT |
+| [polish](skills/design/polish/) | design | MIT |
+| [store-screenshots](skills/design/store-screenshots/) | design | MIT |
+| [unreasonable-craft](skills/design/unreasonable-craft/) | design | MIT |
+| [unslop](skills/design/unslop/) | design | CC BY 4.0 |
+| [ux-animation](skills/design/ux-animation/) | design | MIT |
+| [3d-explainers](skills/editing/3d-explainers/) | editing | MIT |
+| [arcade-assets](skills/editing/arcade-assets/) | editing | MIT |
+| [claude-editing](skills/editing/claude-editing/) | editing | MIT |
+| [explainers-assets](skills/editing/explainers-assets/) | editing | MIT |
+| [reel-plans](skills/editing/reel-plans/) | editing | MIT |
+| [scripting-voice](skills/editing/scripting-voice/) | editing | MIT |
+| [eli14](skills/qol/eli14/) | qol | MIT |
+| [learn-anything](skills/qol/learn-anything/) | qol | MIT |
+| [storage-cleanup](skills/qol/storage-cleanup/) | qol | MIT |
+| [app-audit](skills/drops/app-audit/) | drops | MIT |
+| [create-posters](skills/drops/create-posters/) | drops | MIT |
+| [design-laws](skills/drops/design-laws/) | drops | MIT |
+| [design-tips](skills/drops/design-tips/) | drops | MIT |
+| [hero-mockups](skills/drops/hero-mockups/) | drops | MIT |
 
 Third-party files inside the kits keep their own terms: each font has its SIL Open Font License beside it, the Earth
-textures follow [their notice](skills/editing/charles-3d-explainers/kit/textures/earth/NOTICE.md) (CC BY 4.0, credit in a
+textures follow [their notice](skills/editing/3d-explainers/kit/textures/earth/NOTICE.md) (CC BY 4.0, credit in a
 video's description), and the generated 3D models follow
-[theirs](skills/editing/charles-3d-explainers/kit/models/NOTICE.md) (fal.ai terms: personal or internal business use;
+[theirs](skills/editing/3d-explainers/kit/models/NOTICE.md) (fal.ai terms: personal or internal business use;
 check before redistributing). The models are not in this copy, as above.
 
-## Pulling in Charles' updates
+### Pulling in Charles' updates
 
 ```bash
 cd "$(find ~ -maxdepth 3 -type d -name design-skills 2>/dev/null | head -1)" && node scripts/upstream-status.mjs
 ```
 
-When it reports new commits, bring them over as a patch, because this history was rewritten and won't merge with his:
+When it reports new commits, bring them over as a patch, because this history was rewritten and the names changed:
 
 1. `git remote add upstream https://github.com/LemonFace0309/charles-skills.git` (once), then `git fetch upstream`.
-2. On a new branch: `git diff PINNED upstream/main -- . ':(exclude)**/*.glb' | git apply -3`, with the pinned commit
-   above for PINNED. Conflicts land only in the files listed above; keep this copy's install lines, credit and model
-   note, take everything else from upstream.
+2. On a new branch: `git diff PINNED upstream/main -- . ':(exclude)**/*.glb' | sed -E 's#charles-skills#KEEP_REPO_NAME#g; s#charles-([a-z0-9-]+)#\1#g; s#KEEP_REPO_NAME#charles-skills#g' | git apply -3`,
+   with the pinned commit above for PINNED. Check the result: the `sed` drops the prefix from paths and names, and a
+   name that genuinely contains `charles-` needs fixing by hand.
 3. Check the diff for new generated models, fonts or media, and their notices, before they go public.
 4. Update the pinned commit and date here, and the table if skills were added, moved or renamed.
-5. Run the checks in [AGENTS.md](AGENTS.md#working-in-this-copy), then open a pull request that credits the upstream
-   commits it brings over.
+5. Run the checks in [AGENTS.md](AGENTS.md), then open a pull request.
+
+## vendor/: five more collections and a DESIGN.md library
+
+Each folder has a `PROVENANCE.md` with its source, pinned commit, licence, what was copied and what was left out, and
+its plugin in the marketplace (`source` is the folder, so installing one copies only that folder).
+
+| Folder | Source | Licence | Plugin |
+| --- | --- | --- | --- |
+| [apple-design](vendor/apple-design/PROVENANCE.md) | dickwu/apple-design-skill | MIT (Apple's HIG pages left out) | `apple-design` |
+| [taste-skill](vendor/taste-skill/PROVENANCE.md) | Leonxlnx/taste-skill | MIT | `taste-skill` |
+| [impeccable](vendor/impeccable/PROVENANCE.md) | pbakaus/impeccable | Apache-2.0 | `impeccable` |
+| [marketingskills](vendor/marketingskills/PROVENANCE.md) | coreyhaines31/marketingskills | MIT | `marketing` |
+| [social-media-skills](vendor/social-media-skills/PROVENANCE.md) | pavelhov/social-media-skills | MIT | `social-media` |
+| [awesome-design-md](vendor/awesome-design-md/PROVENANCE.md) | VoltAgent/awesome-design-md | MIT | none (reference files) |
+
+Linked, not copied: Emil Kowalski's skills (install from [his repo](https://github.com/emilkowalski/skills)) and the
+libraries in [RESOURCES.md](RESOURCES.md).

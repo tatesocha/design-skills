@@ -42,7 +42,7 @@ const byName = new Map();
 for (const s of skills) {
   if (byName.has(s.name)) err(`${s.rel}: same name as ${byName.get(s.name).rel}`);
   byName.set(s.name, s);
-  if (!/^charles-[a-z0-9]+(-[a-z0-9]+)*$/.test(s.name)) err(`${s.rel}: a skill folder is charles- plus lowercase words and hyphens`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.name)) err(`${s.rel}: a skill folder is lowercase words and hyphens`);
   const fm = s.frontmatter;
   if (!fm) { err(`${s.rel}/SKILL.md has no frontmatter`); continue; }
   if (fm.name !== s.name) err(`${s.rel}/SKILL.md: name is "${fm.name}" but the folder is "${s.name}"`);
@@ -54,12 +54,12 @@ for (const s of skills) {
   const install = `npx skills add ${REPO} --skill ${s.name}`;
   if (!s.readme.includes(install)) err(`${s.rel}/README.md has no install line (${install})`);
   const top = s.readme.split('\n').slice(0, 8).join('\n');
-  const textOnly = s.readme.includes('<!-- text-only -->');   // Charles chose no picture for this skill
+  const textOnly = s.readme.includes('<!-- text-only -->');   // a README marked text-only needs no picture
   if (!textOnly && !/!\[[^\]]*\]\(|<img\s|<video\s/.test(top)) warn(`${s.rel}/README.md: no picture or clip straight under the title`);
 }
 
 // Every relative link and picture in a README points at a file that exists; pictures stay small.
-const readmes = ['README.md', 'site/README.md', ...SHELVES.map((s) => `skills/${s}/README.md`), ...skills.filter((s) => s.readme).map((s) => `${s.rel}/README.md`)];
+const readmes = ['README.md', ...SHELVES.map((s) => `skills/${s}/README.md`), ...skills.filter((s) => s.readme).map((s) => `${s.rel}/README.md`)];
 for (const file of readmes.filter(exists)) {
   const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
   for (const { target, line, image } of relativeTargets(text)) {
@@ -86,18 +86,20 @@ const plugins = new Map(market.plugins.map((p) => [p.name, p]));
 for (const shelf of SHELVES) {
   const p = plugins.get(shelf);
   if (!p) { err(`.claude-plugin/marketplace.json has no "${shelf}" plugin`); continue; }
-  const listed = new Set((p.skills ?? []).map((x) => x.replace(/^\.\//, '').replace(/\/$/, '')));
+  // A shelf plugin's source is ./skills (so installs copy skills/ only, which holds every cross-skill path); its
+  // skills are listed from there.
+  if (p.source !== './skills') err(`marketplace.json: "${shelf}" should have source ./skills`);
+  const listed = new Set((p.skills ?? []).map((x) => path.posix.join('skills', x.replace(/^\.\//, '').replace(/\/$/, ''))));
   const actual = new Set(skills.filter((s) => s.shelf === shelf).map((s) => s.rel));
   for (const rel of actual) if (!listed.has(rel)) err(`marketplace.json: "${shelf}" doesn't list ${rel}`);
   for (const rel of listed) if (!actual.has(rel)) err(`marketplace.json: "${shelf}" lists ${rel}, which isn't a skill on that shelf`);
 }
-for (const name of plugins.keys()) if (!SHELVES.includes(name)) err(`marketplace.json: "${name}" isn't a shelf`);
-
-// Every comment keyword leads to a skill that exists.
-for (const [keyword, name] of Object.entries(readJSON('site/links.json'))) {
-  if (!/^[a-z0-9-]+$/.test(keyword)) err(`site/links.json: "${keyword}" should be lowercase letters, digits and hyphens`);
-  if (!byName.has(name)) err(`site/links.json: "${keyword}" points at ${name}, which isn't a skill here`);
-  if (byName.has(keyword)) err(`site/links.json: "${keyword}" is already a skill name`);
+// Plugins copied from other repositories live in vendor/ (UPSTREAM.md and each vendor/<name>/PROVENANCE.md say whose).
+for (const [name, p] of plugins) {
+  if (SHELVES.includes(name)) continue;
+  if (!String(p.source).startsWith('./vendor/')) { err(`marketplace.json: "${name}" isn't a shelf or a vendor/ plugin`); continue; }
+  if (!exists(path.join(p.source, 'LICENSE')) || !exists(path.join(p.source, 'PROVENANCE.md'))) err(`${p.source}: a vendored plugin needs its LICENSE and PROVENANCE.md`);
+  for (const rel of p.skills ?? []) if (!exists(path.join(p.source, rel, 'SKILL.md'))) err(`marketplace.json: "${name}" lists ${rel}, which has no SKILL.md under ${p.source}`);
 }
 
 // The rules below are errors on the design, editing and qol shelves and a to-do list on drops, whose
@@ -116,6 +118,8 @@ for (const group of readJSON('scripts/copies.json')) {
   }
 }
 
+// skills/<name>/ with no shelf: the old flat layout, which broke when the skills moved onto shelves.
+const SHELFLESS = new RegExp(`(?<![\\w/.-])skills/(${skills.map((x) => x.name).join('|')})/`, 'g');
 const mdFiles = (s) => {
   const out = ['SKILL.md'];
   for (const sub of ['references', 'reference']) {
@@ -131,7 +135,7 @@ for (const s of skills) {
   if (d.length > DESC_MAX) flag(s, `${s.rel}/SKILL.md: the description is ${d.length} characters; keep it under ${DESC_MAX} (aim for 400)`);
   // Descriptions are third person. Quoted phrases are what people type ("explain like I'm 14"), so they don't count.
   const unquoted = d.replace(/"[^"]*"|“[^”]*”|'[^']*'/g, '');
-  if (/\b(I|I'm|me|my|mine|myself)\b/.test(unquoted)) flag(s, `${s.rel}/SKILL.md: write the description in the third person ("Edits Charles' reels", not "edits my reels")`);
+  if (/\b(I|I'm|me|my|mine|myself)\b/.test(unquoted)) flag(s, `${s.rel}/SKILL.md: write the description in the third person ("Edits the reel", not "edits my reels")`);
 
   for (const rel of mdFiles(s)) {
     const text = fs.readFileSync(path.join(s.dir, rel), 'utf8');
@@ -139,7 +143,7 @@ for (const s of skills) {
     // A path that names a skill without its shelf broke when the skills moved onto shelves; a skill's own files are
     // reached from its folder (<skill>/...), another skill's from its shelf (skills/<shelf>/<name>/...).
     lines.forEach((line, i) => {
-      for (const m of line.matchAll(/(?<![\w/.-])skills\/(charles-[a-z0-9-]+)\//g)) err(`${s.rel}/${rel}:${i + 1}: skills/${m[1]}/ has no shelf; write <skill>/... for this skill's own files`);
+      for (const m of line.matchAll(SHELFLESS)) err(`${s.rel}/${rel}:${i + 1}: skills/${m[1]}/ has no shelf; write <skill>/... for this skill's own files`);
     });
     // Every relative markdown link in what the agent reads resolves.
     for (const { target, line } of relativeTargets(text)) {

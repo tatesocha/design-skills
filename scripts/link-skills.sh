@@ -4,7 +4,7 @@
 #   scripts/link-skills.sh                   the design and qol shelves into ~/.claude/skills and ~/.agents/skills
 #   scripts/link-skills.sh design drops      the shelves you name
 #   scripts/link-skills.sh all               every shelf
-#   scripts/link-skills.sh design editing qol   what Charles' computers use (drops aren't installed there)
+#   scripts/link-skills.sh design editing qol   link the design, editing and qol shelves (drops left out)
 #
 # A link that points at a skill this repo no longer has is removed. A real folder with a skill's name is left
 # alone and reported: it's probably a copy from `npx skills add`, so delete it yourself if you want the link.
