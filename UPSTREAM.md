@@ -6,7 +6,7 @@ Date reflected: 2 Dec 2026
 | --- | --- |
 | Source | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) by Charles Liu |
 | Pinned commit | `99d3ed50359764f47ded3e34d5416bc88068ce5f` (1 Dec 2026) |
-| Copied | 2 Dec 2026, with his full git history, so every upstream commit keeps his name |
+| Copied | 2 Dec 2026, with his git history (every upstream commit keeps his name), minus three model files (below) |
 | License | MIT, copyright (c) 2026 Charles Liu, in [LICENSE](LICENSE) unchanged |
 
 This is a copy, not a live link: his later changes arrive only when someone pulls them in (below). A copy is a
@@ -14,7 +14,7 @@ snapshot, which is why the commit is pinned here and checked by `tests/test_copy
 
 ## What this copy changes
 
-Only what makes it install from this repository. The skills themselves are untouched.
+Only what makes it install from this repository and safe to publish. The skills' instructions are untouched.
 
 - Install lines point at `tatesocha/design-skills` (skill, shelf and root READMEs, and the skill template), because the
   check fails a README whose install line names another repository.
@@ -26,8 +26,14 @@ Only what makes it install from this repository. The skills themselves are untou
 - CI runs as `.github/workflows/checks.yml` in the style of
   [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): upstream's `scripts/check.mjs`,
   the playbook's link check (`scripts/check_links.py`) and `tests/`. The short-links site (`pages.yml`) only runs by
-  hand, because it serves Charles' Instagram links and GitHub Pages on a private repository needs a paid plan.
+  hand, because it builds the short links behind Charles' Instagram buttons, which point at his own site.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
+- The three generated 3D models in `skills/editing/charles-3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,
+  `hand.glb`) are removed from the files and from every commit, because this repository is public: fal.ai's terms grant
+  "personal or internal business use", and Tencent's Hunyuan 3D community license grants distribution "exclusively in
+  the Territory", which excludes the EU, the UK and South Korea. Read 2 Dec 2026 (fal terms updated 8 Sep 2026;
+  Hunyuan3D 2.1 license). That folder's `README.md` and `.gitignore`, and one sentence in
+  `references/kit.md`, say so. Because of this rewrite, commit IDs here differ from upstream's.
 
 ## The skills and their licences
 
@@ -59,7 +65,7 @@ Third-party files inside the kits keep their own terms: each font has its SIL Op
 textures follow [their notice](skills/editing/charles-3d-explainers/kit/textures/earth/NOTICE.md) (CC BY 4.0, credit in a
 video's description), and the generated 3D models follow
 [theirs](skills/editing/charles-3d-explainers/kit/models/NOTICE.md) (fal.ai terms: personal or internal business use;
-check before redistributing).
+check before redistributing). The models are not in this copy, as above.
 
 ## Pulling in Charles' updates
 
@@ -67,10 +73,13 @@ check before redistributing).
 cd "$(find ~ -maxdepth 3 -type d -name design-skills 2>/dev/null | head -1)" && node scripts/upstream-status.mjs
 ```
 
-When it reports new commits:
+When it reports new commits, bring them over as a patch, because this history was rewritten and won't merge with his:
 
 1. `git remote add upstream https://github.com/LemonFace0309/charles-skills.git` (once), then `git fetch upstream`.
-2. On a new branch, `git merge upstream/main`. Conflicts land only in the files listed above; keep this copy's install
-   lines and credit, take everything else from upstream.
-3. Update the pinned commit and date here, and the table if skills were added, moved or renamed.
-4. Run the checks in [AGENTS.md](AGENTS.md#working-in-this-copy), then open a pull request.
+2. On a new branch: `git diff PINNED upstream/main -- . ':(exclude)**/*.glb' | git apply -3`, with the pinned commit
+   above for PINNED. Conflicts land only in the files listed above; keep this copy's install lines, credit and model
+   note, take everything else from upstream.
+3. Check the diff for new generated models, fonts or media, and their notices, before they go public.
+4. Update the pinned commit and date here, and the table if skills were added, moved or renamed.
+5. Run the checks in [AGENTS.md](AGENTS.md#working-in-this-copy), then open a pull request that credits the upstream
+   commits it brings over.

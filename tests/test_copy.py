@@ -68,6 +68,15 @@ class CreditAndLicence(unittest.TestCase):
         self.assertIn("Charles Liu", readme)
         self.assertIn("(UPSTREAM.md)", readme)
 
+    def test_readme_plugin_table_matches_marketplace(self):
+        market = json.loads(read(".claude-plugin", "marketplace.json"))
+        readme = read("README.md")
+        for p in market["plugins"]:
+            row = re.search(r"^\| `%s` \| (\d+) \|" % re.escape(p["name"]), readme, re.M)
+            self.assertIsNotNone(row, f"README has no row for the {p['name']} plugin")
+            self.assertEqual(int(row.group(1)), len(p["skills"]), f"README count for {p['name']}")
+        self.assertIn("/plugin marketplace add tatesocha/design-skills", readme)
+
     def test_shelf_readmes_say_whose_words(self):
         for shelf in SHELVES:
             self.assertIn("Charles Liu's words", read("skills", shelf, "README.md"), shelf)
@@ -168,6 +177,23 @@ class PluginManifest(unittest.TestCase):
         for shelf, name in skills():
             d = frontmatter(read("skills", shelf, name, "SKILL.md")).get("description", "")
             self.assertTrue(0 < len(d) <= 1024, f"{name}: description is {len(d)} characters")
+
+
+class LeftOutModels(unittest.TestCase):
+    MODELS = os.path.join(ROOT, "skills", "editing", "charles-3d-explainers", "kit", "models")
+
+    def test_no_generated_models_in_the_tree(self):
+        hits = [os.path.relpath(p, ROOT) for p in walk() if p.lower().endswith((".glb", ".gltf", ".fbx", ".usdz"))]
+        self.assertEqual(hits, [], "AI-generated models stay out of this public copy (UPSTREAM.md)")
+
+    def test_models_folder_explains_and_guards(self):
+        readme = read("skills", "editing", "charles-3d-explainers", "kit", "models", "README.md")
+        for needle in ("head.glb", "hand.glb", "Territory", "LemonFace0309/charles-skills"):
+            self.assertIn(needle, readme)
+        with open(os.path.join(self.MODELS, ".gitignore"), encoding="utf-8") as fh:
+            self.assertIn("*.glb", fh.read())
+        self.assertIn("models/README.md", read("skills", "editing", "charles-3d-explainers", "references", "kit.md"))
+        self.assertIn("removed from the files and from every commit", read("UPSTREAM.md"))
 
 
 class Hygiene(unittest.TestCase):

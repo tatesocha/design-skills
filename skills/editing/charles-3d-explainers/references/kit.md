@@ -53,7 +53,7 @@ spheres crossing · 40 a thumb presses send · 41 camera up over a planet
 | `model.mjs` | Prompt (or image, or GLB) to a cleaned, compressed GLB and a preview still, through fal. |
 | `clip.mjs` | Character beats: a short AI video clip of a person, from a first frame in the kit's look, graded to the palette (`references/characters.md`). |
 | `clips/clip.js` | A clip's frames as a time-pure texture in a shot (`k.clip`): on a device screen or as a full-frame plate. |
-| `models/` | Baked GLBs for people.js (`head.glb`, `hand.glb`) and `NOTICE.md` (how each was made, license). `hand.glb` is baked from the raw sculpt `hand-sculpt.glb` by `bake-hand.mjs` (finger lengths and thicknesses, nail plates, skin masks, the thumb's press rig): `bun K/models/bake-hand.mjs`. |
+| `models/` | Baked GLBs for people.js (`head.glb`, `hand.glb`) and `NOTICE.md` (how each was made, license). `hand.glb` is baked from the raw sculpt `hand-sculpt.glb` by `bake-hand.mjs` (finger lengths and thicknesses, nail plates, skin masks, the thumb's press rig): `bun K/models/bake-hand.mjs`. In tatesocha/design-skills the three GLBs are not included: `models/README.md` says how to add them. |
 | `fonts/*.typeface.json`, `fonts/typeface.mjs` | Glyph outlines (three.js typeface format, font units), pair kerning, tabular figures and metrics of Inter 700/800 and Barlow Condensed 700, for 3D type (`props/type.js`), and the converter that makes them from the OFL fonts in `node_modules/@fontsource` (licences next to them). |
 
 ## 2. Shot modules

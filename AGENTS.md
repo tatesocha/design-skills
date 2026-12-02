@@ -14,8 +14,8 @@ upstream, not this copy.
 - Keep `LICENSE`, the CC BY credit in `charles-unslop`, every `OFL-*`/`LICENSE-*` file beside its font and every
   `NOTICE.md`. `tests/test_copy.py` fails if one goes missing.
 - Install lines name `tatesocha/design-skills` (`scripts/skills.mjs` `REPO`); `scripts/check.mjs` fails one that doesn't.
-- The repository is private. Before making it public, read
-  `skills/editing/charles-3d-explainers/kit/models/NOTICE.md`: the generated 3D models carry fal.ai's terms.
+- The repository is public. Never commit a `.glb` or other AI-generated model: the three upstream models were left
+  out for licence reasons (`UPSTREAM.md`), and `tests/test_copy.py` fails if one comes back.
 
 Before you hand back a change, run all three and quote the results:
 

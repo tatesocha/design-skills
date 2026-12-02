@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Source: charles-skills](https://img.shields.io/badge/source-LemonFace0309%2Fcharles-skills-555)](https://github.com/LemonFace0309/charles-skills)
 
-21 skills for designing apps, making explainer videos and everyday help, for Claude Code, Codex and any agent that
+21 skills for designing apps, making explainer videos and everyday tasks, for Claude Code, Codex and any agent that
 reads `SKILL.md`. They are [Charles Liu's skills](https://github.com/LemonFace0309/charles-skills), copied here under
 their MIT license with his copyright kept. [UPSTREAM.md](UPSTREAM.md) records the exact commit and how to pull in his
 updates.
@@ -22,25 +22,23 @@ The READMEs inside `skills/` are Charles' own words, kept as he wrote them, so "
 
 ## Install
 
-This repository is private, so your machine needs GitHub access first. If `git clone` of a private repo already works
-for you, skip this:
-
-```bash
-gh auth login && gh auth setup-git
-```
-
-Then, in Claude Code, add the marketplace once and install the shelves you want:
+In Claude Code, add the marketplace once, then install the plugins you want:
 
 ```text
 /plugin marketplace add tatesocha/design-skills
 /plugin install design@design-skills
-/plugin install drops@design-skills
-/plugin install editing@design-skills
-/plugin install qol@design-skills
 ```
 
-A plugin skill is called with its shelf in front, like `/design:charles-unslop`. Updates arrive with
-`/plugin marketplace update design-skills`, or turn on auto-update for it under `/plugin` > Marketplaces.
+| Plugin | Skills | What it's for |
+| --- | --- | --- |
+| `design` | 7 | Make UI look designed and feel finished: unslop, polish, motion, award-level craft, colour critique, App Store screenshots, printed-looking posters and stamps |
+| `drops` | 5 | One craft each, done deep: landing-page hero mockups, design tips, laws of UX, brand posters, a pre-launch app audit |
+| `editing` | 6 | Charles' reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
+| `qol` | 3 | Everyday helpers: explain anything clearly, learn a topic in minutes, find what's filling your Mac |
+
+Install the others the same way (`/plugin install drops@design-skills`, and so on). A plugin skill is called with its
+plugin in front, like `/design:charles-unslop`. Get updates with `/plugin marketplace update design-skills`, or turn on
+auto-update for it under `/plugin` > Marketplaces.
 
 <details>
 <summary>With npx skills, or by hand</summary>
@@ -170,6 +168,10 @@ with their files:
 
 - `charles-unslop` is CC BY 4.0, like the [unslop](https://github.com/heydamir/unslop) it's adapted from.
 - The fonts in the kits are under the SIL Open Font License, each with its licence beside it.
-- The Earth textures in `charles-3d-explainers/kit` are CC BY 4.0 (Solar System Scope), and the 3D models there were
-  generated with fal.ai under its terms. Each folder's `NOTICE.md` has the details. Read the models' notice before you
-  publish this repository or ship those files outside your own videos.
+- The Earth textures in `charles-3d-explainers/kit` are CC BY 4.0 (Solar System Scope): credit them in a video's
+  description when they show.
+
+One difference from Charles' repository: the three AI-generated 3D models behind `charles-3d-explainers`' people props
+(head, ear, hand) are left out, because their generator's licence doesn't clearly allow public redistribution in every
+country. [The models folder's README](skills/editing/charles-3d-explainers/kit/models/README.md) says how to add them
+for your own use.
