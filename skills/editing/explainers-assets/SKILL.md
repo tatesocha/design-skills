@@ -1,7 +1,7 @@
 ---
 name: explainers-assets
-description: "Builds the visual for each point Charles makes in a reel, timed to his words: a before/after flip or side by side, the real thing, or an example acting it out, in a clean look (marks, agent cursors) or a colourful playful look (app moments, photographed objects). Use when a reel explains a term, fix or principle, when explainer cards look plain or busy, or when claude-editing asks for one."
-compatibility: "Needs Bun, Google Chrome and ffmpeg (run bun install in <skill>/kit once). The playful look also needs Python 3 with Pillow, and FAL_KEY or OPENAI_API_KEY for its photographed objects. Written for Charles' reel pipeline: claude-editing calls it with a slot, word times and change words. Works in any folder; inside the claude-editing repository it also reuses the hack-reel list kit, reelkit's tags.js and past videos as gold."
+description: "Builds the visual for each point Tate makes in a reel, timed to his words: a before/after flip or side by side, the real thing, or an example acting it out, in a clean look (marks, agent cursors) or a colourful playful look (app moments, photographed objects). Use when a reel explains a term, fix or principle, when explainer cards look plain or busy, or when claude-editing asks for one."
+compatibility: "Needs Bun, Google Chrome and ffmpeg (run bun install in <skill>/kit once). The playful look also needs Python 3 with Pillow, and FAL_KEY or OPENAI_API_KEY for its photographed objects. Written for a talking-head reel pipeline: claude-editing calls it with a slot, word times and change words. Works in any folder; inside the claude-editing repository it also reuses the hack-reel list kit, reelkit's tags.js and past videos as gold."
 ---
 
 # Goal
@@ -210,7 +210,7 @@ Every word on screen adds something I don't say: what a name is or does, why a t
 
 # Every card, in either look
 
-- **The real thing:** a real-looking component from a real kind of product (a checkout, a settings page, a chat), with real copy, at its real CSS size and magnified as a whole; a real screenshot when one exists. Never grey bars or a wireframe. Names in the copy are Charles (charles@example.com), never a stand-in like Maya. Why: real reads faster than abstract, and "use the real thing over a recreation" is my editing rule.
+- **The real thing:** a real-looking component from a real kind of product (a checkout, a settings page, a chat), with real copy, at its real CSS size and magnified as a whole; a real screenshot when one exists. Never grey bars or a wireframe. Names in the copy are Tate (tate@example.com), never a stand-in like Maya. Why: real reads faster than abstract, and "use the real thing over a recreation" is my editing rule.
 - **The demo runs on the values it teaches:** the real 150 ms ease-out, the real 0.97, exactly the CSS in its code block. My audience copies them, and some check.
 - **Performance flaws are reproduced on the render's clock:** hold frames at the rate the flaw really causes (a new frame every 33-83 ms), because a frame-stepped render never drops one.
 - **Colour that means something:** red only for the flaw, green only for the fix, and each agent's colour on its cursor and what it selects. The content's own colour (album art, photos, a brand panel) and the code's syntax colours don't count, and the look sets the ground and everything else (`looks/`). Why: colour carries meaning on the controls and the marks.

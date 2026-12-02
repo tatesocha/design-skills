@@ -1,7 +1,7 @@
 ---
 name: arcade-assets
-description: "Makes retro pixel-art, video-game style motion graphics timed to a voiceover: a pixel mascot acting out each line, rebuilt app UI, the real pages and logos named, and counters, stamps and marks landing on the word, rendered with HyperFrames. Use when Charles asks for arcade, pixel, retro, game-style or 'fun' animations, for a whole reel, or for an asset claude-editing asks for at a size."
-compatibility: "Needs Node 22+ (HyperFrames runs through npx, hyperframes@0.8.217), ffmpeg, Python 3 with Pillow and numpy, Google Chrome for page captures, and FAL_KEY (environment or a .env) for the generated art. Works in any folder. Charles' sprite library (the claude and gpt sprites, props) lives in his claude-editing repository; without it the code-drawn critter and pal, and characters made with tools/cast.py, still work."
+description: "Makes retro pixel-art, video-game style motion graphics timed to a voiceover: a pixel mascot acting out each line, rebuilt app UI, the real pages and logos named, and counters, stamps and marks landing on the word, rendered with HyperFrames. Use when Tate asks for arcade, pixel, retro, game-style or 'fun' animations, for a whole reel, or for an asset claude-editing asks for at a size."
+compatibility: "Needs Node 22+ (HyperFrames runs through npx, hyperframes@0.8.217), ffmpeg, Python 3 with Pillow and numpy, Google Chrome for page captures, and FAL_KEY (environment or a .env) for the generated art. Works in any folder. Tate's sprite library (the claude and gpt sprites, props) lives in his claude-editing repository; without it the code-drawn critter and pal, and characters made with tools/cast.py, still work."
 ---
 
 # Goal
@@ -34,7 +34,7 @@ labels, titles, UI text and HUD text are part of the visuals.
 **Sizes.** Make the asset at the size you are asked for. Where it goes on screen is claude-editing's call, not yours;
 make the best asset for that frame. The slot sizes, the platform's safe area and the caption band are
 claude-editing's, in `<skill>/reel-spec.json` (an identical copy ships here). Common sizes:
-- a 2:1 card above Charles' face, like @opusjake's: render 1280x630. claude-editing shows it about 900x442 and adds
+- a 2:1 card above Tate's face, like @opusjake's: render 1280x630. claude-editing shows it about 900x442 and adds
   the rounded corners, the shadow and the cream band, so fill the frame edge to edge and keep key content inside
   the text inset (60 px from every edge), clear of the rounded corners.
 - a tall card that covers his face: 1280x1550
@@ -61,7 +61,7 @@ the phone shows; `references/build.md` has the rule.
   (`python3 -m venv <venv> && <venv>/bin/pip install pillow numpy`) and run every tool with `<venv>/bin/python`;
   `python3` below means whichever interpreter has them.
 - `FAL_KEY` in the environment or in a `.env` in or above the folder you run from (`tools/fal.py` finds it).
-- The sprite library (the `claude` and `gpt` characters and `props/`) isn't part of the public skill. Charles' lives
+- The sprite library (the `claude` and `gpt` characters and `props/`) isn't part of the public skill. Tate's lives
   in his claude-editing repository at `assets/arcade-cast/`; `tools/new_project.py` finds it from any folder inside
   that repository, or wherever `ARCADE_CAST` points. Below, `cast/` means that library. Without it everything
   else works: the Claude critter and the pal are drawn in code (`critter.js`), `tools/cast.py new` makes a host or
@@ -70,7 +70,7 @@ the phone shows; `references/build.md` has the rule.
 
 # Workflow
 
-Work in one project folder per asset or reel: in Charles' claude-editing repository that is the video's
+Work in one project folder per asset or reel: in an editing repository laid out like claude-editing's that is the video's
 `videos/<video>/graphics/<name>/` (source and notes are tracked; footage, captures and renders stay local), and
 anywhere else a folder beside the video. Read `references/metaphors.md` before planning, `references/art.md`
 before generating, `references/build.md` before writing scenes, and the kit reference for what you use:
@@ -91,7 +91,7 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
      Parakeet writes numbers wrong ("ten out of ten" came out "10 out of 1.").
    - Put every name and keyword the video shows in `assets/names.js` (`NAMES`, used with `data-name`) and the
      running example's numbers in the same file (`FACTS`, used with `data-fact`). When a name stays ambiguous and
-     Charles is not around, take the reading that fits the topic and name it in the handover; fixing it is then a
+     Tate is not around, take the reading that fits the topic and name it in the handover; fixing it is then a
      one-line change.
    - Open `review/words.png` and move only the words the strip confirms, with the `--move` command the pass
      prints. Look at a "less sure" word before moving it; on fast conversational speech most flags are "less
@@ -104,7 +104,7 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
    and AI-tool videos the mascot is the code-drawn Claude critter (`critter.js`), in a different role per idea
    with props from the library (`cast/props`, or generated ones without it); ChatGPT is the `gpt` sprite, or a
    character made with `tools/cast.py new` when the library isn't there. For any other topic, keep a host
-   (the pal, the critter's neutral cousin drawn in code, or Charles as a pixel character from a photo) and add
+   (the pal, the critter's neutral cousin drawn in code, or Tate as a pixel character from a photo) and add
    one to three characters for the topic's ideas (the enemy, the reward, the rival) with `tools/cast.py new`. Pick the two to four worlds the
    video keeps returning to.
 4. **Real things.** List every real product, site, app, book, person and number the voiceover names, and fetch
@@ -131,7 +131,7 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
      what a tool does, a beat shows that tool doing it, after any metaphor for it; the CTA ("follow and comment
      X") is the `cta-follow` card;
    - a tool or skill launch follows the segment format in `references/metaphors.md`.
-   If Charles is around and did not say to just do it, show him the beat sheet before generating art.
+   If Tate is around and did not say to just do it, show him the beat sheet before generating art.
 6. **Art.** Generate every scene plate, character, prop and missing pose (`references/art.md` has the exact
    prompt blocks and commands; check `cast/props` first). Plates with screens get flat green screens so live UI
    can play inside them. Run the independent `fal.py` calls in parallel. Open every image, reject and regenerate
@@ -153,7 +153,7 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
    small-text warnings (`text_below_floor`) on secondary UI text (build.md, Text size), and contrast warnings on placeholder text in
    a rebuilt app (it is grey in the real app too) or on things dimmed on purpose (the others in a spotlight). Name
    fonts only through the kit's classes and variables: a `font-family` naming a pixel font in a scene's own style
-   fails the lint. Blueprints carry example names: `grep -rn "Charles Liu\|scout-skill\|Good afternoon"
+   fails the lint. Blueprints carry example names: `grep -rn "Tate Socha\|scout-skill\|Good afternoon"
    compositions/` and replace any left over with this video's names (from `names.js`).
 9. **Review.** `hf snapshot --at <each beat's key moment + 0.15> --no-end -o review/` and look at the contact
    sheet, then at single frames where anything is doubtful. Then `hf snapshot --review -o review/cuts/` and

@@ -260,7 +260,7 @@ function typeMaterials(kind, o) {
 
 // Letter clipping for the masked rise: fragments outside two planes (in the letter's own space) are dropped, and
 // back faces seen through the cut are drawn as a flat dark section, so a letter rising through the mask reads solid.
-const CLIP_KEY = 'charles-type-clip-1';
+const CLIP_KEY = 'type-clip-1';
 function clipInject(m, U, { cut = true } = {}) {
   const prev = m.onBeforeCompile;
   m.onBeforeCompile = (sh, r) => {

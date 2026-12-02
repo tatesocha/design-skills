@@ -1,7 +1,7 @@
 # scripting-voice
 <!-- text-only -->
 
-Writes the words you say on camera so they sound like you talking, not like an AI script.
+Writes the words Tate says on camera so they sound like him: short, plain, true today, no hype.
 
 ```bash
 npx skills add tatesocha/design-skills --skill scripting-voice
@@ -12,48 +12,47 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Writes each line from its job: the hook, the next item in a list, a turn in a story, the ask at the end
-- Cuts what the creator cut from every AI draft they filmed: jokes about the topic, clever closing clauses, punchy verdicts and
-  clipped grammar
-- Adds what they add, fits the script to the clock (about 3.3 words a second over demos, 3.7 talking), and reads every
-  line out loud before handing it over
+- Writes each line from its job: the hook, the line to camera, the voiceover over the screen, the ask at the end
+- Cuts what never passes his voice check: hype words, overclaims, unmeasured results, orders to the viewer, urgency
+- Adds what he adds (his own practice, the stage words, threes, a give at the end), fits the script to the clock, and
+  reads every line out loud before handing it over
 
 ## Examples
 
-Lines an AI wrote, and what was actually said on camera:
+Draft lines, and the versions Tate approved:
 
-| AI draft | What was said |
+| Draft | Approved |
 | --- | --- |
-| When a password's wrong, don't just turn it red. Shake it, like your mum saying no. | When a password's wrong, don't just turn it red, shake it too so it's obvious. |
-| HSL lies about lightness. Build your palettes in OKLCH, and the same lightness actually looks the same. | Our eyes perceive brightness differently, so HSL isn't optimal. Use OKLCH instead. |
+| I stopped trusting the word done. | I don't trust the word done on its own. |
+| The rule that saved me the most rework. | The rule every one of my agents works by. |
 
-`references/edits.md` has 22 of these rewrites, and `references/lines.md` has the creator's real lines for each job, with the
-reel and its views.
+`references/edits.md` has the rewrites that got drafts to his voice, and `references/lines.md` has his approved lines
+for each job.
 
 ## Try it
 
 ```text
-/scripting-voice a 30 s script for these 10 font tips
-/scripting-voice this script sounds AI, rewrite it in my voice: script.md
+/scripting-voice a 35 s main reel on how my agents hand me decisions
+/scripting-voice this script sounds salesy, rewrite it in my voice: script.md
 ```
 
 ## Make it yours
 
-It's tuned to the creator it was built for. To make it sound like you, swap `references/lines.md` and `references/edits.md` for your own lines
-and your own rewrites of AI drafts, then swap the three known-answer cases in `evals/` for three of your own reels and
-test the change (below).
+It's tuned to Tate. To make it sound like you, swap `references/lines.md` and `references/edits.md` for your own lines
+and your own rewrites of AI drafts, then swap the known-answer cases in `evals/` for cases from your own reels and test
+the change (below).
 
 ## Test a change
 
-`evals/` holds three reels with known answers: an AI draft or a brief as the input, and what was actually said on
-camera, which only the graders see. Run them before keeping a change to the skill:
+`evals/` holds two cases with known answers: a brief or a draft as the input, and the lines Tate approved, which only
+the graders see. Run them before keeping a change to the skill:
 
 ```bash
 node scripts/eval.mjs scripting-voice outcomes
 ```
 
-That's from a clone of this repo. `evals/README.md` has the command for anywhere else, where each case came from, and
-the results so far. Never copy their lines into `references/`, or the test stops meaning anything.
+That's from a clone of this repo. `evals/README.md` has the command for anywhere else and where each case came from.
+Never copy their lines into `references/`, or the test stops meaning anything.
 
 ## Pairs with
 

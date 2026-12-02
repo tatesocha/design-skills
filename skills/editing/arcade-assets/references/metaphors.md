@@ -18,16 +18,16 @@ The cast is decided per video, before the beat sheet. Keep it small: a host and 
   company's agent may be a recoloured critter. ChatGPT is the `gpt` sprite.
 - **Any other topic:** keep a host, then make characters for the topic's ideas with `tools/cast.py new` (about
   $0.45 each, same pixel style). The host is the pal (`shape: "pal"` in `critter.js`: the critter's neutral
-  cousin, free, every role and prop works on it), recoloured to the topic, or Charles himself as a pixel
+  cousin, free, every role and prop works on it), recoloured to the topic, or Tate himself as a pixel
   character (`cast.py new ... --photo <his photo>`). The others are the ideas the video argues about:
   - **the enemy**, the problem made into a creature: "AI slop" as a purple goo blob dripping gradients with
     sparkle-emoji eyes; "the algorithm" as a boss; "burnout" as a storm cloud;
   - **the goal**, what the viewer becomes: "god tier" as a crowned wizard, a trophy, a level-up aura;
   - **the rival**: the other product, the competitor, the old way.
 - Every blueprint that features the host takes `HOST`: "critter", "pal", or the folder of a cast.py character
-  (Charles from his photo hosts the whole video, crowned at the end; references/cast.md).
+  (Tate from his photo hosts the whole video, crowned at the end; references/cast.md).
 - **Two-sided stories** (an app and its users, a seller and a buyer, a creator and a viewer): the host plays the
-  product, or the creator's side, and causes the mistakes and the fixes; a `cast.py` character plays the user, the
+  product, or Tate's side, and causes the mistakes and the fixes; a `cast.py` character plays the user, the
   player who walks through it; the crowd plays users in bulk. Either of the two acting counts as the mascot acting.
 - Pick the two to four worlds the video returns to (a design studio, a library, a trading floor, a museum) and
   generate them as plates in the card's shape.
@@ -137,7 +137,7 @@ be doing? Choose a concrete object or action, never an abstract symbol.
   never generated.
 - **Bad examples are invented.** When the voiceover criticises a pattern ("AI slop", a bad landing page, a scam),
   show it on an invented product or page (a made-up café app, a made-up brand), never a real company branded as
-  the bad example, unless Charles names it himself. Real things are for good examples and neutral facts.
+  the bad example, unless Tate names it himself. Real things are for good examples and neutral facts.
 - **Puns and physical comedy.** When a word has a literal second meaning, show it, short and on the word:
   "service" rings a desk bell, "steal" is a heist, "killed" pulls a plug. Props are for doing things to: crumple
   the script and kick it in the bin, throw darts at the board, hop key to key onto Enter.

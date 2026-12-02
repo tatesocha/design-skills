@@ -71,7 +71,7 @@ The boxes `page.js` draws, from claude-editing's layouts and reel-spec.json's pl
 
 ## Green screen
 
-TikTok's green screen, which is what Charles means by "green screen myself": the line's visual fills the frame and he stands in front of it at the bottom, cut out of his background, large (his head about a quarter of the frame's height), his shoulders and chest running off the bottom edge. The frame is the only thing that cuts him. Use it when the content should stay big while he talks over it: a poster or page improved step by step, a screen he walks through, a wall of images. A line asks for it with `"me": "front"` and a visual with `"place": "screen"`.
+TikTok's green screen, which is what Tate means by "green screen myself": the line's visual fills the frame and he stands in front of it at the bottom, cut out of his background, large (his head about a quarter of the frame's height), his shoulders and chest running off the bottom edge. The frame is the only thing that cuts him. Use it when the content should stay big while he talks over it: a poster or page improved step by step, a screen he walks through, a wall of images. A line asks for it with `"me": "front"` and a visual with `"place": "screen"`.
 
 - **Where he goes:** his eyes at y 1245, his chin at 1475 and his face centred on x 540, so his face stays above Instagram's name and caption (y 1500) while his body runs under them. Content sits in the slot above him, x 60 to 1020 by y 92 to 880 (y 92 to 200 is under the header, so nothing that must be read goes there), ending about 35 px above the captions.
 - **Captions** go between the content and his hair: `caption_y` 949 on each green-screen line (66 px type spans 916 to 982). The build checks that they clear his hair.

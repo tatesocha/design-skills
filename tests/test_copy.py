@@ -285,6 +285,21 @@ class Vendored(unittest.TestCase):
         for shelf, name in skills():
             self.assertFalse(name.startswith("charles-"), name)
 
+    def test_video_skills_speak_for_tate(self):
+        # The editing shelf is rewritten around Tate's voice: no upstream author's name, paths or handles in it.
+        # The one allowed mention is the upstream download link for the left-out 3D models.
+        allowed = "github.com/LemonFace0309/charles-skills"
+        for dirpath, _, files in os.walk(os.path.join(ROOT, "skills", "editing")):
+            for f in files:
+                path = os.path.join(dirpath, f)
+                try:
+                    text = open(path, encoding="utf-8").read()
+                except (UnicodeDecodeError, OSError):
+                    continue
+                for line in text.splitlines():
+                    if re.search(r"charles", line, re.I) and allowed not in line:
+                        self.fail(f"{os.path.relpath(path, ROOT)}: {line.strip()[:80]}")
+
 
 class Hygiene(unittest.TestCase):
     SECRET = re.compile(r"(sk-(?:proj-|ant-)?[A-Za-z0-9_]{24,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|"

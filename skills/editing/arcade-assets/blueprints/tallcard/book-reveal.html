@@ -9,7 +9,7 @@
      after it; any "the real thing comes out of the box" moment.
      Edit: COVER (src: the real cover from source.py book, size: [w, h] its pixels; the cover is never generated),
      MODE ("chest" or "glow"), PLATE (a generated scene image behind, or null for the code-drawn vault), HOST
-     ("critter", "pal", a cast.py character's folder such as "charles", or null), LOOK (role, colour; h), SHELF (null,
+     ("critter", "pal", a cast.py character's folder such as "tate", or null), LOOK (role, colour; h), SHELF (null,
      or {books: [cover srcs already on it]}: the cover lands on the shelf at T.shelf), LOOT (null, or {n, have, items}:
      the bar on top, the cover flies into the next slot at T.loot), the plates' words ([data-name] "book" and "author"
      in names.js, or edit the spans), and the T times: T.open (the lid bursts), T.title (the cover rises: the title's
@@ -61,7 +61,7 @@
     const COVER = { src: "assets/cast/props/scroll.png", size: [525, 525] };   // the real cover: { src: "assets/real/influence.jpg", size: [312, 475] }
     const MODE = "chest";                            // "chest" or "glow"
     const PLATE = null;                              // a generated scene behind (assets/art/vault.png), or null
-    const HOST = "critter";                          // "critter", "pal", a cast.py character ("charles"), or null
+    const HOST = "critter";                          // "critter", "pal", a cast.py character ("tate"), or null
     const LOOK = { role: null, color: null, h: 260 };
     const SHELF = null;                              // { books: ["assets/real/a.jpg", ...] }: the cover lands on it at T.shelf
     const LOOT = null;                               // { n: 5, have: 0, items: FACTS.loot }: the cover flies into it at T.loot

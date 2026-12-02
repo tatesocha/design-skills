@@ -1,4 +1,4 @@
-/* charles-studio-explainers: the stage, light and motion helpers for studio cards, on explainers-assets' kit.
+/* studio-explainers: the stage, light and motion helpers for studio cards, on explainers-assets' kit.
    kit/bundle.sh joins this file, the project's scenes/src/*.js (one builder per card) and kit/studio-card.js into
    scenes/cards.js, the one scene every asset names ("scene": "cards").
 

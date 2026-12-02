@@ -1,11 +1,11 @@
-/* cast.js: generated characters (tools/cast.py: Charles from a photo, a goo monster, a rival) as actors with the
+/* cast.js: generated characters (tools/cast.py: Tate from a photo, a goo monster, a rival) as actors with the
    critter's helpers. Extends window.AR; load after critter.js. Every timeline helper takes the timeline first and a scene
    time in seconds and only adds tweens and sets, so any frame renders on its own.
 
    A cast lives in assets/cast/<name>/ (poses/*.png on one canvas, cast.json). cast.json's "anchors" (written by
    `cast.py measure`, and by new/add/pose) say where each pose's feet, head top, face and hands are, so an actor stands
    by its feet at (x, y), is h px tall in its reference pose (head top to feet), and every pose, prop and hat lines up:
-     const me = AR.cast.make("#b03-cast", "charles", { id: "b03-me", x: 900, y: 590, h: 300, flip: true });
+     const me = AR.cast.make("#b03-cast", "tate", { id: "b03-me", x: 900, y: 590, h: 300, flip: true });
      AR.cast.hold(me, "megaphone");  AR.cast.wear(me, "crown");
      AR.cast.pose(tl, me, 0.4, "point");  AR.cast.say(tl, me, 0.5, "Comment GOD TIER");  AR.hop(tl, me, 1.1);
    cast.json is read once, when the scene builds (a synchronous read of a local file; nothing depends on time).
@@ -308,7 +308,7 @@
     /** the actor helpers' data (canvas, poses, anchors) for a cast name or folder */
     data: load,
     make,
-    /** the host of a blueprint: "critter" or "pal" (critter.js) or a cast.py character's folder name ("charles").
+    /** the host of a blueprint: "critter" or "pal" (critter.js) or a cast.py character's folder name ("tate").
      *  o: the critter's options (u, eyes, color, role, hold, wear) and the actor's (h, default 9.5u; face "left" turns
      *  a generated character to look left; pose) with id, x, y (the feet) */
     host(parent, who, o = {}) {

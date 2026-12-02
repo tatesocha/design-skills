@@ -1,6 +1,6 @@
 ---
 name: claude-editing
-description: "Edits Charles' raw talking-head footage into a finished Instagram Reel or TikTok: cuts dead space tight without clipping a word, keeps his last clean take, adds 2-3 word captions, overlays, splits, sound effects, music and a hook title when asked. Use when he shares a talking-head .MOV or .mp4 to edit, cut, caption or \"minoify\", or asks to fix any of that in a reel already cut this way."
+description: "Edits Tate's raw talking-head footage into a finished Instagram Reel or TikTok: cuts dead space tight without clipping a word, keeps his last clean take, adds 2-3 word captions, overlays, splits, sound effects, music and a hook title when asked. Use when he shares a talking-head .MOV or .mp4 to edit, cut, caption or \"minoify\", or asks to fix any of that in a reel already cut this way."
 compatibility: "Needs ffmpeg and ffprobe, Python 3 with numpy (scipy for level_voice.py, Pillow for the check sheets and captions.py), and uv to run faster-whisper for the voice map. On a Mac, avconvert converts iPhone HDR takes and Photos receives the finished reel. Uses the claude-editing repository's tools/reelkit, assets/music and assets/sound-effects when it runs there, and works in any folder without them."
 ---
 
@@ -12,7 +12,7 @@ compatibility: "Needs ffmpeg and ffprobe, Python 3 with numpy (scipy for level_v
 
 This skill runs long. After a context summary or a restart, re-read this file and the video's own notes (its README, `cuts.json`, the edit's plan) before going on.
 
-`<skill>` is this skill's folder. Its scripts run from the video's edit folder with the take at `../footage/raw.mov`, the layout Charles' repositories use; pass `--raw`, `--cuts` and `--work` when yours differs. The frame's numbers (safe area, caption band, slot sizes, pacing, loudness) are in `<skill>/reel-spec.json`, which the other editing skills read too.
+`<skill>` is this skill's folder. Its scripts run from the video's edit folder with the take at `../footage/raw.mov`, the layout this pipeline expects; pass `--raw`, `--cuts` and `--work` when yours differs. The frame's numbers (safe area, caption band, slot sizes, pacing, loudness) are in `<skill>/reel-spec.json`, which the other editing skills read too.
 
 
 # Decide these first
@@ -56,7 +56,7 @@ Walk these in order. Each step leaves a file, so a run that stops can pick up fr
 12. **Mix**: my levelled voice, the music 8-9 dB under it with no sidechain ducking, the effects at or under my voice, then one gain to -14 LUFS integrated through a look-ahead peak limiter.
 13. **Export** (Export), then walk the checklist below.
 
-When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit.py` renders steps 9-13 (captions, hook, overlays, splits, sound effects, the encode) and `mix_reel.py` makes the mix. Anywhere else, ffmpeg does the rest (`overlay` with `enable='between(t,a,b)'` for each asset, `gblur` for the blurred backdrop, and the mix with `loudnorm` and `alimiter`), then `<skill>/scripts/captions.py` burns the captions and the hook over it and encodes the export.
+When the repository has `tools/reelkit/` (an editing repository built for this skill), its `reelkit.py` renders steps 9-13 (captions, hook, overlays, splits, sound effects, the encode) and `mix_reel.py` makes the mix. Anywhere else, ffmpeg does the rest (`overlay` with `enable='between(t,a,b)'` for each asset, `gblur` for the blurred backdrop, and the mix with `loudnorm` and `alimiter`), then `<skill>/scripts/captions.py` burns the captions and the hook over it and encodes the export.
 
 
 # Before you show me a cut

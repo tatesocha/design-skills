@@ -12,7 +12,7 @@
      and every size of the video shows the same, and set have per beat: 0 on "here are five", 2 on "number three",
      here or in FACTS.lootAt = { b05: 0, b09: 2 }, keyed by scene id),
      FILL (the items that land in this beat: at = the word, show = when it pops into the host's hand, or null to fly
-     in from above), HOST ("critter", "pal", a cast.py character's folder such as "charles", or null), LOOK (role,
+     in from above), HOST ("critter", "pal", a cast.py character's folder such as "tate", or null), LOOK (role,
      colour; h for a generated character), T.end. The bar's label and counter are key text (43 px or more on the
      card). Needs cast.js. mount.py copies it to compositions/<id>.html with SCENE replaced. -->
 <template>
@@ -37,7 +37,7 @@
     // the slots filled on the cut: FACTS.lootAt[this scene's id] when names.js keeps the count, else this number
     const LOOT = { n: 5, have: (F.lootAt || {})["SCENE"] ?? 2, items: F.loot || [{ text: "📕" }, { text: "💡" }, { text: "🔥" }, { text: "📁" }, { text: "💰" }] };
     const FILL = [{ at: 0.55, show: 0.12 }];         // one per item that lands this beat (at: its word)
-    const HOST = "critter";                          // "critter", "pal", a cast.py character ("charles"), or null
+    const HOST = "critter";                          // "critter", "pal", a cast.py character ("tate"), or null
     const LOOK = { role: null, color: null, h: 250 };
     const TITLE = "INVENTORY";                       // a line over the bar, or null
     const tl = gsap.timeline({ paused: true });

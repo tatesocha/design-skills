@@ -66,7 +66,7 @@ to its hero instead of the whole scroll. A split's asset fills 1080 × 936 or 10
 
 Source preference: (1) the real page from the Wayback Machine on the right date, (2) official press images (Apple Newsroom,
 Microsoft, Google's blogs), (3) Wikimedia Commons, (4) English Wikipedia's non-free copies, only when nothing better exists,
-because they're small, (5) the creator's own page. No Pinterest re-uploads, no wallpaper sites, and nothing behind a login
+because they're small, (5) Tate's own page. No Pinterest re-uploads, no wallpaper sites, and nothing behind a login
 or paywall.
 
 ## The groups

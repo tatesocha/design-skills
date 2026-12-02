@@ -1,12 +1,12 @@
 ---
 name: reel-plans
-description: "Plans one of Charles' reels before he films it: tears down the reference, writes the script in his voice, sources real assets with licences, writes the caption and credits, picks the music, writes the edit's plan, and publishes a plan page with a moving mockup. Use when he gives a video idea or reference and wants the script, assets, caption or a mockup before filming, or a plan page updated."
+description: "Plans one of Tate's reels before he films it: tears down the reference, writes the script in his voice, sources real assets with licences, writes the caption and credits, picks the music, writes the edit's plan, and publishes a plan page with a moving mockup. Use when he gives a video idea or reference and wants the script, assets, caption or a mockup before filming, or a plan page updated."
 compatibility: "Needs Python 3 with Pillow and NumPy, ffmpeg and ffprobe, Google Chrome or Chromium, and Node 18+ with playwright-core for kit/playtest.mjs. Publishing the page needs the Artifact tool, and tearing down an Instagram reel needs a browser tool that runs JavaScript in the page. Captions are measured in macOS's Helvetica Neue (estimated elsewhere). Uses the claude-editing repository's formats/, templates/video/ and assets/music/ when it runs there; works in any video folder without them."
 ---
 
 # Goal
 
-Charles gives you an idea, and usually a reference. You give back everything up to the camera: the script he reads, the caption with its credits, the real assets with their sources, the music, `edit/plan.json`, and a link to the plan page, where the reel plays as a moving mockup over its music, beside the script, the caption options, the assets and the references. He reads the script, films and sends the footage. The one thing you may ask him for is his own angle on the topic, when scripting-voice needs it (step 5).
+Tate gives you an idea, and usually a reference. You give back everything up to the camera: the script he reads, the caption with its credits, the real assets with their sources, the music, `edit/plan.json`, and a link to the plan page, where the reel plays as a moving mockup over its music, beside the script, the caption options, the assets and the references. He reads the script, films and sends the footage. The one thing you may ask him for is his own angle on the topic, when scripting-voice needs it (step 5).
 
 The plan is a skeleton of the reel, not its edit. It predicts what claude-editing will make once his footage exists: which asset goes on which line, where it sits and how long it stays up. That skill decides how a video is edited, so this one sets no editing rule of its own. It mocks the reel up in the style the edit will use (Where the look comes from, below), and wherever the two disagree, the edit is right. After filming, the editing session starts from `edit/plan.json` as its first draft and changes whatever its rules or the real take call for.
 
@@ -22,12 +22,12 @@ In the video's folder: `videos/<video>/` copied from `templates/video/` when the
 
 | File | What it holds | Who reads it |
 | --- | --- | --- |
-| `SCRIPT.md` | What he says and nothing else, in his notes' format (step 5) | Charles, to film |
+| `SCRIPT.md` | What he says and nothing else, in his notes' format (step 5) | Tate, to film |
 | `edit/plan.json` | Every line in order with its on-screen text, its asset and where that sits, plus the hook, the music and the caption (`references/plan.md`) | The kit, and claude-editing as its first draft |
 | `assets/<dir>/<group>/` | The real images, with `sources.json` beside them | The kit, the edit and the credits |
 | `research/` | `REFERENCE.md` (the teardown), the research notes, `ASSET-BRIEF.md` | You, and the next video in the format |
 | `README.md` | The brief, the files, the published link, the caption ready to paste, what's checked | Everyone |
-| The published page | The player: the reel over its music, a little short of the window's height, a play bar with a **1×/2×** speed toggle and full screen at its end, the **Safe area** and **Instagram UI** toggles, and the music under them. Then **Script** (SCRIPT.md as written, each line jumping the reel there), **Caption** (each option with Copy), **Assets** (each asset as the reel shows it, with its source and licence) and **References** (every post, reel and video the plan came from, linked, with what it gave this video) | Charles, on his phone |
+| The published page | The player: the reel over its music, a little short of the window's height, a play bar with a **1×/2×** speed toggle and full screen at its end, the **Safe area** and **Instagram UI** toggles, and the music under them. Then **Script** (SCRIPT.md as written, each line jumping the reel there), **Caption** (each option with Copy), **Assets** (each asset as the reel shows it, with its source and licence) and **References** (every post, reel and video the plan came from, linked, with what it gave this video) | Tate, on his phone |
 
 `kit/page/` builds exactly that page. Never add panels, labels or menus around the player: clutter there is what made the early pages hard to judge, while the sections, both toggles and the speed toggle are what he uses.
 
@@ -122,7 +122,7 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
 
 ## 5. Write the lines and fit them
 
-- Write every spoken line with scripting-voice, which Charles asks for on every line he says. Its fixed format lines win. When a line needs his own angle (what he uses, built or thinks) and you don't have it, ask him in your reply and leave `<his angle>` in that line of SCRIPT.md. Never invent one. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
+- Write every spoken line with scripting-voice, which Tate asks for on every line he says. Its fixed format lines win. When a line needs his own angle (what he uses, built or thinks) and you don't have it, ask him in your reply and leave `<his angle>` in that line of SCRIPT.md. Never invent one. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
 - SCRIPT.md is what he reads and nothing else, laid out like his scripts note: the title in bold, `Text hook: <the hook on screen>`, then the lines he says, then the sign-off on its own line. A list reel numbers its lines (`1. Squash and stretch.`), each with a full stop, and starts the last with "And" ("And frequency of use."). A hack or explainer reel opens with its intro line, then gives each item its on-screen label in asterisks (`*Alpha borders*`) with the sentence he says under it. A roundup adds `GitHub:` and `Example:` lines under each label. No years, timings, screen notes, pronunciations or production notes: those go in `edit/plan.json` and the README, which replaces scripting-voice's screen notes in angle brackets. Why: he reads it straight off his phone while filming, and anything that isn't a line he says is in the way.
 - A hook title, only when he asked for one, raises the stakes and opens a question the reel answers. A label for the topic doesn't ("Both of these are 50% lightness"), so when nothing does, leave it off or use "<Topic> for dummies".
 - Put on-screen text that isn't his spoken words in the plan: a list label in `label`, the hook in `hook`. When a word is said differently from how it's written, `say` holds the spoken form and `label` the written one ("Glossy web two point oh buttons" and "Glossy Web 2.0 buttons").

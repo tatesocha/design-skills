@@ -8,7 +8,7 @@
      in #SCENE-world if the video has one.
      Edit: MONSTER (name, lv, the pal look: shape/color/eyes/wear, or a cast.py character: cast: "slop" (its folder in
      assets/cast; it is hurt and knocked out with its own poses), h), HOST (the hero: "critter", "pal", or a cast.py
-     character's folder: "charles"), HERO (role or hold, name, colour, u; h for a generated character), MOVES (one per
+     character's folder: "tate"), HERO (role or hold, name, colour, u; h for a generated character), MOVES (one per
      fix, in order; the last one KOs),
      HP (max, and optional after: [67, 33, 0]), ROUNDS (the rounds this beat shows, each with its T times: pick = the
      word that names the move, hit = the verb, banner = SUPER EFFECTIVE), T.end. A name written "@key" (a move, the
@@ -75,7 +75,7 @@
     const T = { end: 2.4 };
     const MONSTER = { name: "SLOP", lv: 99, shape: "pal", color: "purple", eyes: "angry", wear: ["horns"], u: 22, cast: null, h: 230 };
     // a cast.py character instead: cast: "slop" (assets/cast/slop/: hurt and ko poses, or the nearest it has)
-    const HOST = "critter";                       // the hero: "critter", "pal", or a cast.py character ("charles")
+    const HOST = "critter";                       // the hero: "critter", "pal", or a cast.py character ("tate")
     const HERO = { name: "YOU", role: "painter", color: null, u: 17, h: 230 };   // h: a generated character's height
     const MOVES = ["KILL GRADIENT", "STOP CENTERING", "DELETE EMOJI"];
     const HP = { max: 100, after: null };             // after: HP left after each move, e.g. [67, 33, 0]

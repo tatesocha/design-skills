@@ -23,7 +23,7 @@ Each PNG is the zone plus a 40 px margin, at 2x (2100x1160 for the default zone)
 1080x1920 grid: the same canvas and position list_reel.py composites, so the edit can lay these over the cut as they are.
 layout.json keeps every rectangle.
 
-Nothing may cover another image's subject (Charles, 16 Nov 2026: "make sure the overlap ... don't cover core subjects").
+Nothing may cover another image's subject (the original author, 16 Nov 2026: "make sure the overlap ... don't cover core subjects").
 Each image has a focus box, the part that has to stay in view, and a layout where anything lies over more than 1.5% of a
 focus box is thrown out, so images only overlap at their edges. By default the focus is the inner 80% of the image, and
 nearly all of it for the pick. Give an image its own "focus" when its subject sits off-centre (Nyan Cat's face at the

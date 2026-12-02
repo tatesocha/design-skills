@@ -1,13 +1,13 @@
 <!-- BLUEPRINT tier-list, tall card (laid out at 1280x1550, the card that covers the face; fills it edge to edge; the same scene as the wide blueprint, which lays itself out for both): a
      ranking. A tier board fills the frame: rows (GOD, S, A, B, C or your own) with a coloured label and a dark track.
      The items already ranked sit in their rows from the cut; on its word each new item drops from above into its row,
-     lands with a squash, the row label flashes and a stamp slams onto the tile. A head tile (pixel Charles, or any
+     lands with a squash, the row label flashes and a stamp slams onto the tile. A head tile (pixel Tate, or any
      image) can rocket from the bottom row to the top on the word, through every row with speed ghosts, gold rays
      behind it, and a crown can drop onto it.
      Use for: "ranked", "S tier", "god tier", "the best", "from clueless to...", resources dropped into their tier (the
      real cover, logo or app icon from source.py), a list said item by item.
      Edit: ROWS (key, label, colour; 3-6 rows), ITEMS (row, and img: "assets/real/x.jpg", or emoji: "📕", or cast:
-     "charles" for a head tile, or text; at: the word time it drops, or null when it is already in its row; stamp: the
+     "tate" for a head tile, or text; at: the word time it drops, or null when it is already in its row; stamp: the
      word that slams on it, true for the row's label, false for none; fit: "cover" for a photo), ROCKET (the tile, from
      and to rows, at: the word it lands on, crown: the word the crown drops on, or null; null for no rocket), CUT
      (cut-ins: [{t, row}] frames that row; row null cuts back to the whole board), T.end. Key text: row labels and
@@ -51,7 +51,7 @@
       { row: "s", emoji: "🔥", at: 0.35, stamp: true },
       { row: "a", emoji: "💡", at: 0.75, stamp: true },
     ];
-    const ROCKET = { tile: { emoji: "🙂" }, from: "c", to: "god", at: 1.1, crown: 1.35 };   // tile: {cast: "charles"} for a head tile; null: no rocket
+    const ROCKET = { tile: { emoji: "🙂" }, from: "c", to: "god", at: 1.1, crown: 1.35 };   // tile: {cast: "tate"} for a head tile; null: no rocket
     const CUT = [];                                    // e.g. [{ t: 0, row: "c" }, { t: 0.45, row: null }]
     const tl = gsap.timeline({ paused: true });
     AR.names();

@@ -31,7 +31,7 @@ Why: clean, correct UI side by sides didn't hold a scroll on my principles reels
    - a board game's free dice gift, a dating app's blurred likes, a year-in-review card, the App Store's ratings card;
    - an iOS reminder and its notification.
 
-   Use the app's own look (its type, its colours, its button style), without logos or mascots. Write the app's own copy, never a caption to the viewer. A person on the card is Charles (charles@example.com), never a stand-in like Maya, Noah or Sarah, which marks a screen as generated.
+   Use the app's own look (its type, its colours, its button style), without logos or mascots. Write the app's own copy, never a caption to the viewer. A person on the card is Tate (tate@example.com), never a stand-in like Maya, Noah or Sarah, which marks a screen as generated.
 
    **An idea before a template.** Only when there's no real moment to show, find the real-world object that is a pun on the principle:
    - an anchor for price anchoring, a wooden decoy duck for the decoy effect, a wax seal for commitment;
@@ -107,7 +107,7 @@ These replace SKILL.md's Build step and add to its checks.
    - Stop at the bar I named, or when three rounds in a row don't raise the score.
    - Fix by eye too. Collisions, clipped text and blow-outs show up on the sheets before any critic sees them.
 7. **Check every card for the six faults that reach finished cards,** and fix what fails:
-   - **Names and copy.** A person is Charles (charles@example.com) and a screen carries the app's own copy, never a stand-in name or a caption to the viewer. Why: a stand-in name marks the screen as generated, and a caption breaks the recreation.
+   - **Names and copy.** A person is Tate (tate@example.com) and a screen carries the app's own copy, never a stand-in name or a caption to the viewer. Why: a stand-in name marks the screen as generated, and a caption breaks the recreation.
    - **Entrances from nothing.** Nothing scales in from 0: start from 0.95 or more, or travel in. The one exception is a real instance's tell, which pops from 55% because its arrival is the event (`references/real-instances.md`, step 5). Why: real objects always have a shape, and a pop from nothing reads as cheap.
    - **Springs that overshoot more than 30%.** Keep `L.spring`'s c at 0.72 × √k or more: its default (k 260, c 18) overshoots 12%, and the approved cards ran k 300-500 with c 14-20. Rigid things don't squash at all. Why: more overshoot turns a material into a toy.
    - **Numbers that roll more than changed.** Only the digits that change roll (`roller`), the old digit up and out, the new one up and in, over 0.2 s. Why: rolling every digit hides which part changed.

@@ -1,6 +1,6 @@
 # Generated characters as actors (`cast.css`, `cast.js`)
 
-A character made with `tools/cast.py` (pixel Charles from a photo, a goo monster, a rival) acts like the critter:
+A character made with `tools/cast.py` (pixel Tate from a photo, a goo monster, a rival) acts like the critter:
 placed by its feet, flipped, posed, holding and wearing library props, talking in the critter's bubbles, hopping
 with a ground shadow. cast.js reads `assets/cast/<name>/cast.json` once when a scene builds; its anchors (written
 by `cast.py measure`, and by new/add/pose) say where each pose's feet, head top, face and hands are. A cast without
@@ -8,7 +8,7 @@ anchors logs a warning: run `python3 <skill>/tools/cast.py measure assets/cast/<
 before giving it hand props: when a hand dot sits inside the body (arms held against the torso fool the measure),
 set that pose's hand points in cast.json by hand, and note them, because running `measure` again overwrites them.
 
-Any blueprint that features the host takes `HOST`: "critter" (the default), "pal", or a cast folder ("charles").
+Any blueprint that features the host takes `HOST`: "critter" (the default), "pal", or a cast folder ("tate").
 Critter-only calls (`AR.crit.eyes`, `AR.crit.arms`) do nothing to an actor, and `AR.cast.act` does nothing to a
 critter, so a blueprint calls both. Options in u (bob amp, hop h, knock dx) mean the same on both: an actor is 8u
 tall for them. Props are sized in u where a head is 8u wide.
