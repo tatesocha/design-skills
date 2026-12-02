@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check every internal link in the repo's Markdown files.
 
-Copied from tatesocha/engineering-playbook (MIT), with two changes: templates/ is
-skipped, and heading anchors keep their inline code the way GitHub does.
+Copied from tatesocha/engineering-playbook (MIT), with three changes: templates/ is
+skipped, heading anchors keep their inline code the way GitHub does, and
+scripts/link-ignore.json lists reasoned exceptions in vendored upstream files.
 
 Checks relative links to files and folders, and #anchors against the headings of
 the target file (GitHub's slug rules). External http(s) and mailto links are
@@ -19,6 +20,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import fnmatch
+import json
 import os
 import re
 import sys
@@ -119,8 +122,26 @@ def check_target(src: str, target: str, root: str) -> str | None:
     return None
 
 
+def load_ignores(root: str) -> list[dict]:
+    """Known, reasoned exceptions in scripts/link-ignore.json: each needs file, target and why."""
+    path = os.path.join(root, "scripts", "link-ignore.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        rules = json.load(fh)
+    for r in rules:
+        if not (r.get("file") and r.get("target") and r.get("why")):
+            raise SystemExit(f"link-ignore.json entry needs file, target and why: {r}")
+    return rules
+
+
+def ignored(rules: list[dict], rel: str, target: str) -> bool:
+    return any(fnmatch.fnmatch(rel, r["file"]) and fnmatch.fnmatch(target, r["target"]) for r in rules)
+
+
 def run(root: str, show_external: bool = False) -> tuple[int, list[str], list[str]]:
     root = os.path.abspath(root)
+    rules = load_ignores(root)
     errors, external = [], []
     checked = 0
     for md in markdown_files(root):
@@ -136,7 +157,7 @@ def run(root: str, show_external: bool = False) -> tuple[int, list[str], list[st
                     external.append(f"{rel}:{n}: {target}")
                     continue
                 err = check_target(md, target, root)
-                if err:
+                if err and not ignored(rules, rel.replace(os.sep, "/"), target):
                     errors.append(f"{rel}:{n}: {err}")
     return checked, errors, external
 

@@ -1,19 +1,17 @@
 # Design
 
-_Charles Liu's words, kept as he wrote them. Where these skills come from: [UPSTREAM.md](../../UPSTREAM.md)._
-
-The skills I use on the apps I build: first make a screen look designed, then make it feel finished.
-charles-ux-animation is the most requested skill I have: people have commented MOTION for it more than 4,000 times.
+Skills for app UI: first make a screen look designed, then make it feel finished.
+ux-animation is the most requested of them.
 
 | Skill | Use it when |
 | --- | --- |
-| [charles-unslop](charles-unslop/) | A screen looks AI-generated and you want it to look designed |
-| [charles-polish](charles-polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
-| [charles-ux-animation](charles-ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
-| [charles-color-analysis](charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
-| [charles-unreasonable-craft](charles-unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
-| [charles-store-screenshots](charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
-| [charles-create-graphics](charles-create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
+| [unslop](unslop/) | A screen looks AI-generated and you want it to look designed |
+| [polish](polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
+| [ux-animation](ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
+| [color-analysis](color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
+| [unreasonable-craft](unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
+| [store-screenshots](store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
+| [create-graphics](create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
 
 Install one with `npx skills add tatesocha/design-skills --skill <name>`, or the whole shelf in Claude Code:
 

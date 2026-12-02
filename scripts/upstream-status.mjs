@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Says whether Charles' repository has moved past the commit this copy is pinned to (UPSTREAM.md).
+// Says whether the upstream charles-skills repository has moved past the commit this copy is pinned to (UPSTREAM.md).
 // Read-only: it runs `git ls-remote` against the public upstream and changes nothing.
 //   node scripts/upstream-status.mjs          exit 0 either way, prints the state
 //   node scripts/upstream-status.mjs --strict exit 1 when upstream has new commits

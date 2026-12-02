@@ -1,4 +1,4 @@
-# charles-NAME
+# NAME
 
 <!-- Real output straight under the title: a before/after picture, or a short clip if the skill is about motion.
      Put it in examples/, about 1,200 px wide and under 400 KB. The alt text says what's in it. -->
@@ -8,7 +8,7 @@
 One sentence on what this skill makes or fixes.
 
 ```bash
-npx skills add tatesocha/design-skills --skill charles-NAME
+npx skills add tatesocha/design-skills --skill NAME
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or
@@ -28,8 +28,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## Try it
 
 ```text
-/charles-NAME a real request someone would type
-/charles-NAME another one
+/NAME a real request someone would type
+/NAME another one
 ```
 
 ## Needs

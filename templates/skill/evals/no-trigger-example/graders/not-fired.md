@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?charles-NAME"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?NAME"'
 min: 0
 max: 0
 ---

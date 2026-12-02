@@ -1,0 +1,4 @@
+# Apple's HIG pages are written locally by scripts/pull-hig.mjs and never committed here.
+*.md
+!liquid-glass.md
+!README.md

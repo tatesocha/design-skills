@@ -1,44 +1,60 @@
 # Design skills
 
 [![checks](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Source: charles-skills](https://img.shields.io/badge/source-LemonFace0309%2Fcharles-skills-555)](https://github.com/LemonFace0309/charles-skills)
+[![Skills: 184](https://img.shields.io/badge/skills-184-555)](#install)
 
-21 skills for designing apps, making explainer videos and everyday tasks, for Claude Code, Codex and any agent that
-reads `SKILL.md`. They are [Charles Liu's skills](https://github.com/LemonFace0309/charles-skills), copied here under
-their MIT license with his copyright kept. [UPSTREAM.md](UPSTREAM.md) records the exact commit and how to pull in his
-updates.
-
-The READMEs inside `skills/` are Charles' own words, kept as he wrote them, so "I" in them is Charles.
+A curated, tested set of design, marketing and content skills for Claude Code, Codex and any agent that reads
+`SKILL.md`: make UI look designed, review it against Apple's guidelines, build sites with taste, plan and edit video,
+write marketing and social content. One marketplace, nine plugins, with every plugin's structure and links checked on every change.
 
 <p align="center">
-<a href="skills/drops/charles-hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="charles-hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
-<a href="skills/design/charles-ux-animation/"><img src=".github/assets/ux-animation.webp" width="49%" alt="charles-ux-animation: a shoe added to the bag. The button presses, a copy of the shoe arcs into the bag and the count lands"></a>
-<a href="skills/design/charles-store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="charles-store-screenshots: the first three frames of a Strava set, with one route running across all three"></a>
-<a href="skills/drops/charles-create-posters/"><img src=".github/assets/create-posters.jpg" width="49%" alt="charles-create-posters: a mouse under a Mickey-shaped shadow for Disney, and a ghost in a bedsheet for Snapchat"></a>
-<a href="skills/editing/charles-explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="charles-explainers-assets: six playful explainer cards: a prize wheel, You're a runner, a timed chest, a hungry Tamagotchi, a 46-day streak and top 2%"></a>
-<a href="skills/editing/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
+<a href="skills/drops/hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
+<a href="skills/design/ux-animation/"><img src=".github/assets/ux-animation.webp" width="49%" alt="ux-animation: a shoe added to the bag. The button presses, a copy of the shoe arcs into the bag and the count lands"></a>
+<a href="skills/design/store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="store-screenshots: the first three frames of a Strava set, with one route running across all three"></a>
+<a href="skills/drops/create-posters/"><img src=".github/assets/create-posters.jpg" width="49%" alt="create-posters: a mouse under a Mickey-shaped shadow for Disney, and a ghost in a bedsheet for Snapchat"></a>
+<a href="skills/editing/explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="explainers-assets: six playful explainer cards: a prize wheel, You're a runner, a timed chest, a hungry Tamagotchi, a 46-day streak and top 2%"></a>
+<a href="skills/editing/3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
 </p>
 
 ## Install
 
-In Claude Code, add the marketplace once, then install the plugins you want:
+In Claude Code, install any plugin in one step:
 
 ```text
-/plugin marketplace add tatesocha/design-skills
-/plugin install design@design-skills
+/plugin install design --marketplace tatesocha/design-skills
+/plugin install drops --marketplace tatesocha/design-skills
+/plugin install editing --marketplace tatesocha/design-skills
+/plugin install qol --marketplace tatesocha/design-skills
+/plugin install apple-design --marketplace tatesocha/design-skills
+/plugin install taste-skill --marketplace tatesocha/design-skills
+/plugin install impeccable --marketplace tatesocha/design-skills
+/plugin install marketing --marketplace tatesocha/design-skills
+/plugin install social-media --marketplace tatesocha/design-skills
 ```
+
+On Claude Code before 2.1.275, run `/plugin marketplace add tatesocha/design-skills` once, then
+`/plugin install design@design-skills`. A plugin skill is called with its plugin in front, like
+`/design:unslop`. Get updates with `/plugin marketplace update design-skills`, or turn on auto-update for it
+under `/plugin` > Marketplaces.
 
 | Plugin | Skills | What it's for |
 | --- | --- | --- |
 | `design` | 7 | Make UI look designed and feel finished: unslop, polish, motion, award-level craft, colour critique, App Store screenshots, printed-looking posters and stamps |
 | `drops` | 5 | One craft each, done deep: landing-page hero mockups, design tips, laws of UX, brand posters, a pre-launch app audit |
-| `editing` | 6 | Charles' reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
+| `editing` | 6 | His reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
 | `qol` | 3 | Everyday helpers: explain anything clearly, learn a topic in minutes, find what's filling your Mac |
+| `apple-design` | 1 | Review iOS, macOS and cross-platform screens against Apple's HIG (run its pull script once, below) |
+| `taste-skill` | 1 | Build a company website at the figma.com level: one system, real photos and product UI, checked in a browser |
+| `impeccable` | 1 | Design, critique, audit, polish and animate a frontend: 24 commands in one skill |
+| `marketing` | 53 | Copywriting, CRO, launch, pricing, SEO, paid ads, ad creative, email |
+| `social-media` | 107 | Brand profile, voice, templates, platform specs, post and script writers, image and video tools |
 
-Install the others the same way (`/plugin install drops@design-skills`, and so on). A plugin skill is called with its
-plugin in front, like `/design:charles-unslop`. Get updates with `/plugin marketplace update design-skills`, or turn on
-auto-update for it under `/plugin` > Marketplaces.
+Two collections need one extra step for full use, because part of them can't be published here:
+
+- `apple-design`: Apple's guideline pages are Apple's text, so they're fetched on your machine. After installing, run
+  `node scripts/pull-hig.mjs` in the skill's folder ([details](vendor/apple-design/PROVENANCE.md)).
+- `editing`'s `3d-explainers`: its head and hand models are left out
+  ([details](skills/editing/3d-explainers/kit/models/README.md)).
 
 <details>
 <summary>With npx skills, or by hand</summary>
@@ -54,14 +70,14 @@ npx skills add tatesocha/design-skills --skill '*'
 One skill:
 
 ```bash
-npx skills add tatesocha/design-skills --skill charles-unslop
+npx skills add tatesocha/design-skills --skill unslop
 ```
 
 By hand, copy a skill's folder into `~/.claude/skills/` for Claude Code or `~/.agents/skills/` for Codex:
 
 ```bash
 git clone https://github.com/tatesocha/design-skills
-cp -R design-skills/skills/design/charles-unslop ~/.claude/skills/
+cp -R design-skills/skills/design/unslop ~/.claude/skills/
 ```
 
 Pick one way to install: a skill installed two ways loads twice.
@@ -73,105 +89,102 @@ Pick one way to install: a skill installed two ways loads twice.
 Start a new session, then ask for it by name:
 
 ```text
-/charles-unslop this login page
-/charles-color-analysis critique the colours of my landing-page hero, hero.png
-/charles-ux-animation the add-to-cart flow
-/charles-hero-mockups four landing-page heroes for a ceramics studio, from my reference folder
-/charles-store-screenshots three App Store screenshot sets for my habit tracker, from the captures in ./shots
-/charles-learn-anything help me understand anti-aliasing
+/unslop this login page
+/color-analysis critique the colours of my landing-page hero, hero.png
+/ux-animation the add-to-cart flow
+/hero-mockups four landing-page heroes for a ceramics studio, from my reference folder
+/store-screenshots three App Store screenshot sets for my habit tracker, from the captures in ./shots
+/learn-anything help me understand anti-aliasing
 ```
 
-Codex uses `$charles-unslop` instead of the slash.
+Codex uses `$unslop` instead of the slash.
 
 ## The skills
 
-### [Design](skills/design/): for the apps he builds
-
-charles-ux-animation is Charles' most requested skill: people have commented MOTION on his reels for it more than 4,000 times.
+### [Design](skills/design/): app and site UI
 
 | Skill | Use it when |
 | --- | --- |
-| [charles-unslop](skills/design/charles-unslop/) | A screen looks AI-generated and you want it to look designed |
-| [charles-polish](skills/design/charles-polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
-| [charles-ux-animation](skills/design/charles-ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
-| [charles-color-analysis](skills/design/charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
-| [charles-unreasonable-craft](skills/design/charles-unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
-| [charles-store-screenshots](skills/design/charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
-| [charles-create-graphics](skills/design/charles-create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
+| [unslop](skills/design/unslop/) | A screen looks AI-generated and you want it to look designed |
+| [polish](skills/design/polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
+| [ux-animation](skills/design/ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
+| [color-analysis](skills/design/color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
+| [unreasonable-craft](skills/design/unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
+| [store-screenshots](skills/design/store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
+| [create-graphics](skills/design/create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
 
 ### [Drops](skills/drops/): specialist skills, one craft each
 
-Each drop goes deep on a single craft.
+| Skill | Use it when |
+| --- | --- |
+| [hero-mockups](skills/drops/hero-mockups/) | You want to see a landing page's look before you build it, or pitch a client three art directions as finished images |
+| [design-tips](skills/drops/design-tips/) | Your screen works but looks thrown together: long text centred, grey greys, one heavy shadow, buttons labelled Submit and empty states with nowhere to go |
+| [design-laws](skills/drops/design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
+| [create-posters](skills/drops/create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
+| [app-audit](skills/drops/app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
+
+### [Editing](skills/editing/): a talking-head reel pipeline
+
+Built around one creator's workflow and voice: swap in your own voice files and paths before relying on them.
 
 | Skill | Use it when |
 | --- | --- |
-| [charles-hero-mockups](skills/drops/charles-hero-mockups/) | You want to see a landing page's look before you build it, or pitch a client three art directions as finished images |
-| [charles-design-tips](skills/drops/charles-design-tips/) | Your screen works but looks thrown together: long text centred, grey greys, one heavy shadow, buttons labelled Submit and empty states with nowhere to go |
-| [charles-design-laws](skills/drops/charles-design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
-| [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
-| [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
-
-### [Editing](skills/editing/): how he makes his reels
-
-| Skill | Use it when |
-| --- | --- |
-| [charles-reel-plans](skills/editing/charles-reel-plans/) | You have a video idea and a reference, and want the script, real assets, caption and music before you film |
-| [charles-scripting-voice](skills/editing/charles-scripting-voice/) | A script sounds like AI and you want it to sound like you talking |
-| [charles-claude-editing](skills/editing/charles-claude-editing/) | You have raw talking-head footage and want a finished reel with captions, overlays and music |
-| [charles-explainers-assets](skills/editing/charles-explainers-assets/) | A line in your video explains something and needs a visual that teaches it, timed to your words, in a clean look or a playful look |
-| [charles-3d-explainers](skills/editing/charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
-| [charles-arcade-assets](skills/editing/charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
+| [reel-plans](skills/editing/reel-plans/) | You have a video idea and a reference, and want the script, real assets, caption and music before you film |
+| [scripting-voice](skills/editing/scripting-voice/) | A script sounds like AI and you want it to sound like you talking |
+| [claude-editing](skills/editing/claude-editing/) | You have raw talking-head footage and want a finished reel with captions, overlays and music |
+| [explainers-assets](skills/editing/explainers-assets/) | A line in your video explains something and needs a visual that teaches it, timed to your words, in a clean look or a playful look |
+| [3d-explainers](skills/editing/3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
+| [arcade-assets](skills/editing/arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
 
 ### [QoL](skills/qol/): small things that save time
 
 | Skill | Use it when |
 | --- | --- |
-| [charles-eli14](skills/qol/charles-eli14/) | You want something explained clearly, the way a great teacher would explain it to a sharp 14-year-old |
-| [charles-learn-anything](skills/qol/charles-learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
-| [charles-storage-cleanup](skills/qol/charles-storage-cleanup/) | Your Mac is out of space and you want to know what's safe to delete |
+| [eli14](skills/qol/eli14/) | You want something explained clearly, the way a great teacher would explain it to a sharp 14-year-old |
+| [learn-anything](skills/qol/learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
+| [storage-cleanup](skills/qol/storage-cleanup/) | Your Mac is out of space and you want to know what's safe to delete |
 
-## Credit
+### More collections
 
-Every skill here was made by Charles Liu ([GitHub](https://github.com/LemonFace0309),
-[Instagram](https://www.instagram.com/charles.unemployed/)), who shows them working in his reels. The source is
-[LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills); improvements belong there first.
+| Plugin | Use it when |
+| --- | --- |
+| [apple-design](vendor/apple-design/) | You want an iOS, macOS or cross-platform screen reviewed against Apple's Human Interface Guidelines |
+| [taste-skill](vendor/taste-skill/) | You need a company website that looks art-directed, not assembled from a template |
+| [impeccable](vendor/impeccable/) | You want to design, critique, audit, polish or animate a frontend with one command set |
+| [marketing](vendor/marketingskills/) | You need copy, conversion, launch, pricing, SEO or ad work |
+| [social-media](vendor/social-media-skills/) | You're planning, writing or designing social posts and short video |
 
-### Who the skills draw on
+[vendor/awesome-design-md/](vendor/awesome-design-md/) holds 84 reference DESIGN.md files describing well-known sites'
+design languages, to hand an agent as a style starting point.
 
-Charles credits these sources:
+## Give the skills your brand first
 
-- `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
-  Kowalski's unslop design skill.
-- `charles-polish` is built from Emil Kowalski's UI polish and animation skills and Josh Puckett's Interface Craft.
-- `charles-ux-animation` is built on Disney's 12 principles of animation (Frank Thomas and Ollie Johnston, *The
-  Illusion of Life*), Raphael Salaja's [userinterface.wiki](https://www.userinterface.wiki), Jon Yablonski's
-  [Laws of UX](https://lawsofux.com), Emil Kowalski's animation skill and his
-  [Practical Animation Tips](https://animations.dev/learn/animation-theory/practical-animation-tips) lesson, and the
-  [Animations](https://www.interfacecraft.dev/library/animation-tips) lesson in Josh Puckett's Interface Craft. Its
-  README credits each one.
-- `charles-design-tips` takes twelve of its tips from Dan Liu's threads on
-  [text layout](https://x.com/danliu/status/1576997489529344001) and
-  [choosing colors](https://x.com/danliu/status/1579536039139758080), and eight from Emil Kowalski's design rules
-  ([aiforui.dev](https://aiforui.dev)).
-- `charles-design-laws` is built on Jon Yablonski's [Laws of UX](https://lawsofux.com), Jakob Nielsen's
-  [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/), Eric Johnson and Daniel
-  Goldstein's 2003 study of defaults, and Raphael Salaja's [userinterface.wiki](https://www.userinterface.wiki).
-- `charles-app-audit` merges ideas from the security skills of Anthropic, Cloudflare, OpenAI, Sentry and Trail of
-  Bits, raroque's vibe-security-skill and BehiSecc's VibeSec-Skill, with OWASP's Top 10 lists and the platforms' and
-  regulators' own rules. Its README links each one.
+Most of these skills look for a few files in your project before they make anything. With them in place, the first
+draft is on brand; without them, the skill asks again or guesses.
 
+| File | Read by | What goes in it |
+| --- | --- | --- |
+| `DESIGN.md` | impeccable (every command), the marketing image skill (as `.agents/design.md`) | Colours, type, spacing, motion, icons, photo and illustration style |
+| `PRODUCT.md` | impeccable | What the product does, who it's for, what you never claim |
+| `tokens.json` | impeccable, social design-and-templates | The same colours, fonts and spacing as data |
+| `.agents/product-marketing.md` | every marketing skill | Positioning, audience, pricing, approved claims |
+| `brand-profile.md` | every social skill | Who you are, what you post, your stance on AI-made media, example posts |
+| `voice.md` | social voice-builder and the writer skills | How you sound, words you use and avoid |
 
-## License
+Keep claims and prices in these files to what you've actually approved: the skills repeat them as written.
 
-MIT, copyright (c) 2026 Charles Liu: see [LICENSE](LICENSE), kept exactly as he published it. The exceptions travel
-with their files:
+[RESOURCES.md](RESOURCES.md) lists the component libraries, icon sets and inspiration galleries worth reaching for.
 
-- `charles-unslop` is CC BY 4.0, like the [unslop](https://github.com/heydamir/unslop) it's adapted from.
-- The fonts in the kits are under the SIL Open Font License, each with its licence beside it.
-- The Earth textures in `charles-3d-explainers/kit` are CC BY 4.0 (Solar System Scope): credit them in a video's
-  description when they show.
+## Credits and licences
 
-One difference from Charles' repository: the three AI-generated 3D models behind `charles-3d-explainers`' people props
-(head, ear, hand) are left out, because their generator's licence doesn't clearly allow public redistribution in every
-country. [The models folder's README](skills/editing/charles-3d-explainers/kit/models/README.md) says how to add them
-for your own use.
+These skills come from their authors' open-source work, adapted and packaged here. Each keeps its licence and
+copyright, and [NOTICE.md](NOTICE.md) lists them all:
+
+- `skills/`: Charles Liu, [charles-skills](https://github.com/LemonFace0309/charles-skills) (MIT). `unslop` is
+  CC BY 4.0 after Damir Sokolovsky's [unslop](https://github.com/heydamir/unslop).
+- `vendor/`: Peilin Wu (MIT), Leonxlnx (MIT), Paul Bakaus (Apache 2.0), Corey Haines (MIT), Frank Heijdenrijk (MIT)
+  and VoltAgent (MIT). Each folder's `PROVENANCE.md` names the source commit.
+
+Two things can't be published here and are fetched or added on your machine instead: Apple's guideline pages for
+`apple-design`, and the generated head and hand models for `3d-explainers`. [UPSTREAM.md](UPSTREAM.md) explains both
+and how updates are pulled in.
