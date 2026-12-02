@@ -1,5 +1,7 @@
 # Editing
 
+_Charles Liu's words, kept as he wrote them. Where these skills come from: [UPSTREAM.md](../../UPSTREAM.md)._
+
 How I make my reels, from the plan to the export. They're written for my workflow (my folders, my music library, my
 voice), so expect to change a few paths to fit yours.
 
@@ -12,8 +14,8 @@ voice), so expect to change a few paths to fit yours.
 | [charles-3d-explainers](charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
 | [charles-arcade-assets](charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
 
-Install one with `npx skills add LemonFace0309/charles-skills --skill <name>`, or the whole shelf in Claude Code:
+Install one with `npx skills add tatesocha/design-skills --skill <name>`, or the whole shelf in Claude Code:
 
 ```text
-/plugin install editing --marketplace LemonFace0309/charles-skills
+/plugin install editing --marketplace tatesocha/design-skills
 ```

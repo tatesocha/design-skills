@@ -1,5 +1,7 @@
 # Design
 
+_Charles Liu's words, kept as he wrote them. Where these skills come from: [UPSTREAM.md](../../UPSTREAM.md)._
+
 The skills I use on the apps I build: first make a screen look designed, then make it feel finished.
 charles-ux-animation is the most requested skill I have: people have commented MOTION for it more than 4,000 times.
 
@@ -13,8 +15,8 @@ charles-ux-animation is the most requested skill I have: people have commented M
 | [charles-store-screenshots](charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
 | [charles-create-graphics](charles-create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
 
-Install one with `npx skills add LemonFace0309/charles-skills --skill <name>`, or the whole shelf in Claude Code:
+Install one with `npx skills add tatesocha/design-skills --skill <name>`, or the whole shelf in Claude Code:
 
 ```text
-/plugin install design --marketplace LemonFace0309/charles-skills
+/plugin install design --marketplace tatesocha/design-skills
 ```

@@ -1,22 +1,15 @@
-<p align="center">
-  <a href="https://www.instagram.com/charles.unemployed/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.webp">
-      <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.webp">
-      <img alt="Charles' Skills, for Claude Code and Codex" src=".github/assets/banner-light.webp" width="680">
-    </picture>
-  </a>
-</p>
+# Design skills
 
-# Charles' skills
-
-[![skills.sh](https://skills.sh/b/LemonFace0309/charles-skills)](https://skills.sh/LemonFace0309/charles-skills)
+[![checks](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Instagram](https://img.shields.io/badge/instagram-%40charles.unemployed-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/charles.unemployed/)
+[![Source: charles-skills](https://img.shields.io/badge/source-LemonFace0309%2Fcharles-skills-555)](https://github.com/LemonFace0309/charles-skills)
 
-The skills I use to design apps and make my reels, for Claude Code, Codex and any agent that reads `SKILL.md`. I show
-them working in my reels on [Instagram](https://www.instagram.com/charles.unemployed/), and every skill I've given away
-there lives here.
+21 skills for designing apps, making explainer videos and everyday help, for Claude Code, Codex and any agent that
+reads `SKILL.md`. They are [Charles Liu's skills](https://github.com/LemonFace0309/charles-skills), copied here under
+their MIT license with his copyright kept. [UPSTREAM.md](UPSTREAM.md) records the exact commit and how to pull in his
+updates.
+
+The READMEs inside `skills/` are Charles' own words, kept as he wrote them, so "I" in them is Charles.
 
 <p align="center">
 <a href="skills/drops/charles-hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="charles-hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
@@ -29,42 +22,51 @@ there lives here.
 
 ## Install
 
-```bash
-npx skills add LemonFace0309/charles-skills --skill '*'
-```
-
-That installs every skill. Add `-g` to install them for every project, not only this one. For one skill, name it:
+This repository is private, so your machine needs GitHub access first. If `git clone` of a private repo already works
+for you, skip this:
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-unslop
+gh auth login && gh auth setup-git
 ```
 
-Leave off `--skill` to pick from a list grouped by shelf.
+Then, in Claude Code, add the marketplace once and install the shelves you want:
+
+```text
+/plugin marketplace add tatesocha/design-skills
+/plugin install design@design-skills
+/plugin install drops@design-skills
+/plugin install editing@design-skills
+/plugin install qol@design-skills
+```
+
+A plugin skill is called with its shelf in front, like `/design:charles-unslop`. Updates arrive with
+`/plugin marketplace update design-skills`, or turn on auto-update for it under `/plugin` > Marketplaces.
 
 <details>
-<summary>Claude Code plugins, or by hand</summary>
+<summary>With npx skills, or by hand</summary>
 
 <br>
 
-In Claude Code you can add a whole shelf at once:
+Every skill, for this project (add `-g` for every project):
 
-```text
-/plugin install design --marketplace LemonFace0309/charles-skills
-/plugin install drops --marketplace LemonFace0309/charles-skills
-/plugin install editing --marketplace LemonFace0309/charles-skills
-/plugin install qol --marketplace LemonFace0309/charles-skills
+```bash
+npx skills add tatesocha/design-skills --skill '*'
 ```
 
-On Claude Code before 2.1.275, run `/plugin marketplace add LemonFace0309/charles-skills` first, then
-`/plugin install design@charles-skills`. A plugin skill is called with its shelf in front, like
-`/design:charles-unslop`. Pick one way to install: a skill installed both ways loads twice.
+One skill:
+
+```bash
+npx skills add tatesocha/design-skills --skill charles-unslop
+```
 
 By hand, copy a skill's folder into `~/.claude/skills/` for Claude Code or `~/.agents/skills/` for Codex:
 
 ```bash
-git clone https://github.com/LemonFace0309/charles-skills
-cp -R charles-skills/skills/design/charles-unslop ~/.claude/skills/
+git clone https://github.com/tatesocha/design-skills
+cp -R design-skills/skills/design/charles-unslop ~/.claude/skills/
 ```
+
+Pick one way to install: a skill installed two ways loads twice.
 
 </details>
 
@@ -85,9 +87,9 @@ Codex uses `$charles-unslop` instead of the slash.
 
 ## The skills
 
-### [Design](skills/design/): for the apps I build
+### [Design](skills/design/): for the apps he builds
 
-charles-ux-animation is the most requested skill I have: people have commented MOTION for it more than 4,000 times.
+charles-ux-animation is Charles' most requested skill: people have commented MOTION on his reels for it more than 4,000 times.
 
 | Skill | Use it when |
 | --- | --- |
@@ -111,7 +113,7 @@ Each drop goes deep on a single craft.
 | [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
 | [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
 
-### [Editing](skills/editing/): how I make my reels
+### [Editing](skills/editing/): how he makes his reels
 
 | Skill | Use it when |
 | --- | --- |
@@ -130,7 +132,15 @@ Each drop goes deep on a single craft.
 | [charles-learn-anything](skills/qol/charles-learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
 | [charles-storage-cleanup](skills/qol/charles-storage-cleanup/) | Your Mac is out of space and you want to know what's safe to delete |
 
-## Credits
+## Credit
+
+Every skill here was made by Charles Liu ([GitHub](https://github.com/LemonFace0309),
+[Instagram](https://www.instagram.com/charles.unemployed/)), who shows them working in his reels. The source is
+[LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills); improvements belong there first.
+
+### Who the skills draw on
+
+Charles credits these sources:
 
 - `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
   Kowalski's unslop design skill.
@@ -152,8 +162,14 @@ Each drop goes deep on a single craft.
   Bits, raroque's vibe-security-skill and BehiSecc's VibeSec-Skill, with OWASP's Top 10 lists and the platforms' and
   regulators' own rules. Its README links each one.
 
+
 ## License
 
-MIT, except `charles-unslop`, which is CC BY 4.0 like the unslop it's adapted from. The fonts in the editing kits are
-under the SIL Open Font License, with each licence beside its font, and the Earth textures and 3D models in
-`charles-3d-explainers/kit` list their sources and licences in a `NOTICE.md` beside them.
+MIT, copyright (c) 2026 Charles Liu: see [LICENSE](LICENSE), kept exactly as he published it. The exceptions travel
+with their files:
+
+- `charles-unslop` is CC BY 4.0, like the [unslop](https://github.com/heydamir/unslop) it's adapted from.
+- The fonts in the kits are under the SIL Open Font License, each with its licence beside it.
+- The Earth textures in `charles-3d-explainers/kit` are CC BY 4.0 (Solar System Scope), and the 3D models there were
+  generated with fal.ai under its terms. Each folder's `NOTICE.md` has the details. Read the models' notice before you
+  publish this repository or ship those files outside your own videos.

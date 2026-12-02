@@ -6,7 +6,7 @@ Makes your screens look designed instead of thrown together: 20 practical design
 whenever it builds or reviews a screen.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-design-tips
+npx skills add tatesocha/design-skills --skill charles-design-tips
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

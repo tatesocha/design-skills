@@ -1,4 +1,35 @@
-# Working in charles-skills
+# Working in design-skills
+
+## Working in this copy
+
+This repository is Tate Socha's copy of Charles Liu's [charles-skills](https://github.com/LemonFace0309/charles-skills),
+pinned and explained in `UPSTREAM.md`. The rest of this file is Charles' own guide, kept so agents follow his
+conventions; where it names Charles' Macs, his ManyChat short links or "only when Charles asks", read it as describing
+upstream, not this copy.
+
+- Keep the skills as Charles wrote them. Fix a skill upstream-first in spirit: change one here only when Tate asks, and
+  note the change in `UPSTREAM.md` so the next sync keeps it.
+- Never rename a skill or drop the `charles-` prefix: the names are how installs, the marketplace and his credit find
+  them.
+- Keep `LICENSE`, the CC BY credit in `charles-unslop`, every `OFL-*`/`LICENSE-*` file beside its font and every
+  `NOTICE.md`. `tests/test_copy.py` fails if one goes missing.
+- Install lines name `tatesocha/design-skills` (`scripts/skills.mjs` `REPO`); `scripts/check.mjs` fails one that doesn't.
+- The repository is private. Before making it public, read
+  `skills/editing/charles-3d-explainers/kit/models/NOTICE.md`: the generated 3D models carry fal.ai's terms.
+
+Before you hand back a change, run all three and quote the results:
+
+```bash
+node scripts/check.mjs
+python3 -I scripts/check_links.py
+python3 -m unittest discover -s tests -t . -v
+```
+
+Run `claude plugin validate .` after touching `.claude-plugin/` or `skills/`, and `node scripts/upstream-status.mjs`
+before a sync.
+
+---
+
 
 Charles' public skills for Claude Code, Codex and any agent that reads `SKILL.md`. Most visitors arrive from an
 Instagram DM on their phone, looking for one skill, so the READMEs come first and the links must never break.

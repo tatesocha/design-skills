@@ -16,7 +16,7 @@ Agents with nothing but this skill and a company's name made these six. Blind ju
 all the real Quartr posters they were shown with.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-create-posters
+npx skills add tatesocha/design-skills --skill charles-create-posters
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

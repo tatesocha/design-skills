@@ -5,7 +5,7 @@
 Makes retro pixel-art motion graphics timed to a voiceover.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-arcade-assets
+npx skills add tatesocha/design-skills --skill charles-arcade-assets
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

@@ -7,7 +7,7 @@
 Plans a reel before you film it, and gives you one page with everything for the video.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-reel-plans
+npx skills add tatesocha/design-skills --skill charles-reel-plans
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

@@ -5,7 +5,7 @@ Explains anything the way a great teacher would explain it to a sharp 14-year-ol
 kept and defined, and an analogy only where an idea is genuinely hard.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-eli14
+npx skills add tatesocha/design-skills --skill charles-eli14
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

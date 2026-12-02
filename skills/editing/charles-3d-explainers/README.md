@@ -5,7 +5,7 @@
 Turns a voiceover into a premium 3D explainer reel, or into 3D cutaways for a talking-head video.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-3d-explainers
+npx skills add tatesocha/design-skills --skill charles-3d-explainers
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

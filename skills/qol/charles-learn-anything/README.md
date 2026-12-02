@@ -5,7 +5,7 @@
 Turns any topic into a short interactive lesson that opens in Chrome and reads itself to you, highlighting each word as it goes.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-learn-anything
+npx skills add tatesocha/design-skills --skill charles-learn-anything
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

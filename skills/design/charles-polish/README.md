@@ -4,7 +4,7 @@
 Takes an interface that already works and makes it feel finished, level by level.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-polish
+npx skills add tatesocha/design-skills --skill charles-polish
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

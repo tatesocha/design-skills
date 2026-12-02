@@ -1,10 +1,11 @@
 {
-  "name": "charles-skills",
+  "name": "design-skills",
   "owner": {
-    "name": "Charles Liu"
+    "name": "Tate Socha",
+    "url": "https://github.com/tatesocha"
   },
   "metadata": {
-    "description": "Charles' skills for Claude Code and Codex: design craft, his reel pipeline, everyday helpers and specialist drops",
+    "description": "Charles Liu's skills for Claude Code and Codex (design craft, his reel pipeline, everyday helpers and specialist drops), copied with credit from LemonFace0309/charles-skills",
     "version": "1.0.0"
   },
   "plugins": [

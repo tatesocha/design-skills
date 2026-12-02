@@ -8,7 +8,7 @@
 One sentence on what this skill makes or fixes.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-NAME
+npx skills add tatesocha/design-skills --skill charles-NAME
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

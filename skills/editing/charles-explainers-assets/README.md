@@ -11,7 +11,7 @@ Builds the visual for each point you make in a reel, timed to your words, in one
 (bottom).
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-explainers-assets
+npx skills add tatesocha/design-skills --skill charles-explainers-assets
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

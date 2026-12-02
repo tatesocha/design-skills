@@ -4,8 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const REPO = 'LemonFace0309/charles-skills';
-export const PAGES = 'https://lemonface0309.github.io/charles-skills';
+export const REPO = 'tatesocha/design-skills';
+export const UPSTREAM = 'LemonFace0309/charles-skills';
+export const PAGES = 'https://tatesocha.github.io/design-skills';
 export const SHELVES = ['design', 'editing', 'qol', 'drops'];
 
 export const readJSON = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));

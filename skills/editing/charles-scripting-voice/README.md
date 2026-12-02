@@ -4,7 +4,7 @@
 Writes the words you say on camera so they sound like you talking, not like an AI script.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-scripting-voice
+npx skills add tatesocha/design-skills --skill charles-scripting-voice
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

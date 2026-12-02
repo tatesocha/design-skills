@@ -1,8 +1,8 @@
 name: Short links
 
+# Runs only by hand in this copy: the short links serve Charles' Instagram buttons, and GitHub Pages on a
+# private repository needs a paid plan. See UPSTREAM.md.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

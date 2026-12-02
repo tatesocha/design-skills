@@ -6,7 +6,7 @@ Makes the screens your agent builds easier to use: 20 design laws, as steps it f
 a screen or a flow.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-design-laws
+npx skills add tatesocha/design-skills --skill charles-design-laws
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

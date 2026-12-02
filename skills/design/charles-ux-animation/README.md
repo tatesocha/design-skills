@@ -6,7 +6,7 @@ Makes your app move and respond the way the best ones do: every tip from my two 
 follows whenever it builds or reviews an interaction.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-ux-animation
+npx skills add tatesocha/design-skills --skill charles-ux-animation
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

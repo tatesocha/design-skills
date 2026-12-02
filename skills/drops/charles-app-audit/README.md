@@ -6,7 +6,7 @@ Checks the app you built with AI for everything that could get you hacked, sued 
 you the proof and the fix for each one.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-app-audit
+npx skills add tatesocha/design-skills --skill charles-app-audit
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

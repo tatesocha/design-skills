@@ -5,7 +5,7 @@
 Edits raw talking-head footage into Reels and TikToks, for news and education videos.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-claude-editing
+npx skills add tatesocha/design-skills --skill charles-claude-editing
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

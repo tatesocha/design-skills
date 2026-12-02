@@ -4,7 +4,7 @@
 Finds what's filling your Mac and removes what's safe to delete, keeping your active work.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-storage-cleanup
+npx skills add tatesocha/design-skills --skill charles-storage-cleanup
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

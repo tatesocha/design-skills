@@ -12,7 +12,7 @@
 See a landing page's look before you build it: poster-like hero images, each with one bold accent colour.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-hero-mockups
+npx skills add tatesocha/design-skills --skill charles-hero-mockups
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

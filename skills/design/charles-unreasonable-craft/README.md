@@ -4,7 +4,7 @@
 Holds a new site, page, app screen or redesign to the bar of an Awwwards Site of the Day and an Apple Design Award.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-unreasonable-craft
+npx skills add tatesocha/design-skills --skill charles-unreasonable-craft
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

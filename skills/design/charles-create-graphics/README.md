@@ -10,7 +10,7 @@ Posters and postage stamps that look printed: a real plate or photograph, live t
 you want it.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-create-graphics
+npx skills add tatesocha/design-skills --skill charles-create-graphics
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

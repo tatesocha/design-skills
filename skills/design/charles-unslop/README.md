@@ -5,7 +5,7 @@
 Turns a screen that looks AI-made into one with its own point of view.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-unslop
+npx skills add tatesocha/design-skills --skill charles-unslop
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

@@ -5,7 +5,7 @@
 Designs App Store and Play Store screenshot sets that look like the best ones on the store.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-store-screenshots
+npx skills add tatesocha/design-skills --skill charles-store-screenshots
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or
