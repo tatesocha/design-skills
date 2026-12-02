@@ -2,7 +2,7 @@
 """Neighbour colours: is each card's colour clearly different from the card before it?
 
 In a list reel each card replaces the last one in the same slot, so two cards in a row on the same colour read as one
-card that only changed its words. Charles, 23 Nov 2026: "don't have back to back same colours". Recreated app screens
+card that only changed its words. The original author, 23 Nov 2026: "don't have back to back same colours". Recreated app screens
 make this easy to miss, because so many of them are white.
 
 This reads each card's stage colour from a band just inside the card's edges: that's what frames the card when it

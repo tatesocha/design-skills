@@ -1,6 +1,6 @@
 # Where the rules came from
 
-Charles' notes behind this skill's rules, in his words where they were written down, so a rule can be traced back when
+The original author's notes behind this skill's rules, in his words where they were written down, so a rule can be traced back when
 it's questioned. SKILL.md keeps only each rule and its reason. The first run is recorded in
 `videos/evolution-of-design/PROCESS.md` in the claude-editing repository.
 

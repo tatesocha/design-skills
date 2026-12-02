@@ -21,7 +21,7 @@ going on: the plan records what each pass changed, so the next pass doesn't undo
 |---|---|
 | **Reel**: a whole voiceover | one 1080x1920 mp4 with the audio and captions, visuals for every second |
 | **Slot asset**: claude-editing picks a layout and asks for a visual at a size, with word times and a text area | one mp4 at exactly that size and length, no audio, captions off, text only inside the area it gave you |
-| **Cutaways** for a talking-head reel: replace stretches of the face with 3D beats | one project per stretch on the creator's own voice, delivered as clips plus a cut list (section "Cutaways") |
+| **Cutaways** for a talking-head reel: replace stretches of the face with 3D beats | one project per stretch on Tate's own voice, delivered as clips plus a cut list (section "Cutaways") |
 | **Overlay**: an object floating over footage | ask before promising alpha; the kit renders opaque frames |
 
 The slot sizes the editor uses, the platform's safe area, the caption band and the text inset are
@@ -50,7 +50,7 @@ Walk these steps in order, every time. Never render a final before step 7 passes
    only how a word reads on screen.
 3. **Plan** in `plan.md` (format below). Decide, for the whole video: one palette, one running example, the HUD
    quantity if any, the chapters. Then for every beat walk the Shot, Camera and Transition trees, and count events
-   against "Pacing". If Charles is around and did not say "just do it", show him the plan before building.
+   against "Pacing". If Tate is around and did not say "just do it", show him the plan before building.
 4. **Build** one shot module per camera setup in `shots/`, registered in `project.json` with its start on a word
    onset. Start from the closest snippet in `references/kit.md` or a project in `examples/`. Read `references/look.md`
    before you light anything. kit.md is about 1,800 lines, too long to read whole: read its Contents line, find the
@@ -216,7 +216,7 @@ into the 0.5 s handle after the out point. A constant slow orbit (a linear ramp)
 cut. check.mjs warns when a cut or the out point lands while the camera still travels; it measures the camera alone,
 so rings rippling or a popup slamming in at the cut never count. Why: a cut from a drift, or from a move into a move
 that continues it, reads as one flow; a cut in the tail of a move that is still landing reads as a shot cut off
-before the camera arrived (Charles caught a crane over a carousel cut at a fifth of its top speed into a still frame;
+before the camera arrived (review caught a crane over a carousel cut at a fifth of its top speed into a still frame;
 in 8 of 15 test cutaways the last move was keyed to `k.dur + 0.3` and the face came back with the camera at more than
 half its top speed).
 
@@ -353,7 +353,7 @@ bottom are this skill's own.
    `k.out`, so its move lands before the face returns, and check.mjs tests the camera there. Captions off (the edit's
    captions run over the clip, so keep y 1300 to 1500 free of key detail); no title. check.mjs's `hook` line is for a
    reel's opening: on a cutaway, ignore it.
-4. One palette for every cutaway in a reel. Match the creator's world: a dark studio world for a tech topic.
+4. One palette for every cutaway in a reel. Match Tate's world: a dark studio world for a tech topic.
 5. Deliver the clips at the slot size plus a cut list (in and out on the edit's timeline). Cuts land on word onsets,
    and the face returns on a word onset too.
 6. Keep his receipts: a screenshot, code or text he quotes stays on screen while he reads it; the 3D takes over after.

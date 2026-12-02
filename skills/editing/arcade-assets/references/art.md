@@ -71,12 +71,12 @@ pass to the image model), `poses/*.png` (all on one canvas, feet aligned, same s
 The fight_* poses hold a sword and shield. Sprites face right in fight poses except `gpt`, which faces left;
 mirror a sprite with an inner `<div class="flip">` around its poses, never with a transform on the `.sprite`.
 
-**A character for the topic** (Slop the goo monster, a crowned marketer, a rival product, Charles as a pixel
+**A character for the topic** (Slop the goo monster, a crowned marketer, a rival product, Tate as a pixel
 character), in one command, about $0.45 ($0.60 when a sheet has to be redrawn):
 
 ```bash
 python3 <skill>/tools/cast.py new <project>/assets/cast/slop --type creature --desc "a gooey purple-grey slime blob monster with two mismatched sparkle eyes, dripping glossy violet gradient goo" --screen green
-python3 <skill>/tools/cast.py new <project>/assets/cast/charles --photo charles.jpg --desc "wearing a black t-shirt"
+python3 <skill>/tools/cast.py new <project>/assets/cast/tate --photo tate.jpg --desc "wearing a black t-shirt"
 python3 <skill>/tools/cast.py new <project>/assets/cast/teal --like <cast>/gpt --desc "recoloured teal"
 ```
 
@@ -151,7 +151,7 @@ acquisition.com/about-alex-hormozi-acquisition). Show the credit small in the ph
 inside an app. `source.py screens "<app>" --out assets/ref/<app>/` saves its App Store screenshots at full size
 (1242x2688) as references: rebuild the screen exactly with the UI kit from them (layout, copy, colours), with the
 real icon and name. They are Apple marketing shots (captions, device frames, staged data), so they never go on
-screen. Other references: a screen recording the creator gives you, or the system's own dialog (iOS alerts have
+screen. Other references: a screen recording Tate gives you, or the system's own dialog (iOS alerts have
 exact wording); never from memory. Without a reference, keep the screen generic and put an invented app's name on
 it, not the real one's.
 

@@ -6,7 +6,7 @@
      Use for: a crowd's reaction, a verdict, a vote, "most people", "nobody", "everyone".
      Edit: SIGNS (text: "AI", "?", "X" (a red X), "10", or {img: "assets/logos/x.svg"}, or an array, one per person;
      back: the face T.turn flips to; color, backColor), N (people, 4-6; more get smaller), METER (label, from, to; null
-     for none), HOST ("critter", "pal", or a cast.py character's folder in assets/cast: "charles"; a generated character
+     for none), HOST ("critter", "pal", or a cast.py character's folder in assets/cast: "tate"; a generated character
      is shocked on the raise, sad on the pump and cheers on the turn), LOOK (role, colour; h, wear for a generated
      character), and the T times: T.raise (the paddles go up, the word), T.pump (they pump: the second word), T.turn
      (the paddles flip, or null), T.drain (the meter drains, or null), T.end. The camera is locked. Anything added to
@@ -34,7 +34,7 @@
     const SIGNS = { text: "AI", back: null, color: "#D42C32", backColor: null };
     const N = 5, SEED = 11;
     const METER = null;                                  // e.g. { label: "TRUST", from: 100, to: 0 } with T.drain
-    const HOST = "critter";                              // "critter", "pal", or a cast.py character ("charles")
+    const HOST = "critter";                              // "critter", "pal", or a cast.py character ("tate")
     const LOOK = { role: null, color: null, h: 560, wear: null };   // h and wear: a generated character
     const tl = gsap.timeline({ paused: true });
     AR.names();

@@ -422,7 +422,7 @@ def checks(plan, vd, beats, hook, lst, music, under_chin):
     library = (repo_root(vd) / "assets/music").is_dir()         # claude-editing keeps tracks in mood folders there
     low, high = AUDIO["music_under_voice_db"]
     if not music["tracks"]:
-        out.append("No music: pick a track from assets/music/<mood>/." if library else "No music: ask Charles for a track.")
+        out.append("No music: pick a track from assets/music/<mood>/." if library else "No music: ask Tate for a track.")
     elif not low <= float(m.get("under", (low + high) / 2)) <= high:
         out.append(f"The music sits {m.get('under')} dB under his voice; keep it {low:g}-{high:g} dB.")
     for e in (([m] if m.get("file") else []) + m.get("alternatives", [])) if library else []:

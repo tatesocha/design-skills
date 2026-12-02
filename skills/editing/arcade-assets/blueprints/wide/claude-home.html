@@ -1,11 +1,11 @@
 <!-- BLUEPRINT claude-home, wide frame (laid out at 1280x630, fills the frame edge to edge): the rebuilt Claude
-     desktop home. On the cut: sidebar with Recents, "✳ Good afternoon, Charles", the big input with its caret,
+     desktop home. On the cut: sidebar with Recents, "✳ Good afternoon, Tate", the big input with its caret,
      +, the Chat/Cowork toggle, the Opus 5.5 picker, mic and voice; the Write / Learn / Code / Life stuff /
      Claude's choice chips. The prompt types (the voice button turns into the coral send), the cursor glides to
      send and clicks, and the window cuts to the new conversation: the question bubble and Claude's spark.
      Use for: "just ask Claude", "open Claude and type...", "paste this link and say install skill", the first
      step of any Claude flow. For a dark desktop add cl-dark to the .cl-app.
-     Edit: the greeting name (the creator's own), Recents, PROMPT (the composer call; under ~45 characters
+     Edit: the greeting name (Tate's own), Recents, PROMPT (the composer call; under ~45 characters
      reads best), the conversation title, and the T times. Without the sidebar: delete the .cl-side block.
      Ids start with SCENE; mount.py copies it to compositions/<id>.html with SCENE replaced by the scene id. -->
 <template>
@@ -34,13 +34,13 @@
           <div class="cl-recent">Viral reel script</div>
           <div class="cl-recent">Clone this video</div>
         </div>
-        <div class="cl-me"><span class="cl-ava"><i class="cl-logo"></i></span><span>Charles Liu<small>Max plan</small></span></div>
+        <div class="cl-me"><span class="cl-ava"><i class="cl-logo"></i></span><span>Tate Socha<small>Max plan</small></span></div>
       </div>
       <div class="cl-main">
         <div class="cl-top"><i class="cl-sideico" data-cl-icon="sidebar" style="margin-left:0"></i>
           <div class="cl-title" id="SCENE-ctitle">This week's insider buys <i data-cl-icon="chev-down"></i></div></div>
         <div class="cl-home" id="SCENE-home">
-          <div class="cl-greet"><i class="cl-spark"></i><span>Good afternoon, <span data-name="creator">Charles</span></span></div>
+          <div class="cl-greet"><i class="cl-spark"></i><span>Good afternoon, <span data-name="creator">Tate</span></span></div>
           <div class="cl-composer" id="SCENE-box">
             <div class="cl-field"><span class="cl-ph">How can I help you today?</span></div>
             <div class="cl-crow">

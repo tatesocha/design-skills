@@ -79,5 +79,5 @@ daily prize wheel.
 
 The playful look's bar came from Tobi Donadon's [Construct Design](https://www.tobiadonadon.com/projects/construct/design)
 and his article [How to Make Claude Design Like a Real Studio](https://x.com/tobiadonadon_/status/2124269680122638822),
-which is why it was first called the studio look. It was its own skill, charles-studio-explainers, until
+which is why it was first called the studio look. It was its own skill, studio-explainers, until
 25 Nov 2026.

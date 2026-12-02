@@ -1,4 +1,4 @@
-/* charles-studio-explainers: the card every builder sits in. The list-reel term-card slot of explainers-assets:
+/* studio-explainers: the card every builder sits in. The list-reel term-card slot of explainers-assets:
    a transparent 1080x480 clip placed at reel y 1080, the 870x350 card at (80, 70) of it (reel x 80-950, y 1150-1500,
    inside the safe area), the black tab on the card's top-left edge with the line's "tab" text. The asset id picks the
    builder: "07-decoy-effect" -> STUDIO.cards['decoy-effect']. Change CARD for another slot. */

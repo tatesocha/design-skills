@@ -45,7 +45,7 @@ reference file named:
 | `rpg-battle` | "N fixes": the problem is a monster with an HP box; each fix is a move, the hit lands, HP drains; the last one KOs it | critter.md |
 | `crowd-signs` | a crowd raises paddles (AI, ?, X, a logo) one by one, pumps them; optional verdict flip and draining TRUST meter | critter.md |
 | `lineup` | a police lineup: each thing named steps in with its placard on its word, camera flash | critter.md |
-| `cta-follow` | the creator's card: Follow flips to Following, the keyword types in, a paper plane flies off on "I'll send it" | build.md |
+| `cta-follow` | Tate's card: Follow flips to Following, the keyword types in, a paper plane flies off on "I'll send it" | build.md |
 | `zoom-through` | push onto a pixel monitor, through the screen into the live app, pull back with parallax | motion.md |
 | `compare` | the mascot drags a before/after slider while a match counter climbs; a stamp lands | motion.md |
 | `montage` | app cards stack with checks, then fan into a hand | motion.md |
@@ -70,7 +70,7 @@ reference file named:
 
 The blueprints that feature the host (title-card, roster, cta-follow, crowd-signs, rpg-battle, lineup, hook-gag,
 loot-bar, book-reveal, author-card) take `HOST`: "critter" (the default), "pal", or a cast.py character's folder
-in assets/cast ("charles"); a generated character acts with its poses (cast.md).
+in assets/cast ("tate"); a generated character acts with its poses (cast.md).
 
 The tall-card layout (1280x1550, the card that covers the face) has its own set in `blueprints/tallcard/`:
 
@@ -79,7 +79,7 @@ The tall-card layout (1280x1550, the card that covers the face) has its own set 
 | `quest-map` | the same map with the route climbing bottom to top; intro, hop, fix and goal beats | ui-web.md |
 | `setup-flow` | the repo page on top and Claude's home below, both on screen the whole beat; the chip arcs down into the input; the success card at the end | ui-web.md |
 | `title-card` | the name big at the top, the subtitle under it, the host dropping onto a sand mound below | critter.md |
-| `cta-follow` | the creator's card across the top two thirds, the Follow button under the name, the keyword box full width, the host under the card | build.md |
+| `cta-follow` | Tate's card across the top two thirds, the Follow button under the name, the keyword box full width, the host under the card | build.md |
 | `crowd-signs` | a bigger crowd across the lower half, paddles over their heads, the meter on top | critter.md |
 | `tier-list`, `loot-bar`, `book-reveal`, `author-card` | the wide scenes laid out for the tall card (title on top, author under the floor, rows of 250 px tiles) | cast.md |
 

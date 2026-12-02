@@ -59,7 +59,7 @@ When the line is about apps, show the moment it fires in one people already use.
 
 - **Recreate the look, not the brand:** the app's colours, type and button style, but no logos, mascots or real event names. Glossy game icons are right inside a game's own screen.
 - **The app's own type:** 'SF Pro Text', 'SF Pro Display' and 'SF Pro Rounded' by name (the Duolingo-like rounded heavy), with 'Arial Rounded MT Bold' behind it. In headless Chrome on macOS, `-apple-system` and `ui-rounded` fall back to a serif, quoted or not.
-- **Write the app's copy, never a caption to the viewer:** "Resets in 2:59:58", "Billed $39.99 once a year", "Time for Spanish". A person in it is Charles (charles@example.com), never a stand-in like Maya.
+- **Write the app's copy, never a caption to the viewer:** "Resets in 2:59:58", "Billed $39.99 once a year", "Time for Spanish". A person in it is Tate (tate@example.com), never a stand-in like Maya.
 - **Contrast:** keep each brand's hue and take its deeper shade for words (Duolingo orange #b85c00, Tinder-like gold #9a6b00, iOS red #d70015, iOS blue #0062cc). Game buttons keep white text with a 2 px dark outline (`-webkit-text-stroke` with `paint-order: stroke fill`), which `words.mjs` can't measure, so check it by eye.
 - **Numbers roll only the digit that changes** (`roller` in the 20 Psychology Principles cards): the old digit up and out, the new one up and in, over 0.2 s. A countdown ticks at real seconds.
 - **Show the outcome after the cause:** the price lands after the strike, the notification after the reminder is set, the dice after the lid.

@@ -1,12 +1,12 @@
 <!-- BLUEPRINT cta-follow, wide frame (laid out at 1280x630, the 2:1 card): the comment-a-keyword ending, "follow me and
-     comment X and I'll DM you Y". The creator's card: avatar (a real image, or initials when there is none), name and
+     comment X and I'll DM you Y". Tate's card: avatar (a real image, or initials when there is none), name and
      handle; Follow flips to Following on "follow"; the comment box lights up and the keyword types into it; under it
      "I'll DM you ..." with a paper plane that flies off on "shoot it over" (or "send"). The host stands beside the card
-     and reacts to each step (a generated character, such as pixel Charles, points at the box and cheers); the beat
+     and reacts to each step (a generated character, such as pixel Tate, points at the box and cheers); the beat
      holds to the end.
      Use for: the last beat of a reel or an asset set.
      Edit: names.js (NAMES.creator, NAMES.handle, NAMES.keyword, NAMES.dm "I'll DM you the checklist"; NAMES.avatar = an
-     image path, else initials), HOST ("critter", "pal", or a cast.py character's folder in assets/cast: "charles"),
+     image path, else initials), HOST ("critter", "pal", or a cast.py character's folder in assets/cast: "tate"),
      LOOK (role, colour, and for a generated character its height h and anything it wears: ["crown"]), ACCENT (the
      step numbers), and the T times: T.follow, T.comment (the box lights up), T.keyword (it types), T.shoot (the plane
      flies off, or null), T.end. Needs cast.js. mount.py copies it to compositions/<id>.html with SCENE replaced. -->
@@ -55,7 +55,7 @@
   </div>
   <script>
     const T = { follow: 0.35, comment: 0.85, keyword: 1.1, shoot: 1.75, end: 2.6 };
-    const HOST = "critter";                                  // "critter", "pal", or a cast.py character ("charles")
+    const HOST = "critter";                                  // "critter", "pal", or a cast.py character ("tate")
     const LOOK = { role: null, color: null, h: 250, wear: null };   // h and wear: a generated character
     const ACCENT = "#2B2A28";
     const tl = gsap.timeline({ paused: true });
@@ -64,7 +64,7 @@
     document.querySelectorAll("#SCENE-card [data-name]").forEach((e) => { if (!(e.dataset.name in N)) e.textContent = DEFAULTS[e.dataset.name] || ""; });
     AR.names();
     document.querySelectorAll(".SCENE-n").forEach((e) => (e.style.background = ACCENT));
-    // the avatar: the creator's photo, or initials from their name
+    // the avatar: Tate's photo, or initials from their name
     const av = document.getElementById("SCENE-avatar");
     av.src = N.avatar || AR.ph("avatar:" + (N.creator || "Me"));
     AR.settle(tl, "#SCENE-card", 0);
