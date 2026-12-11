@@ -1,7 +1,7 @@
 ---
 name: store-screenshots
 description: "Designs and renders App Store and Google Play screenshot sets that compete on the store: a two-frame hook, frames that read as one world, one signature move, real app UI at its best moment and one brand style, built in HTML from real captures and rendered to each store's exact sizes. Use when someone wants store screenshots, concepts or variations, a redesign of a set, or a critique of one."
-compatibility: "Needs Python 3 with Playwright, Pillow and requests, and Google Chrome, to render. Generated art needs OPENAI_API_KEY and cutouts need FAL_KEY, from the environment or a .env in or above the working folder."
+compatibility: "Needs Python 3 with Playwright, Pillow and requests, and Google Chrome, to render (Pillow alone where no browser can run). Generated art needs OPENAI_API_KEY and cutouts need FAL_KEY, from the environment or a .env in or above the working folder."
 ---
 
 # Store screenshots
@@ -21,7 +21,7 @@ Every set passes all ten. Each exists because breaking it made sets look templat
    - Type crosses only between words, never through one.
 
    Why: continuity makes the set one world, and a row of separate cards reads as a template. But the store sets every frame apart with a gap beside it, so a 20 px sliver of a shoe, a sun or a cover at a frame's edge reads as a cropping mistake, not a crossing. `render` prints a CHECK line for each sliver or near-miss.
-3. **One idea per frame after the hook, six words or fewer.** One headline of at most six words, plus an optional eyebrow of at most four. In the chaotic lane, one lead line obeys this; bubbles and stickers are texture and must read as part of the picture, never as a second headline. Why: Hick's law. A set is glanced at, not read, so every extra phrase competes with the one that sells.
+3. **One idea per frame after the hook, six words or fewer.** One headline of at most six words, plus an optional eyebrow of at most four. The one exception is the app's promise line, when the owner has approved its exact words: it may run to eight words, in frame 1 only. Every headline still fits in three lines at search size; shrink its type by up to 18% before you break that, never below bar 4's sizes. In the chaotic lane, one lead line obeys this; bubbles and stickers are texture and must read as part of the picture, never as a second headline. Why: Hick's law. A set is glanced at, not read, so every extra phrase competes with the one that sells.
 4. **Readable at search size.** Headlines are at least 40 px on the 440 px frame in a bold sans, and at least 46 px for serifs or light weights. Anything the user must read is at least 16 px. Text contrast against what's directly behind it is 4.5:1 or more. Why: in search a frame shrinks to about 115 pt wide, and below these sizes text drops under iOS's 11 pt minimum and becomes texture.
 5. **Real UI at its best moment.** Every frame after the hook, and usually frame 2, shows a real capture from the app, never redrawn UI. Crop it or size it to the moment the feature pays off (the PR, the rank, the answer). The screen is at least 300 px wide, or the crop fills at least 70% of the frame width. Why: the real screen is the proof. Mock UI reads as fake, and a whole screen shrunk into a phone can't be read.
 6. **A named signature move in every frame.** Name the move in five words or fewer before designing, e.g. "the number is the hero", and show it in every frame. After rendering, run the logo-swap test: if a competitor's logo would fit the set unchanged, the move isn't strong enough. Why: the move is what makes the set recognisable without its logo. Without one, sets slide back to the category template.
@@ -46,6 +46,8 @@ On Google Play, bar 10 turns around: leave ratings, ranks, awards, press quotes,
 
 Needs Python 3 with Playwright, Pillow and requests, plus Google Chrome. Art needs `OPENAI_API_KEY` and cutouts need `FAL_KEY`, either in the environment or in a `.env` in or above the working folder.
 
+Where no browser can run (a locked-down sandbox, a blocked download), build the same frames with Pillow from the same per-device numbers, and keep every check `render` makes: seam slivers, headline length and line count, capture upscaling, and a screen window that starts below its headline. Why: the bar is the point, not the tool, and a set rendered without its checks ships the mistakes they catch.
+
 ```bash
 python3 <skill>/scripts/shots.py render <set.html> [--scale 2]            # frames/, preview.jpg, search.png
 python3 <skill>/scripts/shots.py art "<prompt>" --out art/x.png [--transparent] [--size 1536x1024] [--ref img]
@@ -61,7 +63,9 @@ Write `brief.md` before designing anything.
 - The app in one sentence, who it's for, and its personality in three words.
 - Features ranked by what users value (the owner, reviews, the paywall's list), not by build order.
 - Real assets:
-  - UI captures from the current build with demo data, 1206 × 2622 or larger
+  - UI captures from the current build with demo data, 1206 × 2622 or larger. Take them with a scripted run on a cloud simulator (for example Maestro on EAS) rather than by hand on someone's own machine, and name each file by the frame it fills (`01-closet.png`), so a rerun drops straight into the set. Why: hand captures on a local simulator are the slowest and most fragile step, and a scripted run can be repeated after every fix.
+  - Reject and reshoot any capture that shows an error or retry strip, a loading skeleton, an empty state, a tip or coach mark over the screen, a paywall lock as the moment the frame ends on, or a photo of a real person you have no rights to (feeds, inspiration and search screens often hold one). Crop around a flaw only when the crop still shows the feature. Why: each of these turns the proof into a bug report, and the last breaks bar 8.
+  - Only features the build under review has switched on. Check the app's feature flags, or ask the owner, before you plan a frame for a flagged feature, and again before upload. Why: App Review guideline 2.3 rejects screenshots of features a reviewer can't reach.
   - photos of people you have the rights to, at the largest size that exists. App assets are often downscaled crops, so find the originals: a photo enlarged more than about 1.3× looks soft at full size.
   - the logo, brand fonts and colours
   - any 3D or illustration assets the app already ships
@@ -121,6 +125,8 @@ Fix only what failed, then re-render and re-check. You're done when all ten pass
 
 Run `board` across the sets and open it for the user. It opens with every set's first three frames at search size, on light or dark, because that is where sets compete; below that is each full strip with its lane and move. Before showing it, look at that search view yourself: a set that disappears beside the others needs a stronger hook.
 
+Upload only after the owner has approved the finished frames; an OK on the captures or the plan isn't one. After uploading, reload the store console and read back the count and order for each device. Never submit the version for review: that step is the owner's. Why: uploads replace what the listing shows, and a console can drop or reorder files without an error.
+
 ## Several versions at once
 
 - Plan every version in one table first: lane, hook technique, move, palette, typefaces, device treatment. When two rows look alike, change the table before you build.
@@ -134,10 +140,13 @@ Checked 24 Nov 2026 against [Apple's screenshot specifications](https://develope
 
 | Device | Frame (CSS px) | Render | Export |
 | --- | --- | --- | --- |
+| iPhone 6.3" (the size App Store Connect requires) | 440 × 956 | `--scale 3`, then resize | 1206 × 2622 |
 | iPhone 6.9" | 440 × 956 | `--scale 3` | 1320 × 2868 |
 | iPad 13" | 1032 × 1376 | `--scale 2` | 2064 × 2752 |
 | iPhone Duo (outer display) | 466 × 678 | `--scale 3` | 1398 × 2034 |
 | Google Play phone | 360 × 640 | `--scale 3` | 1080 × 1920 |
+
+App Store Connect asked for the 6.3" set in December 2026 ("iPhone with Dynamic Island (medium display)") and scales it to other iPhones; check which sizes it lists before rendering more. Render the 6.9" frames and resize each to 1206 × 2622 with Pillow (LANCZOS): the two shapes differ by under 0.1%, which no one can see.
 
 Set `--fw` and `--fh` on `:root` to the frame size. `render` flags any size the store doesn't take.
 
@@ -148,3 +157,15 @@ A Google Play set differs in three ways:
 - Use each device's own captures: the iPad layout, or the Duo's outer display with its status rail. Never put an iPhone capture in a bigger frame. Why: each device's set is shown to people holding that device, and a scaled phone screen reads as an app that wasn't made for it.
 - Recompose for the canvas. The headline size, the screen's width, the hero's scale and where seam objects sit all change with the frame's shape.
 - Generate every device from one script with per-device numbers, so the copy and art stay identical and one edit reaches all of them.
+
+## Header and search results art (App Store)
+
+App Store Connect also takes two creative assets beside the screenshots. Both are PNG or JPEG with no transparency, one per slot, and saved as soon as they upload.
+
+| Asset | Size | Keep key art inside |
+| --- | --- | --- |
+| Header | 3840 × 1646 | 1646 × 661, centred |
+| Search results | 3840 × 2560 (also 1920 × 1280 or 5244 × 2950) | 2168 × 1030, centred, at 3840 × 2560 |
+
+Put the headline and the focal object inside the safe area and let the ground run to the edges, because each placement crops differently. Use the set's palette, type and one of its seam objects, so the header and the screenshots read as one listing. Check the search asset at phone size: the whole image shows there, small.
+

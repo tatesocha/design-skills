@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `store-screenshots`: the approved promise line may run to eight words in frame 1; capture rules (scripted cloud
+  captures, a reshoot list, only features switched on for review); a Pillow route where no browser runs; iPhone 6.3"
+  as the required App Store size; header and search results art; upload only on the owner's OK and never submit.
+
 ## 1.1.0 (2 Dec 2026)
 
 - Five more plugins from vendored collections: `apple-design` (Peilin Wu, MIT; Apple's HIG pages fetched locally),
