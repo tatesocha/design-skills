@@ -175,6 +175,33 @@ Keep claims and prices in these files to what you've actually approved: the skil
 
 [RESOURCES.md](RESOURCES.md) lists the component libraries, icon sets and inspiration galleries worth reaching for.
 
+## Review a design before handoff
+
+Use the pinned [Impeccable skill](vendor/impeccable/skills/impeccable/SKILL.md) and
+[taste-skill](vendor/taste-skill/skills/taste-skill/SKILL.md) from this repo. Do not install a second copy for a review.
+
+1. **Start with the project.** Read its brand, product and voice guidance; inspect the current screen and
+   name the user task and behaviors to preserve. References inform decisions, not a replacement visual identity.
+2. **Use the right lens.** On a working app, use Impeccable's
+   [Operate](vendor/impeccable/skills/impeccable/reference/mode-operate.md) and
+   [Audit](vendor/impeccable/skills/impeccable/reference/audit.md) for the real task, states and affordances.
+   For landing pages, use taste-skill's [layout](vendor/taste-skill/skills/taste-skill/references/layout-v4.md)
+   and [copy](vendor/taste-skill/skills/taste-skill/references/copy.md) checks for hierarchy, concrete language,
+   relevant imagery and recognizable product UI. For articles, prioritize readability and preserve working
+   interactives; do not impose landing-page composition or animation on them. Use
+   [Unslop](skills/design/unslop/) on generic-looking work and [Polish](skills/design/polish/) to finish it.
+3. **Verify the render.** Check the affected route at phone and desktop sizes, including long text, focus,
+   meaningful states, and the interaction that changed. Verify fonts, images and contrast. For native screens
+   use the appropriate platform guidance and name which devices or states could not be tested. In the
+   handoff, record the route, widths or devices, states, and anything not checked. Static mockups do not
+   prove behavior.
+
+Use the guidance selectively: no new packages, hooks, assets or binaries are required just to do the review.
+Approved project typography, copy, permissions and working behavior take priority over a generic tool rule.
+
+To compare only these two pinned copies with upstream, run `node scripts/upstream-status.mjs --design`.
+It prints compare links and never updates the vendor folders. Review the scoped diff before pulling in a newer pin.
+
 ## Credits and licences
 
 These skills come from their authors' open-source work, adapted and packaged here. Each keeps its licence and
