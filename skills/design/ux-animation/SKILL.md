@@ -1,6 +1,6 @@
 ---
 name: ux-animation
-description: "Decides how an interface moves and responds, and whether people can find, choose and finish things: easing, duration, origin, springs, stagger, arcs, icon swaps, number rolls, text morphs, fluid morphs, press and hover states, tap targets, response time and the laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, reviewing an app's motion or a flow, or when it feels slow, janky or off. A final detail pass goes to polish."
+description: "Decides how an interface moves and whether people can find, choose and finish things: easing, duration, springs, stagger, icon swaps, number rolls, morphs, hover, tap targets, laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, designing for touch, phone or tablet, reviewing a flow, or when it feels slow, janky or off. A final detail pass goes to polish."
 ---
 
 # UX & Animation
@@ -17,7 +17,9 @@ Every interaction answers six questions, in this order: should it move, does it 
 4. **Name the numbers.** Durations, curves and springs live in named tokens (custom properties, the theme, or one constants file), every animation uses them, and elements that behave alike share them. A sequence of three or more stages gets a storyboard ([storyboards](references/techniques.md#storyboards)). Why: a number nobody can find is a number nobody tunes, and two durations 20ms apart read as a mistake.
 5. **Verify** with the checks at the end.
 
-[recipes.md](references/recipes.md) has exact values and code for modals, drawers, popovers, tooltips, toasts, entrances, exits, expanders, icon swaps, async buttons, press, number rolls, text morphs, fluid morphs, progress bars, sliders, carousels and the theme switch. [techniques.md](references/techniques.md) has the curve library, springs, interruptibility, arcs, mapping one value to another, rubber banding, loops, masks, cross-fades, storyboards, live tuning, performance and a symptom table. Both open with a contents line; read the section a rule links to.
+[recipes.md](references/recipes.md) has exact values and code for modals, drawers, popovers, tooltips, toasts, entrances, exits, expanders, icon swaps, async buttons, press, number rolls, text morphs, fluid morphs, progress bars, sliders, carousels and the theme switch. [techniques.md](references/techniques.md) has the curve library, springs, interruptibility, arcs, mapping one value to another, rubber banding, loops, masks, cross-fades, storyboards, live tuning, performance and a symptom table. All three references open with a contents line; read the section a rule links to.
+
+**A phone or tablet screen?** Read [mobile.md](references/mobile.md) before step 2, for native apps and the web alike. It has where a change should happen (in place, a drawer, a new screen), removing things by touch, what opening, swapping and moving look like, tablet layouts and extra checks.
 
 **Reviewing instead of building?** Unless asked to fix, change nothing. Open the report with the interaction list from step 2, then write one table row per finding: severity, rule, where (file and line, or the frame), before, after. Severity is **broken** (a wrong result, lost input, a blocked or skipped step, something a keyboard or screen-reader user can't reach, motion that hides what people need or ignores a reduced-motion setting), **friction** (slower or more confusing than it needs to be) or **polish**. Sort by severity, then by the six questions: a failed Verify check sorts under the question it serves (reduced motion under 4), and unnamed numbers (step 4) sort last. A bug no rule covers still gets a row, with "no rule" as its rule, so it sorts with the rest.
 
@@ -45,6 +47,7 @@ what changed, what caused it)?
 
 - **Don't animate keyboard actions.** People repeat them all day long and press faster than any transition can finish, so a highlight that glides falls behind the keys and the interface feels delayed.
 - **Don't animate things used very often.** A fade informs the first time and only makes people wait by the hundredth; the charm wears off and the delay stays. When you can't tell how often something gets used, ask; if nobody can say, treat the controls of the app's main working view (its toolbar, sidebar, lists and command palette) as used all day.
+- **On a phone or tablet, opening, closing and moving something keeps a short move**, 300ms or less, however often people do it, because the new state covers the old one ([how often it plays](references/mobile.md#how-often-it-plays)). Controls that change in place follow the tree.
 - Product UI stays inside the timing table. Marketing pages can run longer and showier, because people see them once.
 
 ### Tooltips after the first
@@ -61,7 +64,7 @@ People stay in flow when the interface answers within 400ms (the Doherty thresho
 
 - The pressed state shows on the same frame as the input, never after a network round trip.
 - Update optimistically when an action almost never fails: like, favourite, toggle, reorder, mark as read, send a message, remove an item. The change starts on the same frame and rolls back with a message if the server refuses.
-- A delete, archive or send leaves the screen at once and offers Undo in a toast for at least 5s. The request goes out when that window closes or the page is hidden, so Undo only has to put the item back. Confirm only what can't be undone, and name the action on the button ("Delete 3 files"). Why: people click through a confirmation by habit, so it prevents nothing, while Undo still works after the mistake.
+- A delete, archive or send leaves the screen at once and offers Undo in a toast for at least 5s. The request goes out when that window closes or the page is hidden, so Undo only has to put the item back. Confirm only what can't be undone, and name the action on the button ("Delete 3 files"). Why: people click through a confirmation by habit, so it prevents nothing, while Undo still works after the mistake. On touch, removing an item starts with a hold ([removing something](references/mobile.md#removing-something)).
 - In a multi-step flow, a step that passes validation in the browser saves in the background while people move on; a failed save shows a toast with Retry and keeps their new place. A step whose result the next one needs (shipping cost depends on the saved address) waits like a final submit.
 - Everything else, including every final submit (paying, placing an order): disable the trigger at once against double submits, show the spinner or "Saving…" only after 300ms, and hold it at least 500ms once it shows ([async buttons](references/recipes.md#async-buttons)). Why: a fast answer never flashes a spinner, and a slow one never flickers.
 - Past 1s, show a skeleton the size of the result where it will land (a list, a page). If nothing lands, the trigger's pending state is enough.
@@ -233,7 +236,7 @@ Does an element in the old state have a counterpart in the new one?
 ```
 
 - **Design the transition with the screens.** Before laying out the second state, decide what becomes what, then place and shape it so it can: the illustration sits where the input will be, at its width, and the button's fill becomes the panel's background. If two states can't line up, change the layout, not the animation. Why: fluidity is decided in the layout, and no curve can bridge two shapes that share nothing.
-- **Question 1 still decides first.** Changes made from the keyboard, or many times a day, stay instant.
+- **Question 1 still decides first.** Changes made from the keyboard, or many times a day, stay instant, apart from the short moves question 1 keeps on touch.
 - **It comes after the product works.** In a review, missing fluidity is **polish**, ranked below every broken state, missing feature and bug. Why: it costs a lot of time, and on a product with bugs nobody notices it.
 - A shared-element move that runs while the page is busy, like a tab highlight sliding as the next page loads, runs in CSS or WAAPI ([performance](references/techniques.md#performance)).
 

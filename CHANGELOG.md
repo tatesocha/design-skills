@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- New skill `design-options` on the design shelf: getting mockups ready for the person who picks (research, two or three
+  that work with one suggested, hard cases, each size drawn for itself, only what the product has today, a fresh
+  tester). `unreasonable-craft` and `ux-animation` point to it.
+- `ux-animation`: rules for phones and tablets in `references/mobile.md` (where a change happens, removing by touch,
+  motion patterns, tablet, checks). On touch, opening, closing and moving something keeps a move of 300ms or less
+  however often it happens; a toast with no action leaves after about 3s. Two new evals; the description is shorter and
+  names phones and tablets.
 - `store-screenshots`: the approved promise line may run to eight words in frame 1; capture rules (scripted cloud
   captures, a reshoot list, only features switched on for review); a Pillow route where no browser runs; iPhone 6.3"
   as the required App Store size; header and search results art; upload only on the owner's OK and never submit.

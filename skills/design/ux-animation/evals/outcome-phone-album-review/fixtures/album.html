@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="album.css">
+</head>
+<body>
+  <header>
+    <h1 class="title" id="title">Two weeks on the coast with everyone from the old flat</h1>
+    <span class="owner" data-photo="people/owner.jpg">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </span>
+    <a class="filter" href="filters.html">Filter</a>
+  </header>
+
+  <main class="grid" id="grid">
+    <figure class="tile" data-id="1"><img src="1.jpg" alt="Harbour at dusk"><button class="remove" aria-label="Remove photo">×</button></figure>
+    <figure class="tile" data-id="2"><img src="2.jpg" alt="Lunch on the wall"><button class="remove" aria-label="Remove photo">×</button></figure>
+    <figure class="tile" data-id="3"><img src="3.jpg" alt="The last ferry"><button class="remove" aria-label="Remove photo">×</button></figure>
+  </main>
+
+  <section class="viewer" id="viewer" hidden>
+    <img id="full" alt="">
+    <div class="tools" id="tools"><button data-tool="crop">Crop</button><button data-tool="light">Light</button></div>
+  </section>
+
+  <nav class="bar">
+    <button id="add">Add</button>
+    <button id="share">Share</button>
+    <button id="delete-album">Delete album</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="album.js"></script>
+</body>
+</html>

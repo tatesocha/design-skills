@@ -5,7 +5,7 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 
 ## Where things go
 
-- `skills/<shelf>/<name>/`: the 21 core skills on four shelves (`design`, `drops`, `editing`, `qol`). Each has
+- `skills/<shelf>/<name>/`: the 22 core skills on four shelves (`design`, `drops`, `editing`, `qol`). Each has
   `SKILL.md` for the agent, `README.md` for people, `examples/` for pictures, and `references/`, `scripts/` or `kit/` for
   the rest. The folder name is the `name` in `SKILL.md`. Each shelf has a README listing its skills by when to use them.
 - `vendor/<source>/`: collections copied from other repositories, each with its `LICENSE` (and `NOTICE.md` where the

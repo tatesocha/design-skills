@@ -17,6 +17,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Asks whether something should move at all, and makes every tap answer at once
 - Picks how it moves: easing, duration, origin, stagger, arcs and springs
 - Checks that people can find, hit and choose what you built, and get to the end of the task
+- Handles phones and tablets: what opens in place, how removing works by touch, what follows the finger
 - Scrubs each animation slowly, interrupts it halfway and turns motion off before it calls it done
 
 ## Try it
@@ -24,6 +25,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ```text
 /ux-animation the add-to-cart flow
 /ux-animation review the motion in the onboarding screens
+/ux-animation design how a photo opens and closes in our iPhone app
 ```
 
 ## Find a tip from the reels
@@ -86,6 +88,19 @@ It also carries more laws of UX, for how a screen groups and how a flow ends:
 [the Zeigarnik effect and goal gradient](SKILL.md#zeigarnik-effect-and-goal-gradient) and the
 [peak-end rule](SKILL.md#peak-end-rule).
 
+## Phones and tablets
+
+[references/mobile.md](references/mobile.md) has the rules for touch screens, native or web:
+
+- [Before designing](references/mobile.md#before-designing) and [showing options](references/mobile.md#showing-options)
+- [Layout and touch](references/mobile.md#layout-and-touch) and
+  [removing something](references/mobile.md#removing-something)
+- [Motion patterns](references/mobile.md#motion-patterns), [motion rules](references/mobile.md#motion-rules) and
+  [how often it plays](references/mobile.md#how-often-it-plays)
+- [Tablet](references/mobile.md#tablet) and [checks](references/mobile.md#checks)
+
+They come from design work built and tested in code, and haven't been checked by hand on a phone or tablet yet.
+
 ## Pairs with
 
 [polish](../polish/) for the last pass on the details, checked frame by frame, and
@@ -93,7 +108,8 @@ It also carries more laws of UX, for how a screen groups and how a flow ends:
 
 ## Credits
 
-Every rule is written fresh, not copied. The ideas come from:
+The phone and tablet rules were added in this repository. Every other rule is written fresh, not copied, and the ideas
+come from:
 
 - **Emil Kowalski** ([@emilkowalski](https://x.com/emilkowalski) on X). Tips 1 to 14 and 20 come from his lesson
   [Practical Animation Tips](https://animations.dev/learn/animation-theory/practical-animation-tips), in his course

@@ -21,7 +21,8 @@
         "./design/unreasonable-craft",
         "./design/store-screenshots",
         "./design/color-analysis",
-        "./design/create-graphics"
+        "./design/create-graphics",
+        "./design/design-options"
       ]
     },
     {

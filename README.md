@@ -1,7 +1,7 @@
 # Design skills
 
 [![checks](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml)
-[![Skills: 184](https://img.shields.io/badge/skills-184-555)](#install)
+[![Skills: 185](https://img.shields.io/badge/skills-185-555)](#install)
 
 A curated, tested set of design, marketing and content skills for Claude Code, Codex and any agent that reads
 `SKILL.md`: make UI look designed, review it against Apple's guidelines, build sites with taste, plan and edit video,
@@ -39,7 +39,7 @@ under `/plugin` > Marketplaces.
 
 | Plugin | Skills | What it's for |
 | --- | --- | --- |
-| `design` | 7 | Make UI look designed and feel finished: unslop, polish, motion, award-level craft, colour critique, App Store screenshots, printed-looking posters and stamps |
+| `design` | 8 | Make UI look designed and feel finished: unslop, polish, motion, award-level craft, colour critique, App Store screenshots, printed-looking posters and stamps, mockups ready to pick from |
 | `drops` | 5 | One craft each, done deep: landing-page hero mockups, design tips, laws of UX, brand posters, a pre-launch app audit |
 | `editing` | 6 | His reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
 | `qol` | 3 | Everyday helpers: explain anything clearly, learn a topic in minutes, find what's filling your Mac |
@@ -107,11 +107,12 @@ Codex uses `$unslop` instead of the slash.
 | --- | --- |
 | [unslop](skills/design/unslop/) | A screen looks AI-generated and you want it to look designed |
 | [polish](skills/design/polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
-| [ux-animation](skills/design/ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
+| [ux-animation](skills/design/ux-animation/) | Your interface works but doesn't feel good yet, on the web, a phone or a tablet: taps, menus, modals and page changes that should move with intent |
 | [color-analysis](skills/design/color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
 | [unreasonable-craft](skills/design/unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
 | [store-screenshots](skills/design/store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
 | [create-graphics](skills/design/create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, space age, Japanese Swiss, neo-Swiss or sports look, or two looks fused in one poster, with foil when you ask |
+| [design-options](skills/design/design-options/) | Someone has to pick a design, and you want two or three mockups that work, with one suggested, ready for them to choose from |
 
 ### [Drops](skills/drops/): specialist skills, one craft each
 
