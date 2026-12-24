@@ -119,7 +119,7 @@ Gate the hover rule with `@media (hover: hover) and (pointer: fine)`, as SKILL.m
 
 ## Toast
 
-240ms in, 170ms out, rising 16px from its screen edge with a fade, and leaving the same way. When toasts stack, the older ones move with `transform` on `--ease-in-out`, never by reflowing. Swiping one away uses a spring. A toast with an action (Undo, Retry) stays at least 5s, and its timer pauses while the pointer is over it or the tab is hidden.
+240ms in, 170ms out, rising 16px from its screen edge with a fade, and leaving the same way. When toasts stack, the older ones move with `transform` on `--ease-in-out`, never by reflowing. Swiping one away uses a spring. A toast that only says what happened is one short line and leaves by itself after about 3s. A toast with an action (Undo, Retry) stays at least 5s, and its timer pauses while the pointer is over it or the tab is hidden.
 
 ```css
 .toast {
@@ -432,7 +432,7 @@ Give `.morph-text` `white-space: nowrap`. Without Motion, FLIP the letters: befo
 
 An element that becomes its counterpart in the next state (SKILL.md, Fluid interface): a button that opens into a panel, a card that opens into its detail, a highlight that moves to the next tab.
 
-- **One shared element.** Both states carry the same `layoutId`, and Motion morphs position and size between them on a spring of 0.35s with no bounce. Wrap the two in `AnimatePresence mode="popLayout" initial={false}`, so the old state leaves the flow at once instead of pushing the new one aside.
+- **One shared element.** Both states carry the same `layoutId`, and Motion morphs position and size between them on a spring of 0.35s with no bounce (0.3s on a phone or tablet for something opened all day). Wrap the two in `AnimatePresence mode="popLayout" initial={false}`, so the old state leaves the flow at once instead of pushing the new one aside.
 - **Real radii on both states,** set in `style` so Motion keeps corners round while it scales: a pill's radius is half its height, never 999px. Why: Motion animates the number, and 999 → 16 balloons the shape into an oval halfway through.
 - **Content never stretches.** Everything inside the morphing shape gets `layout="position"` (or its own `layoutId`), so it moves with the shape instead of scaling with it. It arrives through opacity and a 4px blur over 200ms, starting 100ms into the morph, and leaves in 100ms.
 - **Shared text keeps its width.** A label in both states shares its own `layoutId`, and keeps its natural width in the new layout (`justify-self: start` in a grid), or the grid stretches its box and the text squashes and stretches on the way.
@@ -497,7 +497,7 @@ export function NoteButton() {
 }
 ```
 
-Without Motion, the View Transitions API does the same: give both states one `view-transition-name`, change the state inside `document.startViewTransition()` (in React, inside `flushSync`), and time `::view-transition-group(<name>)` to 350ms on the ease-in-out curve.
+Without Motion, the View Transitions API does the same: give both states one `view-transition-name`, change the state inside `document.startViewTransition()` (in React, inside `flushSync`), and time `::view-transition-group(<name>)` to 350ms on the ease-in-out curve, or 300ms for something opened all day on a phone or tablet.
 
 ## Progress bar
 

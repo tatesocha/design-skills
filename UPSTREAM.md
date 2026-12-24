@@ -29,6 +29,10 @@ pinned here and checked by `tests/test_copy.py`.
 - CI runs as `.github/workflows/checks.yml` in the style of
   [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): `scripts/check.mjs`, the
   playbook's link check (`scripts/check_links.py`, with reasoned exceptions in `scripts/link-ignore.json`) and `tests/`.
+- `design-options` is new here and isn't in his collection.
+- `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, a 3s toast in
+  `references/recipes.md`, a shorter description and two evals. `unreasonable-craft` shows a person the best two or
+  three directions. Keep these when pulling in his changes.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
 - The three generated 3D models in `skills/editing/3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,
   `hand.glb`) are removed from the files and from every commit, because this repository is public: fal.ai's terms grant
@@ -43,6 +47,7 @@ pinned here and checked by `tests/test_copy.py`.
 | --- | --- | --- |
 | [color-analysis](skills/design/color-analysis/) | design | MIT |
 | [create-graphics](skills/design/create-graphics/) | design | MIT |
+| [design-options](skills/design/design-options/) | design | MIT |
 | [polish](skills/design/polish/) | design | MIT |
 | [store-screenshots](skills/design/store-screenshots/) | design | MIT |
 | [unreasonable-craft](skills/design/unreasonable-craft/) | design | MIT |

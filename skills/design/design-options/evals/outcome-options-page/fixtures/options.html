@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project list</title>
+<style>
+  body { margin: 24px; font: 16px/1.5 system-ui, sans-serif; }
+  .option { width: 1200px; margin-bottom: 64px; border: 1px solid #ccc; padding: 24px; }
+  .phone { width: 1200px; transform: scale(0.3); transform-origin: top left; }
+  .row { display: flex; gap: 24px; padding: 12px 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+</style>
+</head>
+<body>
+  <h1>Work, reimagined</h1>
+
+  <section class="option" id="a">
+    <h2>A. Table</h2>
+    <div class="row"><b>Lark site</b><span>Lark</span><span>12 May</span><span>On track</span></div>
+    <div class="row"><b>Moss app</b><span>Moss</span><span>20 May</span><span>On track</span></div>
+    <div class="row"><b>Fern logo</b><span>Fern</span><span>2 Jun</span><span>On track</span></div>
+  </section>
+
+  <section class="option" id="b">
+    <h2>B. Cards</h2>
+    <div class="cards"><div>Lark site<br>12 May</div><div>Moss app<br>20 May</div><div>Fern logo<br>2 Jun</div></div>
+  </section>
+
+  <section class="option" id="c">
+    <h2>C. Timeline</h2>
+    <div class="row"><b>Lark site</b><span>Predicted finish: 9 May</span><span>Budget used: 62%</span></div>
+    <div class="row"><b>Moss app</b><span>Predicted finish: 24 May</span><span>Budget used: 38%</span></div>
+  </section>
+
+  <section class="option" id="d">
+    <h2>D. Board</h2>
+    <div class="cards"><div>On track<br>Lark site</div><div>Late<br>None</div><div>Done<br>None</div></div>
+  </section>
+
+  <h2>On a phone</h2>
+  <div class="phone option"><h2>A. Table</h2><div class="row"><b>Lark site</b><span>Lark</span><span>12 May</span><span>On track</span></div></div>
+</body>
+</html>

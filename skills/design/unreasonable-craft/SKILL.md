@@ -60,7 +60,7 @@ Before committing to anything, run a breadth-first search over the possible desi
 
 **Render the directions; don't just describe them.** For a new page, screen, or product, build at least three genuinely different directions as quick, rough prototypes and put them side by side on one comparison page. Problems a description hides show up the moment it's rendered.
 
-Spend a real amount of time here brainstorming and planning how to knock this out of the park, before you polish anything. Then pick the direction(s) and state why each one beats the alternatives. When the user wants to choose, show them the comparison page with your recommendation. On a new project, turn the chosen direction into the system (see Design from a system) before designing any screens.
+Spend a real amount of time here brainstorming and planning how to knock this out of the park, before you polish anything. Then pick the direction(s) and state why each one beats the alternatives. When the user wants to choose, show them the best two or three on the comparison page with your recommendation (design-options has the checks to run first). On a new project, turn the chosen direction into the system (see Design from a system) before designing any screens.
 
 ## 2. Generate assets that bring the vision to life
 
