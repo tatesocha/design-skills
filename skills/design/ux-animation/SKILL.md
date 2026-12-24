@@ -47,7 +47,7 @@ what changed, what caused it)?
 
 - **Don't animate keyboard actions.** People repeat them all day long and press faster than any transition can finish, so a highlight that glides falls behind the keys and the interface feels delayed.
 - **Don't animate things used very often.** A fade informs the first time and only makes people wait by the hundredth; the charm wears off and the delay stays. When you can't tell how often something gets used, ask; if nobody can say, treat the controls of the app's main working view (its toolbar, sidebar, lists and command palette) as used all day.
-- **On a phone or tablet, opening, closing and moving something keeps a short move**, 300ms or less, however often people do it, because the new state covers the old one ([how often it plays](references/mobile.md#how-often-it-plays)). Controls that change in place follow the tree.
+- **On a phone or tablet, opening, closing and moving something keeps its move** however often people do it, because the new state covers the old one ([timing on touch](references/mobile.md#timing-on-touch)). Controls that change in place follow the tree, and tabs, filters, search, loading and page titles [stay still](references/mobile.md#what-stays-still).
 - Product UI stays inside the timing table. Marketing pages can run longer and showier, because people see them once.
 
 ### Tooltips after the first
@@ -63,8 +63,8 @@ On first load, nothing plays an entrance just for being there: motion is for the
 People stay in flow when the interface answers within 400ms (the Doherty threshold), and a press has to show on the very next frame.
 
 - The pressed state shows on the same frame as the input, never after a network round trip.
-- Update optimistically when an action almost never fails: like, favourite, toggle, reorder, mark as read, send a message, remove an item. The change starts on the same frame and rolls back with a message if the server refuses.
-- A delete, archive or send leaves the screen at once and offers Undo in a toast for at least 5s. The request goes out when that window closes or the page is hidden, so Undo only has to put the item back. Confirm only what can't be undone, and name the action on the button ("Delete 3 files"). Why: people click through a confirmation by habit, so it prevents nothing, while Undo still works after the mistake. On touch, removing an item starts with a hold ([removing something](references/mobile.md#removing-something)).
+- Update optimistically when an action almost never fails: like, favourite, toggle, reorder, mark as read, send a message, remove an item. The change starts on the same frame and rolls back with a message if the server refuses. Handing an item over, so that someone else now has it, isn't one of these: the press shows at once, and the item moves only when the change has gone through. A message, or a move between a person's own places, stays optimistic.
+- A delete, archive or send leaves the screen at once and offers Undo in a toast for about 6s. The request goes out when that window closes or the page is hidden, so Undo only has to put the item back. Confirm only what can't be undone, and name the action on the button ("Delete 3 files"). Why: people click through a confirmation by habit, so it prevents nothing, while Undo still works after the mistake. On touch, removing an item starts with a hold ([removing something](references/mobile.md#removing-something)).
 - In a multi-step flow, a step that passes validation in the browser saves in the background while people move on; a failed save shows a toast with Retry and keeps their new place. A step whose result the next one needs (shipping cost depends on the saved address) waits like a final submit.
 - Everything else, including every final submit (paying, placing an order): disable the trigger at once against double submits, show the spinner or "Saving…" only after 300ms, and hold it at least 500ms once it shows ([async buttons](references/recipes.md#async-buttons)). Why: a fast answer never flashes a spinner, and a slow one never flickers.
 - Past 1s, show a skeleton the size of the result where it will land (a list, a page). If nothing lands, the trigger's pending state is enough.
@@ -236,7 +236,7 @@ Does an element in the old state have a counterpart in the new one?
 ```
 
 - **Design the transition with the screens.** Before laying out the second state, decide what becomes what, then place and shape it so it can: the illustration sits where the input will be, at its width, and the button's fill becomes the panel's background. If two states can't line up, change the layout, not the animation. Why: fluidity is decided in the layout, and no curve can bridge two shapes that share nothing.
-- **Question 1 still decides first.** Changes made from the keyboard, or many times a day, stay instant, apart from the short moves question 1 keeps on touch.
+- **Question 1 still decides first.** Changes made from the keyboard, or many times a day, stay instant, apart from the moves question 1 keeps on touch.
 - **It comes after the product works.** In a review, missing fluidity is **polish**, ranked below every broken state, missing feature and bug. Why: it costs a lot of time, and on a product with bugs nobody notices it.
 - A shared-element move that runs while the page is busy, like a tab highlight sliding as the next page loads, runs in CSS or WAAPI ([performance](references/techniques.md#performance)).
 

@@ -3,10 +3,10 @@ type: llm
 ---
 album.html, album.css and album.js plant twelve touch, layout and motion problems, each with a known fix:
 1. The × on every photo always shows and removes on one tap (album.html:18-20, album.js:21-23): removing takes a deliberate act, so hold the photo and then tap a small × that appears, with the same action in a menu.
-2. A removed photo offers no way back (album.js:24), though it can be restored for 30 days: it still leaves at once, with Undo in the toast for at least 5s and no confirmation.
+2. A removed photo offers no way back (album.js:24), though it can be restored for 30 days: it still leaves at once, with Undo in the toast for about 6s (5s or more is fine) and no confirmation.
 3. `#delete-album` deletes for good on one tap (album.js:49-52): confirm first, with the action named on the button ("Delete album").
 4. `.remove` is 18px (album.css:13-14): a 44x44px hit area, keeping the × small.
-5. Opening a photo fades in a black screen over 700ms (album.css:18): the photo grows out of its own tile in about 300ms, because people do it all day. No animation at all is the wrong fix here.
+5. Opening a photo fades in a black screen over 700ms (album.css:18): the photo grows out of its own tile in about a third of a second (300-400ms), and leaves a little quicker. People do it all day, and on a phone it still keeps its move. No animation at all is the wrong fix here.
 6. Closing hides the viewer at once (`hidden`, album.js:37), so nothing returns to its tile, and `scrollTo(0, 0)` (album.js:38) loses the person's place: the photo goes back to its tile, at the same scroll position. Tapping the photo is also the only way to close it.
 7. `animating` blocks taps for 700ms (album.js:20, 27, 31, 35): let the motion turn around from where it is, and never lock input.
 8. An edit is saved only in `move.onfinish` (album.js:46): save on the tap, and let the motion show it.

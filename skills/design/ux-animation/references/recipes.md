@@ -119,7 +119,9 @@ Gate the hover rule with `@media (hover: hover) and (pointer: fine)`, as SKILL.m
 
 ## Toast
 
-240ms in, 170ms out, rising 16px from its screen edge with a fade, and leaving the same way. When toasts stack, the older ones move with `transform` on `--ease-in-out`, never by reflowing. Swiping one away uses a spring. A toast that only says what happened is one short line and leaves by itself after about 3s. A toast with an action (Undo, Retry) stays at least 5s, and its timer pauses while the pointer is over it or the tab is hidden.
+240ms in, 170ms out, rising 16px from its screen edge with a fade, and leaving the same way. When toasts stack, the older ones move with `transform` on `--ease-in-out`, never by reflowing. Swiping one away uses a spring. A toast that only says what happened is one short line and leaves by itself after about 3s. A toast with an action (Undo, Retry) stays about 6s, and its timer pauses while the pointer is over it or focus is inside it. When the page is hidden, a toast whose Undo is holding a request closes, because the request goes out then (SKILL.md, question 2); any other timer pauses. With a screen reader on, a toast stays much longer or until it's closed. A native app can ask the system whether one is running; a web page can't, so give a web toast with an action a Close button too.
+
+On a phone or tablet, show one toast at a time: a new one replaces the one showing. If that one had an Undo, its window closes then, and its request goes out. If it had a Retry, the thing that failed keeps its own Retry.
 
 ```css
 .toast {
@@ -432,7 +434,7 @@ Give `.morph-text` `white-space: nowrap`. Without Motion, FLIP the letters: befo
 
 An element that becomes its counterpart in the next state (SKILL.md, Fluid interface): a button that opens into a panel, a card that opens into its detail, a highlight that moves to the next tab.
 
-- **One shared element.** Both states carry the same `layoutId`, and Motion morphs position and size between them on a spring of 0.35s with no bounce (0.3s on a phone or tablet for something opened all day). Wrap the two in `AnimatePresence mode="popLayout" initial={false}`, so the old state leaves the flow at once instead of pushing the new one aside.
+- **One shared element.** Both states carry the same `layoutId`, and Motion morphs position and size between them on a spring of 0.35s with no bounce, and 0.26s on the way back. Motion uses the transition of the element it's moving to, so the closed state carries the shorter one. Wrap the two in `AnimatePresence mode="popLayout" initial={false}`, so the old state leaves the flow at once instead of pushing the new one aside.
 - **Real radii on both states,** set in `style` so Motion keeps corners round while it scales: a pill's radius is half its height, never 999px. Why: Motion animates the number, and 999 → 16 balloons the shape into an oval halfway through.
 - **Content never stretches.** Everything inside the morphing shape gets `layout="position"` (or its own `layoutId`), so it moves with the shape instead of scaling with it. It arrives through opacity and a 4px blur over 200ms, starting 100ms into the morph, and leaves in 100ms.
 - **Shared text keeps its width.** A label in both states shares its own `layoutId`, and keeps its natural width in the new layout (`justify-self: start` in a grid), or the grid stretches its box and the text squashes and stretches on the way.
@@ -442,6 +444,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
 const MORPH = { type: "spring", duration: 0.35, bounce: 0 };
+const MORPH_BACK = { type: "spring", duration: 0.26, bounce: 0 }; // on the closed state
 const SHOW = { duration: 0.2, delay: 0.1 }; // content arrives once the shape is mostly open
 
 // Content inside the morphing shape: it moves with the shape, never stretches with it,
@@ -484,10 +487,10 @@ export function NoteButton() {
           layoutId="note"
           className="note-button"
           style={{ borderRadius: 20 }} // half its 40px height: a real radius, never 999
-          transition={MORPH}
+          transition={MORPH_BACK}
           onClick={() => setOpen(true)}
         >
-          <motion.span layoutId="note-label" className="note-label" transition={MORPH}>
+          <motion.span layoutId="note-label" className="note-label" transition={MORPH_BACK}>
             Add note
           </motion.span>
         </motion.button>
@@ -497,7 +500,7 @@ export function NoteButton() {
 }
 ```
 
-Without Motion, the View Transitions API does the same: give both states one `view-transition-name`, change the state inside `document.startViewTransition()` (in React, inside `flushSync`), and time `::view-transition-group(<name>)` to 350ms on the ease-in-out curve, or 300ms for something opened all day on a phone or tablet.
+Without Motion, the View Transitions API does the same: give both states one `view-transition-name`, change the state inside `document.startViewTransition()` (in React, inside `flushSync`), and time `::view-transition-group(<name>)` to 350ms on the ease-in-out curve, or 260ms on the way back.
 
 ## Progress bar
 

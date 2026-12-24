@@ -30,7 +30,7 @@ pinned here and checked by `tests/test_copy.py`.
   [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): `scripts/check.mjs`, the
   playbook's link check (`scripts/check_links.py`, with reasoned exceptions in `scripts/link-ignore.json`) and `tests/`.
 - `design-options` is new here and isn't in his collection.
-- `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, a 3s toast in
+- `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, toast times (3s, or 6s with an action) in
   `references/recipes.md`, a shorter description and two evals. `unreasonable-craft` shows a person the best two or
   three directions. Keep these when pulling in his changes.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
