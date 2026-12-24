@@ -96,7 +96,7 @@ It also carries more laws of UX, for how a screen groups and how a flow ends:
 - [Layout and touch](references/mobile.md#layout-and-touch) and
   [removing something](references/mobile.md#removing-something)
 - [Motion patterns](references/mobile.md#motion-patterns), [motion rules](references/mobile.md#motion-rules) and
-  [how often it plays](references/mobile.md#how-often-it-plays)
+  [what stays still](references/mobile.md#what-stays-still)
 - [Tablet](references/mobile.md#tablet) and [checks](references/mobile.md#checks)
 
 They come from design work built and tested in code, and haven't been checked by hand on a phone or tablet yet.

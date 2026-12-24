@@ -1,6 +1,6 @@
 # Phones and tablets
 
-Contents: [before designing](#before-designing) · [showing options](#showing-options) · [layout and touch](#layout-and-touch) · [removing something](#removing-something) · [motion patterns](#motion-patterns) · [motion rules](#motion-rules) · [how often it plays](#how-often-it-plays) · [tablet](#tablet) · [checks](#checks)
+Contents: [before designing](#before-designing) · [showing options](#showing-options) · [layout and touch](#layout-and-touch) · [removing something](#removing-something) · [motion patterns](#motion-patterns) · [motion rules](#motion-rules) · [timing on touch](#timing-on-touch) · [what stays still](#what-stays-still) · [tablet](#tablet) · [checks](#checks)
 
 For any phone or tablet screen, native or web, whether you're designing it, changing it, building it or reviewing it. SKILL.md's rules and numbers hold here too. This file adds what touch changes, and where one of those rules bends on a phone it says so.
 
@@ -18,7 +18,7 @@ When someone has to choose between designs for a phone or tablet, put them on on
 
 ## Layout and touch
 
-- **Change it in place first.** If that can't work, use a drawer over a dimmed screen. A new screen needs a reason, such as a camera, a canvas, a full photo or several steps of making something. Why: each new screen hides what the person was looking at.
+- **Change it in place first.** If that can't work, use a drawer over a dimmed screen. A new screen needs a reason, such as a camera, a canvas, a full photo or several steps of making something. A popup (a dialog that stops everything until it's answered) is only for something that can't be undone. Why: each new screen hides what the person was looking at.
 - **Join controls that belong together.** One capsule or one slim bar beats a row of separate buttons, and a bar can turn into the choices for the thing just tapped. Each control inside it still gets its own 44×44px target.
 - **Groups can open where they stand.** A pile fans out and closes again without leaving the page.
 - **Keep the content in view.** Editing controls sit under the photo, and the whole photo stays visible.
@@ -33,8 +33,8 @@ Starting a removal takes a deliberate act: hold the item, then tap the small x t
 
 ```
 Can it be undone?
-├── Yes → the item leaves at once, with Undo in a toast for at least 5s. No confirmation.
-└── No  → confirm first, with the action named on the button ("Delete 3 photos").
+├── Yes → the item leaves at once, with Undo in a toast for about 6s. No confirmation.
+└── No  → confirm once, with the action named on the button ("Delete 3 photos").
 ```
 
 Offer the same action in a menu, because a gesture is never the only way. Why: the hold stops a stray thumb from removing anything, and Undo covers the removal that was meant and then regretted. A confirmation on every removal gets tapped through by habit.
@@ -43,45 +43,55 @@ Offer the same action in a menu, because a gesture is never the only way. Why: t
 
 | Moment | What happens |
 | --- | --- |
-| Opening | The item grows out of its own tile. Pulling down or going back returns it to that tile. |
+| Opening | The item grows out of its own tile. Pulling down or going back returns it to that tile. With no tile in sight it fades in, or out, because nothing flies to or from a place people can't see. |
 | Swapping | The choices appear in the bar and the change happens in place. The old one is a tap away until the new one is kept. |
 | Adding | A new item settles into the spot where it will live. |
 | Building | Each piece travels to where it belongs. Tapping it again sends it back, with no hold, because nothing is lost. |
-| Moving between days or pages | The content follows the finger, and a spring finishes the move on release. A swipe from the left edge still goes back on iOS (Jakob's law). |
-| Confirming | A small note says what happened and leaves by itself after about 3s. With an Undo or Retry on it, it stays at least 5s ([toast](recipes.md#toast)). |
-| Handing something over | The item visibly goes to the other person. |
+| Moving between days or pages | The content follows the finger, gives a little at the first and last one ([rubber banding](techniques.md#rubber-banding)), and a spring finishes the move on release. Tapping a day still works. A swipe from the left edge still goes back on iOS (Jakob's law). |
+| Confirming | A small note says what happened and leaves by itself after about 3s, or about 6s with a button on it, like Undo. With a screen reader on, it stays much longer or until it's closed. Show one note at a time ([toast](recipes.md#toast)). |
+| Handing something over | When someone else gets the item, it visibly goes to its new place, and only once the change has really gone through. Until then it waits where it is, or where it was dropped, and shows it's pending ([async buttons](recipes.md#async-buttons)). If the change fails, it's back where it started, and a message says why. |
 
 Opening, building and handing over are the counterpart and travel branches of [fluid interface](../SKILL.md#fluid-interface), and [fluid morphs](recipes.md#fluid-morphs) has the code.
 
 ## Motion rules
 
-- **The state changes first and the motion only shows it.** Saving, network calls and screen-reader announcements never wait for an animation to end. If an animation fails or gets cut off, nothing is lost or hidden. The wait in an Undo window is separate: it holds the request on purpose, whatever the animation does. In a chain (the photo reaches the cart, then the badge bumps), the count is saved at the tap and the badge shows it on landing.
+- **The state changes first and the motion only shows it.** Saving, network calls and screen-reader announcements never wait for an animation to end. If an animation fails or gets cut off, nothing is lost or hidden. Handing something over follows the same order, with the server's answer as the change. The wait in an Undo window is separate: it holds the request on purpose, whatever the animation does. In a chain (the photo reaches the cart, then the badge bumps), the count is saved at the tap and the badge shows it on landing.
 - **Use the product's own springs and timings** (step 4 of "Run it"). One screen never gets a new one. A product timing that breaks the timing table gets fixed in its token, for every screen that uses it.
 - **It can be interrupted.** A double tap, a change of mind or leaving in mid-air ends in a correct state.
-- **Reduce Motion is a full version.** Nothing travels and the end state is in place at once. A short fade may show the change (Verify), and every action still works.
+- **Reduce Motion is a full version.** Nothing travels. The end state is there at once, or after a short fade (Verify), and every action still works.
 
-### How often it plays
+### Timing on touch
 
-The more often a motion plays, the shorter and quieter it is, and the bigger moments are saved for rare ones. Touch changes question 1 in one place:
+A tap answers in about 100ms, starting on the next frame. Something that travels across the screen (an item growing from its tile, a page) takes about 330ms, inside question 4's 300–400ms. Drawers and sheets keep their 200–300ms, and one let go by a finger runs on [its spring](recipes.md#drawer-and-sheet). Leaving is quicker than arriving, 20–30% as everywhere else, and nothing bounces on the way out. Save the bigger moments for rare ones.
+
+Touch changes question 1 in one place:
 
 ```
 Does the tap open something, close it or move it somewhere else?
-├── Yes → keep a short move even when people do it many times a day, at 300ms or less.
-│         The longer shared-element times (up to 400ms) are for things they open a few times a session.
-└── No, a control changes in place (a tab, a toggle, a selection)
+├── Yes → it keeps its move, however many times a day people do it.
+└── No, a control changes in place (a toggle, a selection)
       → question 1 as written: many times a day means no animation.
 ```
 
 Why: on a phone the new state usually covers the old one, so a cut leaves people working out where they are.
 
+### What stays still
+
+Some things stay still on purpose:
+
+- **Tabs:** tapping one switches at once, or with a 150ms fade of the page at most. The page doesn't slide, and neither does the highlight.
+- **Filters and search** change the list in place, with no stagger on the results.
+- **Loading** shows question 2's skeleton or plain spinner, and the content then appears in its place with no entrance. Something worth watching is only for the rare long wait nobody can skip, like a first import.
+- **Page titles** are there from the first frame.
+
 ## Tablet
 
 1. Design it with the phone version, never afterwards.
-2. Use the space: the item grows on one side while its details appear beside it, and the list stays usable.
+2. Use the space: the item grows on one side while its details appear beside it, and the list stays usable. In a narrow window or at the largest text sizes, the item takes the whole screen.
 3. Let people drag things between places, and always give a tap that does the same.
 4. What is dropped lands under the finger.
 5. Controls answer a pointer or trackpad. On the web, `(hover: hover) and (pointer: fine)` describes the main input, which on a tablet can stay touch while a trackpad is attached. Where hover matters there, set it from pointer events whose `pointerType` is `mouse`, so a tap never leaves it stuck.
-6. Bars stay centred and small. They don't stretch to the width of the screen.
+6. Bars stay centred and small. They don't stretch to the width of the screen. Choices that open in the bar on a phone open right under the item here.
 
 ## Checks
 
