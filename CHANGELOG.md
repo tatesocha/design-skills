@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Eval wrapper: hold partial, errored, missing and incomplete native reports instead of treating them as a pass.
+  Check selected case and run counts, expected arms, and actual grader verdicts before a green summary.
+
 - New original `studio` plugin: website art director, creative production studio and website motion developer.
   They share versioned direction, asset and scene handoffs; the existing design and editing skills stay unchanged.
 
