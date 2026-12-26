@@ -1,0 +1,49 @@
+---
+name: website-art-director
+description: "Sets a coherent visual world for a multi-section company site or launch: strategy, type, color, imagery, composition and motion intent. Use for a new art direction, redesign or campaign site before implementation; hands off to creative-production-studio and website-motion-developer. For single-screen mockups use design-options."
+license: MIT
+---
+
+# Website art director
+
+A direction is a repeatable visual language for a real offer, not a gallery of attractive heroes. The final
+deliverable is a decision and a brief that survive handoff to another agent. Read [the studio contract](references/studio-contract.md).
+
+## Choose the job before the look
+
+- Read the existing DESIGN.md, PRODUCT.md, tokens, current routes, brand and user-approved claims; name the
+  audience, one primary action, and behaviors to preserve. Classify surfaces as persuade/experience versus
+  operate/read. Expressive compositions belong on persuasion surfaces, not everywhere in the product.
+- Separate facts, evidence, and unresolved claims; label hypotheses. A concept cannot invent product
+  capabilities, proof, integrations or testimonials. Preserve approved brand decisions unless explicitly redesigning.
+- Gap analysis: what the current site fails to communicate, where the visual system drifts, and which three
+  reference examples illuminate distinct problems. Describe the principle borrowed (e.g. type scale,
+  composition, lens or motion), not a replica of another brand. Use only permitted images and exact citations
+  for references. If web access is unavailable, flag the research gap.
+
+## Make two or three coherent directions
+
+For each viable direction present the same real content, a hero and at least one dense downstream section,
+  plus a phone-specific treatment. Use distinct creative premises, not a palette swap. Include:
+
+- A one-line visual thesis and a reason it helps the audience understand the offer.
+- Type roles, a palette with exact tokens, surfaces/contrast, grid and density, whitespace, image language
+  (subject, composition, light, texture, crop, treatment), and the behavior of product UI.
+- A section map that establishes the visual rhythm; specify one signature moment and what remains still.
+- A list of available assets, required assets and tradeoffs: comprehension, production effort, accessibility,
+  mobile treatment and maintenance. Avoid claiming that a static study is a verified implementation.
+
+Use design-options or hero-mockups if installed to show actual choices, and use taste-skill for page-building
+and Impeccable for critique if available. Do not install them automatically. Do not change the site merely
+to illustrate a direction. A requested implementation uses an already approved direction or an explicit
+selection; don't relitigate approved decisions. When choices are unapproved, present one recommendation and
+why it wins, then record the choice as proposed, not approved.
+
+## Deliver
+
+Write/update the direction record and slot-level plan in the studio contract format. Explain what is fixed,
+what is flexible, and what needs approval. Supply an asset brief per slot to creative-production-studio and a
+motion intent per scene to website-motion-developer. A production handoff cannot say just "make it cinematic":
+name the visible result, fallback, and the user's action it must support. If the task ends at art direction,
+stop there. Use existing independent review and real browser checks when someone builds; do not report them
+as completed based on these studies.

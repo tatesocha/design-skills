@@ -13,7 +13,7 @@ import unittest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 UPSTREAM = "LemonFace0309/charles-skills"
 REPO = "tatesocha/design-skills"
-SHELVES = ["design", "editing", "qol", "drops"]
+SHELVES = ["design", "editing", "qol", "drops", "studio"]
 # Vendored collections: folder -> (plugin name or None, upstream repo, licence file first line).
 VENDOR = {
     "apple-design": ("apple-design", "dickwu/apple-design-skill", "MIT License"),

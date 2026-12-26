@@ -12,7 +12,7 @@ const warn = (msg) => warnings.push(msg);
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const IMAGE_KB = 400;
 
-// Only the four shelves sit in skills/, each with a README.
+// Only the registered shelves sit in skills/, each with a README.
 for (const e of fs.readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true })) {
   if (e.isDirectory() && !SHELVES.includes(e.name)) err(`skills/${e.name}/ isn't a shelf (${SHELVES.join(', ')})`);
   if (e.isFile()) err(`skills/${e.name}: only the shelves belong in skills/`);
@@ -102,9 +102,9 @@ for (const [name, p] of plugins) {
   for (const rel of p.skills ?? []) if (!exists(path.join(p.source, rel, 'SKILL.md'))) err(`marketplace.json: "${name}" lists ${rel}, which has no SKILL.md under ${p.source}`);
 }
 
-// The rules below are errors on the design, editing and qol shelves and a to-do list on drops, whose
+// The rules below are errors on the design, editing, qol and studio shelves and a to-do list on drops, whose
 // launch copy is left as it shipped.
-const STRICT = new Set(['design', 'editing', 'qol']);
+const STRICT = new Set(['design', 'editing', 'qol', 'studio']);
 const flag = (s, msg) => (STRICT.has(s.shelf) ? err : warn)(msg);
 const DESC_MAX = 500;
 

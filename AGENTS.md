@@ -5,7 +5,7 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 
 ## Where things go
 
-- `skills/<shelf>/<name>/`: the 22 core skills on four shelves (`design`, `drops`, `editing`, `qol`). Each has
+- `skills/<shelf>/<name>/`: the 25 core skills on five shelves (`design`, `drops`, `editing`, `qol`, `studio`). Each has
   `SKILL.md` for the agent, `README.md` for people, `examples/` for pictures, and `references/`, `scripts/` or `kit/` for
   the rest. The folder name is the `name` in `SKILL.md`. Each shelf has a README listing its skills by when to use them.
 - `vendor/<source>/`: collections copied from other repositories, each with its `LICENSE` (and `NOTICE.md` where the
@@ -29,9 +29,9 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 - Renaming a skill breaks every install that uses the old name. Only do it when Tate asks.
 - The description is what an agent reads before loading a skill, and every installed skill shares one listing. Write
   it in the third person and under 400 characters: what it makes or fixes, when to use it in the words people type,
-  and the sibling it hands off to. `scripts/check.mjs` fails one over 500 characters on the design, editing and qol
+  and the sibling it hands off to. `scripts/check.mjs` fails one over 500 characters on the design, editing, qol and studio
   shelves.
-- Every skill on design, editing and qol has `evals/` (two `trigger-*`, one `no-trigger-*`, one `outcome-*`). After
+- Every skill on design, editing, qol and studio has `evals/` (two `trigger-*`, one `no-trigger-*`, one `outcome-*`). After
   changing a description or a rule, run `node scripts/eval.mjs <skill>` from a terminal signed in to Claude Code.
 - `scripts/copies.json` lists files that must stay identical copies of one source; change the source and copy it across.
 

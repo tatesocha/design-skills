@@ -11,7 +11,7 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-shelves=(design editing qol drops)
+shelves=(design editing qol drops studio)
 
 # skill folders on the chosen shelves, as "shelf/name"
 skills_on() {
@@ -44,7 +44,7 @@ prune() {
     [ -L "$at" ] || continue
     target="$(readlink "$at")"
     case "$target" in
-      */skills/design/*|*/skills/editing/*|*/skills/qol/*|*/skills/drops/*|*charles-skills/skills/*) ;;
+      */skills/design/*|*/skills/editing/*|*/skills/qol/*|*/skills/drops/*|"$repo"/skills/studio/*|*charles-skills/skills/*) ;;
       *) continue ;;
     esac
     if [ ! -e "$at" ]; then rm "$at"; echo "removed  $at (its skill moved or was deleted)"; fi

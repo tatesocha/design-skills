@@ -5,7 +5,7 @@
     "url": "https://github.com/tatesocha"
   },
   "metadata": {
-    "description": "Design, marketing and content skills: UI craft, Apple HIG review, tasteskill, Impeccable, a reel pipeline, marketing and social media, each credited in NOTICE.md",
+    "description": "Design, marketing and content skills: UI craft, creative studio, Apple HIG review, tasteskill, Impeccable, a reel pipeline, marketing and social media, each credited in NOTICE.md",
     "version": "1.1.0"
   },
   "plugins": [
@@ -61,6 +61,17 @@
         "./drops/design-laws",
         "./drops/create-posters",
         "./drops/app-audit"
+      ]
+    },
+    {
+      "name": "studio",
+      "description": "A three-role creative studio: website art direction, rights-aware creative production and cinematic accessible website motion, with versioned handoffs",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./studio/website-art-director",
+        "./studio/creative-production-studio",
+        "./studio/website-motion-developer"
       ]
     },
     {

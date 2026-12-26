@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New original `studio` plugin: website art director, creative production studio and website motion developer.
+  They share versioned direction, asset and scene handoffs; the existing design and editing skills stay unchanged.
+
 - New skill `design-options` on the design shelf: getting mockups ready for the person who picks (research, two or three
   that work with one suggested, hard cases, each size drawn for itself, only what the product has today, a fresh
   tester). `unreasonable-craft` and `ux-animation` point to it.
