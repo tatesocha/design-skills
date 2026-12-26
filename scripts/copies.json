@@ -43,5 +43,13 @@
     "why": "The scripts' lockfile.",
     "source": "skills/design/unreasonable-craft/scripts/package-lock.json",
     "copies": ["skills/design/polish/scripts/package-lock.json"]
+  },
+  {
+    "why": "One Studio handoff contract; each role remains usable when installed alone.",
+    "source": "skills/studio/website-art-director/references/studio-contract.md",
+    "copies": [
+      "skills/studio/creative-production-studio/references/studio-contract.md",
+      "skills/studio/website-motion-developer/references/studio-contract.md"
+    ]
   }
 ]

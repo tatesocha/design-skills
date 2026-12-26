@@ -1,11 +1,11 @@
 # Design skills
 
 [![checks](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml)
-[![Skills: 185](https://img.shields.io/badge/skills-185-555)](#install)
+[![Skills: 188](https://img.shields.io/badge/skills-188-555)](#install)
 
 A curated, tested set of design, marketing and content skills for Claude Code, Codex and any agent that reads
 `SKILL.md`: make UI look designed, review it against Apple's guidelines, build sites with taste, plan and edit video,
-write marketing and social content. One marketplace, nine plugins, with every plugin's structure and links checked on every change.
+write marketing and social content. One marketplace, ten plugins, with every plugin's structure and links checked on every change.
 
 <p align="center">
 <a href="skills/drops/hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
@@ -25,6 +25,7 @@ In Claude Code, install any plugin in one step:
 /plugin install drops --marketplace tatesocha/design-skills
 /plugin install editing --marketplace tatesocha/design-skills
 /plugin install qol --marketplace tatesocha/design-skills
+/plugin install studio --marketplace tatesocha/design-skills
 /plugin install apple-design --marketplace tatesocha/design-skills
 /plugin install taste-skill --marketplace tatesocha/design-skills
 /plugin install impeccable --marketplace tatesocha/design-skills
@@ -43,6 +44,7 @@ under `/plugin` > Marketplaces.
 | `drops` | 5 | One craft each, done deep: landing-page hero mockups, design tips, laws of UX, brand posters, a pre-launch app audit |
 | `editing` | 6 | His reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
 | `qol` | 3 | Everyday helpers: explain anything clearly, learn a topic in minutes, find what's filling your Mac |
+| `studio` | 3 | Website art direction, creative asset production and cinematic website motion; versioned handoffs and independent review |
 | `apple-design` | 1 | Review iOS, macOS and cross-platform screens against Apple's HIG (run its pull script once, below) |
 | `taste-skill` | 1 | Build a company website at the figma.com level: one system, real photos and product UI, checked in a browser |
 | `impeccable` | 1 | Design, critique, audit, polish and animate a frontend: 24 commands in one skill |
@@ -145,6 +147,18 @@ Built around one creator's workflow and voice: swap in your own voice files and 
 | [learn-anything](skills/qol/learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
 | [storage-cleanup](skills/qol/storage-cleanup/) | Your Mac is out of space and you want to know what's safe to delete |
 
+### [Studio](skills/studio/): a creative studio for websites and campaigns
+
+| Skill | Use it when |
+| --- | --- |
+| [website-art-director](skills/studio/website-art-director/) | You need a visual world that carries from the hero to the rest of the site, with a direction and asset briefs before implementation |
+| [creative-production-studio](skills/studio/creative-production-studio/) | You need a coherent, rights-aware package of photography, imagery, video or audio with version, acceptance, and cost records |
+| [website-motion-developer](skills/studio/website-motion-developer/) | You need expressive page motion, scroll storytelling or product reveals with accessible fallbacks and real performance checks |
+
+The roles can be used separately. For a full project, hand off the approved direction to production, approved asset
+versions to motion, and the built site to independent critique. The [shared contract](skills/studio/website-art-director/references/studio-contract.md)
+records what was approved and what remains held.
+
 ### More collections
 
 | Plugin | Use it when |
@@ -208,7 +222,8 @@ It prints compare links and never updates the vendor folders. Review the scoped 
 These skills come from their authors' open-source work, adapted and packaged here. Each keeps its licence and
 copyright, and [NOTICE.md](NOTICE.md) lists them all:
 
-- `skills/`: Charles Liu, [charles-skills](https://github.com/LemonFace0309/charles-skills) (MIT). `unslop` is
+- The original [Studio roles](skills/studio/) are new to design-skills, not copied from an upstream skill collection; see [Studio notice](skills/studio/NOTICE.md).
+- The earlier `skills/` collections: Charles Liu, [charles-skills](https://github.com/LemonFace0309/charles-skills) (MIT). `unslop` is
   CC BY 4.0 after Damir Sokolovsky's [unslop](https://github.com/heydamir/unslop).
 - `vendor/`: Peilin Wu (MIT), Leonxlnx (MIT), Paul Bakaus (Apache 2.0), Corey Haines (MIT), Frank Heijdenrijk (MIT)
   and VoltAgent (MIT). Each folder's `PROVENANCE.md` names the source commit.

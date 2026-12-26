@@ -8,7 +8,7 @@
 //   outcomes  the outcome-* cases, with a no-plugin baseline arm, so the report shows what the skill adds
 //   all       every case
 //
-// By default the skill competes with every skill on the design, editing and qol shelves: a wrapper plugin in a temp folder links them all in, and copies the tested skill. --with-drops adds the drops shelf, and --alone
+// By default the skill competes with every skill on the design, editing, qol and studio shelves: a wrapper plugin in a temp folder links them all in, and copies the tested skill. --with-drops adds the drops shelf, and --alone
 // loads the skill by itself. Each run is a full Claude Code session on your own login, so run this from a terminal
 // that `claude auth status` shows as signed in. Reports stay on this computer (--no-publish).
 import { spawnSync } from 'node:child_process';
@@ -51,7 +51,7 @@ if (!alone) {
   fs.mkdirSync(path.join(target, 'skills'));
   fs.writeFileSync(path.join(target, '.claude-plugin', 'plugin.json'),
     JSON.stringify({ name: 'charles-skills', version: '0.0.0', description: 'charles-skills, linked from a checkout for evals' }, null, 2));
-  const shelves = new Set(['design', 'editing', 'qol', ...(withDrops ? ['drops'] : [])]);
+  const shelves = new Set(['design', 'editing', 'qol', 'studio', ...(withDrops ? ['drops'] : [])]);
   for (const s of skills) {
     if (!shelves.has(s.shelf) && s.name !== name) continue;
     // Each skill's own files are linked in one by one, leaving out its evals/: the eval runner collects every case it

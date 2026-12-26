@@ -2,7 +2,7 @@
 
 Date reflected: 2 Dec 2026
 
-## skills/: Charles Liu's charles-skills
+## skills/: Charles Liu's charles-skills and original additions
 
 | | |
 | --- | --- |
@@ -29,7 +29,7 @@ pinned here and checked by `tests/test_copy.py`.
 - CI runs as `.github/workflows/checks.yml` in the style of
   [tatesocha/engineering-playbook](https://github.com/tatesocha/engineering-playbook): `scripts/check.mjs`, the
   playbook's link check (`scripts/check_links.py`, with reasoned exceptions in `scripts/link-ignore.json`) and `tests/`.
-- `design-options` is new here and isn't in his collection.
+- `design-options` is new here and isn't in his collection. The [Studio roles](skills/studio/) are also original additions; preserve them when updating upstream. See [Studio notice](skills/studio/NOTICE.md).
 - `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, toast times (3s, or 6s with an action) in
   `references/recipes.md`, a shorter description and two evals. `unreasonable-craft` shows a person the best two or
   three directions. Keep these when pulling in his changes.
@@ -67,6 +67,9 @@ pinned here and checked by `tests/test_copy.py`.
 | [design-laws](skills/drops/design-laws/) | drops | MIT |
 | [design-tips](skills/drops/design-tips/) | drops | MIT |
 | [hero-mockups](skills/drops/hero-mockups/) | drops | MIT |
+| [website-art-director](skills/studio/website-art-director/) | studio | MIT |
+| [creative-production-studio](skills/studio/creative-production-studio/) | studio | MIT |
+| [website-motion-developer](skills/studio/website-motion-developer/) | studio | MIT |
 
 Third-party files inside the kits keep their own terms: each font has its SIL Open Font License beside it, the Earth
 textures follow [their notice](skills/editing/3d-explainers/kit/textures/earth/NOTICE.md) (CC BY 4.0, credit in a
