@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Studio editorial gate: review each new or changed public website line in context, even copy-only edits;
+  retain a diff-aware copy-lint advisory, independent evidence and explicit holds without forcing a redesign.
+
 - Eval wrapper: hold partial, errored, missing and incomplete native reports instead of treating them as a pass.
   Check selected case and run counts, expected arms, and actual grader verdicts before a green summary.
 
