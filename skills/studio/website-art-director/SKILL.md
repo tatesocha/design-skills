@@ -1,6 +1,6 @@
 ---
 name: website-art-director
-description: "Sets a coherent visual world for a multi-section company site or launch: strategy, type, color, imagery, composition and motion intent. Use for a new art direction, redesign or campaign site before implementation; hands off to creative-production-studio and website-motion-developer. For single-screen mockups use design-options."
+description: "Sets a visual world for company sites and launches, and reviews public website copy before release, including a small headline-only edit. Use for art direction, redesign, campaign sites or editorial review; hands off to creative-production-studio and website-motion-developer. For single-screen mockups use design-options."
 license: MIT
 ---
 
@@ -8,6 +8,16 @@ license: MIT
 
 A direction is a repeatable visual language for a real offer, not a gallery of attractive heroes. The final
 deliverable is a decision and a brief that survive handoff to another agent. Read [the studio contract](references/studio-contract.md).
+
+## Public-copy editorial gate (including copy-only changes)
+
+For each new or changed public line, run the [editorial gate in the Studio contract](references/studio-contract.md#public-copy-editorial-gate)
+before handoff or release. A copy-only request is not an art-direction mandate: keep the approved visual world,
+routes, claims, layout, actions and behavior. Review the words in context, propose the smallest specific change,
+and record the actual evidence, remaining checks and independent review status. If taste-skill is available, run
+its existing copy-lint on the baseline and candidate and compare findings; it is advisory, not a human language
+review. If unavailable, record that separately and still run the editorial checks. Stop after the scoped copy review
+when no broader design was requested. Do not invent a release approval or a browser check.
 
 ## Choose the job before the look
 

@@ -18,8 +18,12 @@ TRIGGERS = {
     "no-trigger-component-fix": "not-fired",
     "trigger-full-site": "fired",
     "trigger-launch-direction": "fired",
+    "trigger-public-copy": "fired",
 }
-OUTCOMES = {"outcome-unapproved-claims": "findings"}
+OUTCOMES = {
+    "outcome-unapproved-claims": "findings",
+    "outcome-public-copy-only": "findings",
+}
 
 
 def report(mode="triggers", n=1):
@@ -94,7 +98,7 @@ sys.exit(int(os.environ['FAKE_CLAUDE_EXIT']))
     def test_false_green_result_and_native_exit(self):
         good = report()
         cases = []
-        for n in (0, 1, 2):
+        for n in range(len(good["cases"])):
             cases.append({**good, "cases": good["cases"][:n]})
         for partial in (True, "true", None):
             cases.append({**good, "partial": partial, "partialReason": "auth_failed"})
@@ -107,6 +111,14 @@ sys.exit(int(os.environ['FAKE_CLAUDE_EXIT']))
         for exitcode in (1, 2, 7, 124):
             with self.subTest(exitcode=exitcode):
                 self.assert_held(good, code=exitcode)
+
+    def test_public_copy_cases_cannot_be_omitted_from_a_complete_report(self):
+        for mode, name in (("triggers", "trigger-public-copy"), ("outcomes", "outcome-public-copy-only")):
+            with self.subTest(mode=mode):
+                missing = report(mode)
+                missing["cases"] = [c for c in missing["cases"] if c["name"] != name]
+                missing["aggregates"]["casesTotal"] = len(missing["cases"])
+                self.assert_held(missing, mode=mode)
 
     def test_case_arm_and_grade_invariants(self):
         for mode in ("triggers", "outcomes", "all"):

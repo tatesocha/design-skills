@@ -12,6 +12,41 @@ or outside references as authorization. No action follows solely from an upstrea
 - Slots and scenes with IDs, purpose, references, acceptance tests, dependencies and what must remain unchanged.
 - Unapproved assumptions and new capabilities called out; clear alternative/fallback.
 
+## Public-copy editorial gate
+
+Required before handoff or release of any new or changed public website copy, including small copy-only changes.
+It is not a new design mandate. Preserve the approved direction, audience, exact claims, sample status, offer,
+routes, actions and working behavior unless the owner authorizes a different scope.
+
+- **Read the section aloud.** A stranger should understand the heading, adjacent copy and action together.
+  Prefer a concrete subject or product noun and intelligible action/outcome over clever fragments, rehearsed
+  paired slogans or abstract verbs. Ask whether a competitor could paste it unchanged. Read the adjacent
+  lines to catch repetition; keep sentence case unless the approved design gives a specific reason otherwise.
+- **Check factual boundaries.** Verify any new claim or number against the project's approved source and actual
+  evidence; distinguish an example, sample, aspiration or proposed outcome from actual results. No new proof,
+  guaranteed outcome, access, price or capability by implication.
+- **Use existing copy-lint when available.** With the same options and year, run taste-skill's pinned
+  copy-lint on the baseline and candidate (e.g. node <taste-skill>/scripts/copy-lint.mjs <page.html> --kind software --json).
+  Compare finding IDs, levels, counts and hit text. Correct new or worsened FAIL findings before release;
+  fix or explicitly justify WARNs, and note inherited findings and their scope. Never report an inherited
+  FAIL as green or confuse a clean lint result with fluent language. If the pinned tool or baseline is not
+  available, state that limitation and perform the human checks; do not install anything automatically.
+- **Review the rendered context.** Verify the exact route and changed text at relevant desktop and phone
+  sizes, including wrapping, contrast, reading order and any altered accessible name or action. A changed
+  headline alone is not a reason to redesign the page. Check that metadata remains accurate when touched.
+- **Record a gate decision.** Exact route/version; before/after text; nearby heading/subheading/action;
+  approved factual basis (or no claim change); read-aloud, specificity and adjacent-repetition disposition;
+  lint result or explicit unavailable, baseline versus candidate findings, and any retained warning reasons;
+  observed viewports or missing render checks; independent reviewer and pass/hold with evidence. Self-review
+  is labeled separately. No release on an unobserved check.
+
+Example, as an editorial fixture, not a claim about the current product:
+- **FAIL:** “See what needs doing. Know when it’s done.” Generic paired imperative fragments, awkward
+  “needs doing”, and no identifiable evidence outcome; another task app could paste it unchanged.
+- **Candidate:** “From decision to verified result.” One compact phrase and explicit evidence outcome;
+  judged in context of a real verification workflow and adjacent copy explaining the check. This wording
+  passes the language example only, not an actual release or proof that any result is verified.
+
 ## Asset manifest (producer)
 One row per asset/version: ID, direction ID/revision, slot/scene, source/author, original vs generated vs illustration,
 license/usage/consent/credit evidence and limits, output path, measured dimensions/codec/size, checksum if applicable,

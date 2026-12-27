@@ -205,7 +205,16 @@ Use the pinned [Impeccable skill](vendor/impeccable/skills/impeccable/SKILL.md) 
    relevant imagery and recognizable product UI. For articles, prioritize readability and preserve working
    interactives; do not impose landing-page composition or animation on them. Use
    [Unslop](skills/design/unslop/) on generic-looking work and [Polish](skills/design/polish/) to finish it.
-3. **Verify the render.** Check the affected route at phone and desktop sizes, including long text, focus,
+3. **Editorial gate for public copy.** Before handoff or release, review every new or changed public line in its
+   real section, including a copy-only edit. Read the heading, subheading and action aloud; swap in a competitor
+   name; use a concrete subject or product noun, an intelligible action/outcome and only approved facts. Reject
+   rehearsed paired slogans, vague verbs, unnecessary capitalization and nearby repetition. Keep sample proof
+   distinguishable from actual results. Use the existing [copy-lint](vendor/taste-skill/skills/taste-skill/scripts/copy-lint.mjs)
+   as a diff-aware advisory check: record newly introduced FAILs and WARNs with disposition, and do not call
+   inherited findings green. An independent reviewer records the exact route, changed text and pass/hold evidence
+   (see the [Studio editorial gate](skills/studio/website-art-director/references/studio-contract.md#public-copy-editorial-gate)).
+   A small copy correction does not require a new art direction or redesign.
+4. **Verify the render.** Check the affected route at phone and desktop sizes, including long text, focus,
    meaningful states, and the interaction that changed. Verify fonts, images and contrast. For native screens
    use the appropriate platform guidance and name which devices or states could not be tested. In the
    handoff, record the route, widths or devices, states, and anything not checked. Static mockups do not
