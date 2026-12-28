@@ -222,11 +222,12 @@
     },
     {
       "path": "skills/studio/website-art-director/SKILL.md",
-      "lead_when": "Site identity, campaign direction or scoped website copy review.",
+      "lead_when": "Site identity, campaign direction or scoped website copy review; substantive product landing requires narrative review.",
       "pair_with": [
         "information-design",
         "creative-production-studio",
-        "artifact-preflight"
+        "artifact-preflight",
+        "polish"
       ],
       "avoid_when": "Not replacing brand or changing hero when brief asks a small section."
     },
