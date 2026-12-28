@@ -8,6 +8,8 @@ For substantive marketing landing surfaces, add the [landing narrative review](l
 
 For redesigns of existing surfaces, add the [redesign acceptance register](redesign-acceptance.md) to the plan and matching observed delta rows to the receipt. Run the same checker with `--redesign`. The required redesign-delta check(s) cover exactly the inventory IDs across the applicable existing outputs. A plan with a redesign register is checked even without that flag. The checker cannot detect an unreported redesign, authenticate an owner, discover missing real-world features or verify the referenced observations.
 
+For published creative examples, use the [creative example fidelity review](creative-example-fidelity.md) in the same plan/receipt and `--creative-examples`; the required check binds every final example, source/rights reference and actual publication-size/detail observation to its output. Structural PASS cannot establish realism, image rights or review authenticity.
+
 - `artifact_id`, `revision`, `author` (nonempty strings).
 - `outputs` (nonempty objects: unique id, kind, relative local path, exact lowercase SHA-256). Kind is pdf, deck, web, native, image or video; web/native may be an exported build artifact or archive. A deployed route is a separate actual verification boundary.
 - `checks` (unique check id, output id, kind, required boolean, nonempty ordered coverage list of unique strings) describing actual expected units. For PDF pages/slides use physical indexes; for UI use explicit route/state/viewport/device/normal/reduced mode; for media time ranges/placements. Include all applicable extra checks beyond the minimum.

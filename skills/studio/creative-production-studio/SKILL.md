@@ -23,6 +23,8 @@ assets where they are available. For a hero, choose one focal subject and reserv
 needs to remain readable. For a sequence, lock subject identity, palette, lens/lighting, camera and scale
 between shots. Storyboard before spending on motion.
 
+Before a final photographic example is accepted in any public format, route to the [creative example fidelity review](../../design/artifact-preflight/references/creative-example-fidelity.md). Preserve deliberate labeled mechanics schematics, but never substitute generic placeholder art for a finished product/human example; inspect actual final placement and native-pixel detail.
+
 ## Rights, budgets and production
 
 - Inventory provided originals and record source and allowed uses, including transformations, licensing,
