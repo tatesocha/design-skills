@@ -10,6 +10,8 @@ For redesigns of existing surfaces, add the [redesign acceptance register](redes
 
 For published creative examples, use the [creative example fidelity review](creative-example-fidelity.md) in the same plan/receipt and `--creative-examples`; the required check binds every final example, source/rights reference and actual publication-size/detail observation to its output. Structural PASS cannot establish realism, image rights or review authenticity.
 
+For reference-bound physical examples, add [creative geometry](creative-geometry.md) to the same parent example and invoke `--creative-geometry`. Freeze exact source digest, named components and observed geometry/attachment/contact/material and crop checks; required coverage is per component and exact output. Structural validation is not visual or product authentication.
+
 - `artifact_id`, `revision`, `author` (nonempty strings).
 - `outputs` (nonempty objects: unique id, kind, relative local path, exact lowercase SHA-256). Kind is pdf, deck, web, native, image or video; web/native may be an exported build artifact or archive. A deployed route is a separate actual verification boundary.
 - `checks` (unique check id, output id, kind, required boolean, nonempty ordered coverage list of unique strings) describing actual expected units. For PDF pages/slides use physical indexes; for UI use explicit route/state/viewport/device/normal/reduced mode; for media time ranges/placements. Include all applicable extra checks beyond the minimum.

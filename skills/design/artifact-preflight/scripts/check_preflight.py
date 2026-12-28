@@ -357,7 +357,112 @@ def validate_creative_examples(plan, receipt, checks, outputs, errors, required)
     ):
         errors.append("creative examples: required fidelity coverage must match frozen items and outputs")
 
-def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False):
+# Reference-bound physical fidelity: manual comparison, never automated geometry detection.
+GEOMETRY_INTENTS = ("symmetric", "asymmetric", "not-paired", "unknown")
+
+def validate_creative_geometry(plan, receipt, checks, outputs, errors, required):
+    if not (required or "creative_geometry" in plan or "creative_geometry" in receipt):
+        return
+    spec, actual = plan.get("creative_geometry"), receipt.get("creative_geometry")
+    if not isinstance(spec, dict) or not isinstance(actual, dict):
+        errors.append("creative geometry: frozen reference inventory and actual observations required")
+        return
+    parent = plan.get("creative_examples")
+    if not isinstance(parent, dict):
+        errors.append("creative geometry: parent creative example plan required")
+        return
+    parents = objects(parent.get("items"), "creative example items", errors)
+    items = objects(spec.get("items"), "creative geometry items", errors)
+    observed = objects(actual.get("items"), "creative geometry observations", errors)
+    expected = {}
+    used_refs = set()
+    for gid, row in items.items():
+        parent_id, oid = row.get("example_id"), row.get("output")
+        if (not LANDING_ID.fullmatch(gid) or not isinstance(parent_id, str) or parent_id not in parents
+                or not isinstance(oid, str) or oid not in outputs
+                or parents[parent_id].get("output") != oid or parents[parent_id].get("mode") != "photographic-final"):
+            errors.append(f"{gid}: geometry must bind one exact photographic parent example and output")
+            continue
+        ref_digest = row.get("reference_sha256")
+        if not text(row.get("reference_ref")) or not sha(ref_digest):
+            errors.append(f"{gid}: pinned approved reference bytes and provenance required")
+        elif (parent_id, ref_digest) in used_refs:
+            errors.append(f"{gid}: duplicate geometry inventory for same parent/reference")
+        else:
+            used_refs.add((parent_id, ref_digest))
+        comps = objects(row.get("components"), f"{gid} components", errors)
+        obs = observed.get(gid, {})
+        reviewer = obs.get("reviewer")
+        if not text(reviewer) or reviewer.strip().casefold() == str(plan.get("author")).strip().casefold():
+            errors.append(f"{gid}: fresh geometry reviewer required")
+        if obs.get("reference_sha256") != row.get("reference_sha256"):
+            errors.append(f"{gid}: geometry reference digest mismatch")
+        for k in ("whole_image_ref", "placement_crop_ref", "comparison_ref", "native_zoom_ref", "observed"):
+            if not text(obs.get(k)):
+                errors.append(f"{gid}: missing actual {k}")
+        if any(obs.get(k) is not True for k in ("identity_ok", "crop_edge_ok", "material_continuity_ok")):
+            errors.append(f"{gid}: identity, crop edge or material continuity unresolved")
+        actual_comps = objects(obs.get("components"), f"{gid} component observations", errors)
+        if actual_comps.keys() != comps.keys():
+            errors.append(f"{gid}: missing or unexpected component observations")
+        for cid, part in comps.items():
+            unit = f"{gid}/{cid}"
+            if not LANDING_ID.fullmatch(cid):
+                errors.append(f"{unit}: component ID must be unambiguous")
+            expected.setdefault(oid, set()).add(unit)
+            critical, count, intent = part.get("critical"), part.get("expected_count"), part.get("intended_geometry")
+            planned_occlusion = part.get("deliberate_occlusion")
+            if (type(critical) is not bool or type(planned_occlusion) is not bool
+                    or intent not in GEOMETRY_INTENTS):
+                errors.append(f"{unit}: declare criticality, occlusion and intended geometry")
+            for k in ("name", "reference_location", "relationship", "expected_attachment", "expected_contact", "expected_material"):
+                if not text(part.get(k)):
+                    errors.append(f"{unit}: missing reference-bound {k}")
+            if planned_occlusion is True and (critical is not False or not text(part.get("occlusion_reason"))):
+                errors.append(f"{unit}: only noncritical deliberate explained occlusion can be excluded")
+            if ((type(count) is not int or count < 0 or intent == "unknown")
+                    and not (critical is False and planned_occlusion is True and (count is None or type(count) is int and count >= 0))):
+                errors.append(f"{unit}: unknown or invalid reference count/geometry is HOLD")
+            item = actual_comps.get(cid, {})
+            disp, visibility = item.get("disposition"), item.get("visibility")
+            if not text(item.get("observed")):
+                errors.append(f"{unit}: missing actual component finding")
+            if disp == "not-applicable":
+                if (critical is not False or planned_occlusion is not True or visibility != "occluded"
+                        or item.get("observed_count") is not None or item.get("observed_geometry") != "unknown"
+                        or not text(item.get("occlusion_reason"))
+                        or any(item.get(k) is not None for k in ("attachment_ok", "contact_ok", "material_ok", "projection_consistent"))):
+                    errors.append(f"{unit}: only noncritical deliberate occlusion is N/A; never fabricate component observation")
+                continue
+            if disp != "pass" or visibility != "visible":
+                errors.append(f"{unit}: critical hidden/unknown or unverified component is HOLD")
+                continue
+            if type(item.get("observed_count")) is not int or item["observed_count"] != count:
+                errors.append(f"{unit}: reference component count differs")
+            seen = item.get("observed_geometry")
+            if seen == "perspective-foreshortened":
+                if intent not in ("symmetric", "asymmetric", "not-paired") or not text(item.get("perspective_reason")) or item.get("projection_consistent") is not True:
+                    errors.append(f"{unit}: explain actual perspective and consistency with reference")
+            elif seen != intent or seen == "unknown":
+                errors.append(f"{unit}: intended paired geometry differs or remains unknown")
+            if any(item.get(k) is not True for k in ("attachment_ok", "contact_ok", "material_ok")):
+                errors.append(f"{unit}: attachment, contact or material mismatch unresolved")
+    if observed.keys() != items.keys():
+        errors.append("creative geometry: missing or unexpected example observations")
+    units = {}
+    for row in checks.values():
+        if row.get("kind") != "creative-geometry" or row.get("required") is not True or not coverage(row.get("coverage")):
+            continue
+        oid = row.get("output")
+        if isinstance(oid, str):
+            units.setdefault(oid, []).extend(row["coverage"])
+    if units.keys() != expected.keys() or any(
+        len(units.get(oid, [])) != len(set(units.get(oid, []))) or set(units.get(oid, [])) != ids
+        for oid, ids in expected.items()
+    ):
+        errors.append("creative geometry: required component coverage must match frozen examples and outputs")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False, creative_geometry=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -435,7 +540,8 @@ def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landin
         errors.append(f"{cid}: unexpected result")
     validate_redesign(plan, receipt, checks, errors, redesign)
     validate_landing(plan, receipt, checks, outputs, errors, landing_narrative)
-    validate_creative_examples(plan, receipt, checks, outputs, errors, creative_examples)
+    validate_creative_examples(plan, receipt, checks, outputs, errors, creative_examples or creative_geometry or "creative_geometry" in plan or "creative_geometry" in receipt)
+    validate_creative_geometry(plan, receipt, checks, outputs, errors, creative_geometry)
     return errors,optional
 
 def main(argv=None):
@@ -447,13 +553,14 @@ def main(argv=None):
     parser.add_argument("--redesign",action="store_true",help="Require baseline redesign register and exact observed deltas.")
     parser.add_argument("--landing-narrative",action="store_true",help="Require landing narrative and actual comprehension report.")
     parser.add_argument("--creative-examples",action="store_true",help="Require final creative example fidelity and manual publication-size evidence.")
+    parser.add_argument("--creative-geometry",action="store_true",help="Require reference-bound component geometry and actual comparison evidence.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples,args.creative_geometry)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)
