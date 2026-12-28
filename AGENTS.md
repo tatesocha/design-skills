@@ -41,6 +41,8 @@ For any data, metrics or explanatory figures in research, reports, decks, dashbo
 
 ## Cross-artifact routing and final preflight
 
+For a requested marketing copy/brand-family review or substantive marketing direction, run the [marketing distinctiveness review](skills/design/artifact-preflight/references/marketing-distinctiveness.md) with the existing Studio copy gate: inspect all major in-scope persuasive sections, compare masked copy/visual worlds, retain good existing work, shared accessible controls and truthful proof. This is not a routine UI redesign trigger.
+
 For new or substantially revised technical/product marketing landing pages, the [landing narrative review](skills/design/artifact-preflight/references/landing-narrative.md) is a required companion to artifact preflight. Record actual complete scroll layouts, existing copy-density findings, meaningful proof versus decoration, accessible conversion path and fresh reader comprehension. A narrow correction or research article is not a new landing review. Keep redesign acceptance if also applicable.
 
 For redesigns of existing surfaces, the [redesign acceptance register](skills/design/artifact-preflight/references/redesign-acceptance.md) is mandatory before choosing or building a direction. Preserve existing visible behavior by default; explain each planned change or drop and obtain specific owner acceptance before dropping it. Compare the pinned baseline and candidate in actual states. A visual cleanup or a broad redesign approval is not permission to remove a feature or signature motion. No register or unapproved omission is HOLD for redesign acceptance.
