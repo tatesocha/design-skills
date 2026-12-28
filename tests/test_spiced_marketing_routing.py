@@ -19,7 +19,12 @@ class SpicedMarketingRoutingTest(unittest.TestCase):
 
     def test_pairs_resolve_to_original_vendor_skills(self):
         links = re.findall(r"\]\(([^)]+)\)", REF.read_text())
-        vendor = {Path(x).parent.name for x in links if "/vendor/marketingskills/skills/" in x}
+        prefix = "https://github.com/tatesocha/design-skills/blob/615dff0cbeae036909f5cb97f642e1dd9935f421/"
+        vendor_links = [x for x in links if "/vendor/marketingskills/skills/" in x]
+        self.assertTrue(all(x.startswith(prefix) for x in vendor_links))
+        vendor = {Path(x).parent.name for x in vendor_links}
+        for target in vendor_links:
+            self.assertTrue((ROOT / target.removeprefix(prefix)).is_file(), target)
         self.assertEqual(vendor, {"customer-research", "product-marketing", "copywriting", "copy-editing",
                                   "content-strategy", "cro", "sales-enablement", "emails",
                                   "marketing-plan", "pricing", "offers", "revops", "onboarding",
