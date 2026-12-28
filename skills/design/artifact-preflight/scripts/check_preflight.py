@@ -462,7 +462,141 @@ def validate_creative_geometry(plan, receipt, checks, outputs, errors, required)
     ):
         errors.append("creative geometry: required component coverage must match frozen examples and outputs")
 
-def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False, creative_geometry=False):
+# Served template evidence is a declared real HTTP/browser review, not a browser runner.
+SERVED_BOUNDARIES = ("local-preview", "hosted-preview", "production")
+SERVED_LAYOUT_PROPERTIES = {"display", "position", "grid-template-columns", "flex-direction", "width", "max-width"}
+
+def served_origin(value):
+    if not text(value):
+        return None
+    try:
+        from urllib.parse import urlsplit
+        parsed = urlsplit(value)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username
+                or parsed.password or parsed.fragment or not parsed.path):
+            return None
+        return (parsed.scheme, parsed.hostname.lower(), parsed.port or (443 if parsed.scheme == "https" else 80))
+    except ValueError:
+        return None
+
+def served_ok_status(value):
+    return type(value) is int and 200 <= value < 300
+
+def validate_served_visual(plan, receipt, checks, outputs, errors, required):
+    if not (required or "served_visual" in plan or "served_visual" in receipt):
+        return
+    spec, actual = plan.get("served_visual"), receipt.get("served_visual")
+    if not isinstance(spec, dict) or not isinstance(actual, dict):
+        errors.append("served visual: frozen route expectations and actual HTTP/browser observations required")
+        return
+    routes = objects(spec.get("routes"), "served visual routes", errors)
+    observed = objects(actual.get("routes"), "served visual observations", errors)
+    expected = {}
+    for rid, row in routes.items():
+        oid, boundary, url = row.get("output"), row.get("boundary"), row.get("entry_url")
+        origin = served_origin(url)
+        if (not LANDING_ID.fullmatch(rid) or not isinstance(oid, str) or oid not in outputs
+                or outputs[oid].get("kind") != "web" or not origin or boundary not in SERVED_BOUNDARIES
+                or boundary != "local-preview" and origin[0] != "https"):
+            errors.append(f"{rid}: exact web output, HTTP entry point and served boundary required")
+            continue
+        expected.setdefault(oid, set()).update(f"{rid}/{v}" for v in ("http", "desktop", "mobile"))
+        if not sha(row.get("document_sha256")) or not text(row.get("baseline_template_ref")) or not text(row.get("security_baseline_ref")):
+            errors.append(f"{rid}: pinned expected document bytes, established template and security baseline required")
+        if type(row.get("csp_expected")) is not bool:
+            errors.append(f"{rid}: effective CSP expectation must be explicit")
+        assets = objects(row.get("assets"), f"{rid} critical served assets", errors)
+        css_ids = set()
+        for aid, asset in assets.items():
+            asset_origin = served_origin(asset.get("url"))
+            if not asset_origin or not text(asset.get("mime")):
+                errors.append(f"{rid}/{aid}: exact critical asset URL and MIME required")
+            if asset.get("mime") == "text/css":
+                css_ids.add(aid)
+            if asset_origin != origin and (asset.get("origin_relation") != "approved-cross-origin" or not text(asset.get("approval_ref"))):
+                errors.append(f"{rid}/{aid}: cross-origin dependency needs deliberate approval")
+            if asset_origin == origin and asset.get("origin_relation") != "same-origin":
+                errors.append(f"{rid}/{aid}: same-origin dependency declaration mismatches")
+        if not css_ids:
+            errors.append(f"{rid}: stylesheet-dependent template requires critical CSS asset inventory")
+        views = objects(row.get("views"), f"{rid} planned views", errors)
+        if set(views) != {"desktop", "mobile"}:
+            errors.append(f"{rid}: exact desktop and mobile review targets required")
+        obs = observed.get(rid, {})
+        if (obs.get("entry_url") != url or obs.get("boundary") != boundary or obs.get("revision") != plan.get("revision")
+                or obs.get("artifact_sha256") != outputs[oid].get("sha256") or obs.get("document_sha256") != row.get("document_sha256")):
+            errors.append(f"{rid}: served route, revision, boundary or document/artifact digest mismatch")
+        if not served_ok_status(obs.get("document_status")) or obs.get("document_mime") != "text/html" or not text(obs.get("document_response_ref")):
+            errors.append(f"{rid}: actual successful HTML response and response evidence required")
+        policies = obs.get("effective_csp_headers")
+        if (not isinstance(policies, list) or not all(text(p) for p in policies)
+                or isinstance(row.get("csp_expected"), bool) and bool(policies) != row["csp_expected"]):
+            errors.append(f"{rid}: observed effective CSP headers do not match expectation")
+        if (obs.get("unrelated_directives_preserved") is not True or obs.get("security_contract_ok") is not True
+                or not text(obs.get("policy_comparison_ref"))):
+            errors.append(f"{rid}: effective security policy comparison unresolved")
+        served_assets = objects(obs.get("assets"), f"{rid} actual served assets", errors)
+        if served_assets.keys() != assets.keys():
+            errors.append(f"{rid}: missing or unexpected critical asset responses")
+        for aid, asset in assets.items():
+            seen = served_assets.get(aid, {})
+            if (seen.get("url") != asset.get("url") or not served_ok_status(seen.get("status"))
+                    or seen.get("mime") != asset.get("mime") or not text(seen.get("response_ref"))):
+                errors.append(f"{rid}/{aid}: actual asset response URL/status/MIME evidence mismatch")
+        actual_views = objects(obs.get("views"), f"{rid} actual browser views", errors)
+        if actual_views.keys() != views.keys():
+            errors.append(f"{rid}: missing or unexpected browser views")
+        for vid, v in views.items():
+            view = actual_views.get(vid, {})
+            if not text(v.get("viewport")) or view.get("viewport") != v.get("viewport"):
+                errors.append(f"{rid}/{vid}: exact viewport mismatch")
+            for k in ("browser", "capture_ref", "template_comparison_ref", "console_ref", "computed_style_ref", "font_evidence_ref"):
+                if not text(view.get(k)):
+                    errors.append(f"{rid}/{vid}: missing actual {k}")
+            errors_seen, blocking = view.get("browser_errors"), view.get("blocking_errors")
+            if not coverage(errors_seen, empty_ok=True) or blocking != [] or view.get("critical_csp_blocked") is not False:
+                errors.append(f"{rid}/{vid}: unresolved browser errors or stylesheet/CSP block")
+            loaded = view.get("loaded_css_ids")
+            if not coverage(loaded) or set(loaded) != css_ids:
+                errors.append(f"{rid}/{vid}: CSS HTTP success is not loaded stylesheet proof")
+            fonts = v.get("expected_fonts")
+            seen_fonts = view.get("loaded_fonts")
+            if (not coverage(fonts, empty_ok=True) or not coverage(seen_fonts, empty_ok=True)
+                    or set(seen_fonts) != set(fonts) or view.get("font_faces_verified") is not True):
+                errors.append(f"{rid}/{vid}: actual loaded font faces/fallback not verified")
+            styles = objects(v.get("computed_checks"), f"{rid}/{vid} frozen computed styles", errors)
+            seen_styles = objects(view.get("computed_checks"), f"{rid}/{vid} actual computed styles", errors)
+            props = [r.get("property") for r in styles.values() if isinstance(r.get("property"), str)]
+            if "font-family" not in props or not SERVED_LAYOUT_PROPERTIES.intersection(props):
+                errors.append(f"{rid}/{vid}: freeze expected font and layout computed properties")
+            if seen_styles.keys() != styles.keys():
+                errors.append(f"{rid}/{vid}: missing or unexpected computed-style checks")
+            for cid, check in styles.items():
+                seen = seen_styles.get(cid, {})
+                if (not all(text(check.get(k)) for k in ("selector", "property", "expected"))
+                        or seen.get("selector") != check.get("selector") or seen.get("property") != check.get("property")
+                        or seen.get("observed") != check.get("expected")):
+                    errors.append(f"{rid}/{vid}/{cid}: actual computed style differs from frozen expectation")
+            if (type(v.get("document_overflow_expected")) is not bool
+                    or view.get("document_overflow") is not v.get("document_overflow_expected")
+                    or view.get("layout_ok") is not True or view.get("template_match") is not True):
+                errors.append(f"{rid}/{vid}: actual layout, document overflow or template comparison unresolved")
+    if observed.keys() != routes.keys():
+        errors.append("served visual: missing or unexpected actual route observations")
+    units = {}
+    for row in checks.values():
+        if row.get("kind") != "served-visual" or row.get("required") is not True or not coverage(row.get("coverage")):
+            continue
+        oid = row.get("output")
+        if isinstance(oid, str):
+            units.setdefault(oid, []).extend(row["coverage"])
+    if units.keys() != expected.keys() or any(
+        len(units.get(oid, [])) != len(set(units.get(oid, []))) or set(units.get(oid, [])) != ids
+        for oid, ids in expected.items()
+    ):
+        errors.append("served visual: required route/view coverage must match frozen web output")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False, creative_geometry=False, served_visual=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -542,6 +676,7 @@ def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landin
     validate_landing(plan, receipt, checks, outputs, errors, landing_narrative)
     validate_creative_examples(plan, receipt, checks, outputs, errors, creative_examples or creative_geometry or "creative_geometry" in plan or "creative_geometry" in receipt)
     validate_creative_geometry(plan, receipt, checks, outputs, errors, creative_geometry)
+    validate_served_visual(plan, receipt, checks, outputs, errors, served_visual)
     return errors,optional
 
 def main(argv=None):
@@ -554,13 +689,14 @@ def main(argv=None):
     parser.add_argument("--landing-narrative",action="store_true",help="Require landing narrative and actual comprehension report.")
     parser.add_argument("--creative-examples",action="store_true",help="Require final creative example fidelity and manual publication-size evidence.")
     parser.add_argument("--creative-geometry",action="store_true",help="Require reference-bound component geometry and actual comparison evidence.")
+    parser.add_argument("--served-visual",action="store_true",help="Require actual served HTTP and browser style/layout review.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples,args.creative_geometry)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples,args.creative_geometry,args.served_visual)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)

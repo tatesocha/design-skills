@@ -12,6 +12,8 @@ For published creative examples, use the [creative example fidelity review](crea
 
 For reference-bound physical examples, add [creative geometry](creative-geometry.md) to the same parent example and invoke `--creative-geometry`. Freeze exact source digest, named components and observed geometry/attachment/contact/material and crop checks; required coverage is per component and exact output. Structural validation is not visual or product authentication.
 
+For a changed stylesheet-dependent web template, [served web-template integrity](served-web-template.md) extends the same frozen plan/receipt with `--served-visual` and exact actual HTTP/browser route/view coverage. Record effective CSP, MIME, loaded assets/font faces, computed properties, errors and template comparison, preserving unrelated security directives. No structural PASS claims browser proof.
+
 - `artifact_id`, `revision`, `author` (nonempty strings).
 - `outputs` (nonempty objects: unique id, kind, relative local path, exact lowercase SHA-256). Kind is pdf, deck, web, native, image or video; web/native may be an exported build artifact or archive. A deployed route is a separate actual verification boundary.
 - `checks` (unique check id, output id, kind, required boolean, nonempty ordered coverage list of unique strings) describing actual expected units. For PDF pages/slides use physical indexes; for UI use explicit route/state/viewport/device/normal/reduced mode; for media time ranges/placements. Include all applicable extra checks beyond the minimum.
