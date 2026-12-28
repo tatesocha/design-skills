@@ -1,11 +1,13 @@
 ---
 name: artifact-preflight
-description: "Routes cross-format creative deliverables to the right existing design skill and checks actual PDF, deck, web, app, image and video exports. Use when preparing to publish, checking missing glyphs, accessibility, motion, crop or broken exports, or asking what was really verified. Returns evidence-bound preflight receipts and explicit holds."
+description: "Routes cross-format creative deliverables to the right existing design skill and checks actual PDF, deck, web, app, image and video exports. Use when preparing to publish, checking missing glyphs, accessibility, motion, crop or broken exports, or asking what was really verified. Builds a private numbered owner review when requested. Returns evidence-bound preflight receipts and explicit holds."
 ---
 
 # Artifact preflight
 
 This is the final delivery boundary, not a redesign skill. First pick the correct craft from the [routing matrix](references/routing.md), preserve the product/brand and source. If the user requests only a draft or idea, do not manufacture a final export or claim a release. When the deliverable is ready for review, pin its exact revision and output bytes before checking them. A passing source test, a screenshot of a different version, a tool success message or a convincing mock is not proof the actual export works.
+
+For an owner-requested multi-item review or before/after handoff, use the [private numbered owner review board](references/owner-review-board.md) to present all asks, extras, differences, limitations, actual evidence and pending choices against an exact pinned revision. It is a presentation of existing verification, not a release gate. The optional offline builder requires no added dependencies, accounts or publication; use it only when useful. Concept-only views remain visibly labeled, and neither the board nor prior review replies authorize release.
 
 ## 1. Plan the real checks
 
