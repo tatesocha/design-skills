@@ -430,8 +430,9 @@ def validate_creative_geometry(plan, receipt, checks, outputs, errors, required)
             if disp == "not-applicable":
                 if (critical is not False or planned_occlusion is not True or visibility != "occluded"
                         or item.get("observed_count") is not None or item.get("observed_geometry") != "unknown"
-                        or not text(item.get("occlusion_reason"))):
-                    errors.append(f"{unit}: only noncritical deliberate occlusion is N/A; never fabricate observation")
+                        or not text(item.get("occlusion_reason"))
+                        or any(item.get(k) is not None for k in ("attachment_ok", "contact_ok", "material_ok", "projection_consistent"))):
+                    errors.append(f"{unit}: only noncritical deliberate occlusion is N/A; never fabricate component observation")
                 continue
             if disp != "pass" or visibility != "visible":
                 errors.append(f"{unit}: critical hidden/unknown or unverified component is HOLD")

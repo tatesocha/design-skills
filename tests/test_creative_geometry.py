@@ -71,6 +71,7 @@ class CreativeGeometry(unittest.TestCase):
         def occluded(p,r):
             part(p).update(critical=False,deliberate_occlusion=True,occlusion_reason="Approved lower edge crop")
             obs(r).update(disposition="not-applicable",visibility="occluded",observed_count=None,observed_geometry="unknown",occlusion_reason="Fixture edge crop")
+            for k in ("attachment_ok","contact_ok","material_ok","projection_consistent"):obs(r).pop(k,None)
         self.assertEqual(self.cli(occluded)[0],0)
         def critical(p,r):
             occluded(p,r);part(p).update(critical=True)
@@ -78,6 +79,9 @@ class CreativeGeometry(unittest.TestCase):
         def fabricated(p,r):
             occluded(p,r);obs(r).update(observed_count=2)
         self.hold(self.cli(fabricated))
+        def fabricated_contact(p,r):
+            occluded(p,r);obs(r).update(contact_ok=True)
+        self.hold(self.cli(fabricated_contact))
         def unknown_noncritical(p,r):
             occluded(p,r);part(p).update(expected_count=None,intended_geometry="unknown")
         self.assertEqual(self.cli(unknown_noncritical)[0],0)
