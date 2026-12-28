@@ -9,6 +9,8 @@ Someone is about to choose what gets built. They should be able to pick in one s
 
 ## Before you draw
 
+When redesigning an existing surface, use the [redesign acceptance register](../artifact-preflight/references/redesign-acceptance.md) as the baseline. Show the preserve/change/drop tradeoffs with the options, and obtain explicit acceptance of any drop against its exact revision before implementation. Choosing a mockup alone does not approve hidden omissions; retain the behavior when approval is absent.
+
 1. **Research.** Find three products that do this well, and what their own users dislike about each. Bring back only what changes the design, with the source. Why: the complaints show what to avoid copying.
 2. **List the real parts.** Read what the product does today and write down the data, controls and states it has. The mockup uses only those. An idea that needs something new gets a line of its own beside the options, marked as new, and is never drawn into one. Why: otherwise the person picks a screen that can't be built, and the build doesn't match the pick.
 

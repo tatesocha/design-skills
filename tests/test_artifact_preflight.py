@@ -37,7 +37,7 @@ class RoutingCoverage(unittest.TestCase):
             self.assertTrue(set(g["pair_with"].split(","))<=core_names)
 
 class Preflight(unittest.TestCase):
-    def run_case(self,mutate=lambda p,r:None, *, artifact=True, alter_bytes=False, wrong_pin=False):
+    def run_case(self,mutate=lambda p,r:None, *, artifact=True, alter_bytes=False, wrong_pin=False, redesign=False):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);out=p/"exports";out.mkdir()
             payload=b"synthetic bytes, NOT a real PDF"
@@ -54,6 +54,7 @@ class Preflight(unittest.TestCase):
             (p/"plan.json").write_bytes(raw);(p/"receipt.json").write_text(json.dumps(results))
             if alter_bytes:(out/"fixture.pdf").write_bytes(b"changed")
             cmd=[sys.executable,str(CHECK),str(p/"plan.json"),str(p/"receipt.json"),"--expected-plan-sha256",("0"*64 if wrong_pin else actual)]
+            if redesign:cmd+=["--redesign"]
             if artifact:cmd+=["--artifact-root",str(out)]
             return subprocess.run(cmd,capture_output=True,text=True)
     def test_positive_structural_receipt_actual_cli(self):

@@ -4,6 +4,8 @@ Keep plan and receipt separate. Freeze a plan digest outside the receipt and pas
 
 Plan fields:
 
+For redesigns of existing surfaces, add the [redesign acceptance register](redesign-acceptance.md) to the plan and matching observed delta rows to the receipt. Run the same checker with `--redesign`. The required redesign-delta check(s) cover exactly the inventory IDs across the applicable existing outputs. A plan with a redesign register is checked even without that flag. The checker cannot detect an unreported redesign, authenticate an owner, discover missing real-world features or verify the referenced observations.
+
 - `artifact_id`, `revision`, `author` (nonempty strings).
 - `outputs` (nonempty objects: unique id, kind, relative local path, exact lowercase SHA-256). Kind is pdf, deck, web, native, image or video; web/native may be an exported build artifact or archive. A deployed route is a separate actual verification boundary.
 - `checks` (unique check id, output id, kind, required boolean, nonempty ordered coverage list of unique strings) describing actual expected units. For PDF pages/slides use physical indexes; for UI use explicit route/state/viewport/device/normal/reduced mode; for media time ranges/placements. Include all applicable extra checks beyond the minimum.

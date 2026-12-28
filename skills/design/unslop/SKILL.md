@@ -15,6 +15,8 @@ Removing the tells is half the job. A clean screen that could belong to any prod
 
 ## Run it
 
+Deletion of decorative clutter is not permission to remove existing user-visible behavior, accessibility, meaningful color/motion or actual functionality. For redesigns, use the [redesign acceptance register](../artifact-preflight/references/redesign-acceptance.md) before subtracting; retain unapproved behavior, and communicate planned tradeoffs and actual deltas.
+
 1. **Render it.** Screenshot the screen at its real size and judge that, not the code. Use any browser tool at the screen's real viewport; with polish installed, its `scripts/web-frames.mjs` captures every width in light and dark in one run. If it will be seen small (a phone, a video, a thumbnail), judge it at that size too.
 2. **Audit.** Walk [references/signs.md](references/signs.md). List every sign, one line each, with where it lives.
 3. **Choose the scope** from the audit:

@@ -78,7 +78,77 @@ def read(raw):
         raise ValueError("expected JSON object")
     return obj
 
-def validate(plan, receipt, plan_sha, artifact_root=None):
+REDESIGN_CATEGORIES = {"motion", "color-tokens", "functionality", "platform-states",
+                       "accessibility", "copy-seo", "assets"}
+DELTAS = ("preserve", "change", "drop")
+
+def validate_redesign(plan, receipt, checks, errors, required):
+    if not (required or "redesign" in plan or "redesign" in receipt):
+        return
+    register = plan.get("redesign")
+    if not isinstance(register, dict):
+        errors.append("redesign: baseline register required")
+        return
+    baseline = register.get("baseline_revision")
+    owner = register.get("owner")
+    if not text(baseline) or baseline == plan.get("revision") or not text(owner):
+        errors.append("redesign: distinct exact baseline revision and accountable owner required")
+    inventory = objects(register.get("inventory"), "redesign inventory", errors)
+    observed = objects(receipt.get("redesign"), "redesign observations", errors)
+    categories = set()
+    for rid, row in inventory.items():
+        cat = row.get("category")
+        if not isinstance(cat, str) or cat not in REDESIGN_CATEGORIES:
+            errors.append(f"{rid}: invalid redesign category")
+        else:
+            categories.add(cat)
+        for key in ("surface", "before", "baseline_evidence_ref", "target"):
+            if not text(row.get(key)):
+                errors.append(f"{rid}: missing redesign {key}")
+        planned = row.get("planned")
+        if planned not in DELTAS:
+            errors.append(f"{rid}: invalid planned redesign delta")
+        if planned in ("change", "drop"):
+            for key in ("reason", "value", "risk", "alternative"):
+                if not text(row.get(key)):
+                    errors.append(f"{rid}: missing redesign tradeoff {key}")
+        if planned == "drop":
+            approval = row.get("approval")
+            expected = {"owner": owner, "baseline_revision": baseline,
+                        "candidate_revision": plan.get("revision"), "item_id": rid, "decision": "drop"}
+            if (not isinstance(approval, dict)
+                or any(approval.get(k) != v for k,v in expected.items())
+                or not text(approval.get("evidence_ref"))):
+                errors.append(f"{rid}: exact owner drop approval required; retain or HOLD")
+        actual = observed.get(rid)
+        if actual is None:
+            errors.append(f"{rid}: missing redesign observation")
+        else:
+            if actual.get("observed_delta") != planned:
+                errors.append(f"{rid}: planned versus observed redesign delta mismatch")
+            for key in ("after_evidence_ref", "observed"):
+                if not text(actual.get(key)):
+                    errors.append(f"{rid}: missing redesign {key}")
+    excluded = register.get("not_applicable", {})
+    if not isinstance(excluded, dict) or any(
+        key not in REDESIGN_CATEGORIES or key in categories or not text(value)
+        for key, value in excluded.items()
+    ):
+        errors.append("redesign: invalid or overlapping category exclusions")
+        excluded = {}
+    if categories | set(excluded) != REDESIGN_CATEGORIES:
+        errors.append("redesign: missing baseline categories")
+    if observed.keys() - inventory.keys():
+        errors.append("redesign: unplanned observed rows")
+    # Same plan/receipt, not a second release authorization. Required check coverage
+    # must contain each actual inventoried item exactly once across candidate outputs.
+    units = [unit for row in checks.values()
+             if row.get("kind") == "redesign-delta" and row.get("required") is True
+             and coverage(row.get("coverage")) for unit in row["coverage"]]
+    if len(units) != len(set(units)) or set(units) != set(inventory):
+        errors.append("redesign: required redesign-delta coverage must match inventory exactly")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -154,6 +224,7 @@ def validate(plan, receipt, plan_sha, artifact_root=None):
         errors.append("plan: shared publication requires cross-format-parity check")
     for cid in results.keys()-checks.keys():
         errors.append(f"{cid}: unexpected result")
+    validate_redesign(plan, receipt, checks, errors, redesign)
     return errors,optional
 
 def main(argv=None):
@@ -162,13 +233,14 @@ def main(argv=None):
     parser.add_argument("receipt",type=Path)
     parser.add_argument("--expected-plan-sha256",required=True)
     parser.add_argument("--artifact-root",type=Path)
+    parser.add_argument("--redesign",action="store_true",help="Require baseline redesign register and exact observed deltas.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)
