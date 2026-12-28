@@ -23,6 +23,8 @@ when no broader design was requested. Do not invent a release approval or a brow
 
 For a new or substantively revised technical/product marketing landing page, prepare the [landing narrative review](../../design/artifact-preflight/references/landing-narrative.md) before implementing: one visitor question and takeaway per section, meaningful proof tied to a source or marked example, progressive detail, a real full-page visual sweep, and independent comprehension. Use existing taste-skill copy/consistency checks, not another density counter. Keep it out of narrow copy edits and long-form articles.
 
+For an observed composition, emphasis, typography or alignment defect, pair [polish](../../design/polish/SKILL.md) and [design-tips](../../drops/design-tips/SKILL.md) via [visual hierarchy](../../design/artifact-preflight/references/visual-hierarchy.md) after selecting the narrative and proof surface. Preserve purposeful visual balance and explicit qualifications; do not treat a narrow copy/link fix as a site redesign.
+
 For an existing site redesign, start with the [redesign acceptance register](../../design/artifact-preflight/references/redesign-acceptance.md): inventory current rendered states including signature color/motion, distinguish preserve/change/drop in every direction, and obtain specific owner approval before dropping visible behavior. A broad art-direction choice is not a drop approval. Retain it if unapproved; verify actual before/after behavior and record gaps.
 
 - Read the existing DESIGN.md, PRODUCT.md, tokens, current routes, brand and user-approved claims; name the

@@ -23,6 +23,8 @@ assets where they are available. For a hero, choose one focal subject and reserv
 needs to remain readable. For a sequence, lock subject identity, palette, lens/lighting, camera and scale
 between shots. Storyboard before spending on motion.
 
+If a finished image's subject, crop or overlay competes with the intended focal order, pair the format-owning lead and [color-analysis](../../design/color-analysis/SKILL.md) with [visual hierarchy](../../design/artifact-preflight/references/visual-hierarchy.md). Review actual placement and permitted native detail; do not force poster cropping, off-center composition or an asset substitution.
+
 Before a final photographic example is accepted in any public format, route to the [creative example fidelity review](../../design/artifact-preflight/references/creative-example-fidelity.md). Preserve deliberate labeled mechanics schematics, but never substitute generic placeholder art for a finished product/human example; inspect actual final placement and native-pixel detail.
 
 ## Rights, budgets and production
