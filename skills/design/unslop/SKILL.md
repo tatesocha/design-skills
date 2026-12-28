@@ -179,7 +179,7 @@ How to choose and generate scenes and objects is in [references/visuals.md](refe
 
 ## Final audit
 
-1. Swap in another product's name. If the screen still fits, push the copy, visual and signature harder. (Assumed product: use its name. Truly neutral screen: skip this.)
+1. Swap in another product's name. If a persuasive screen still fits, push the copy, visual and signature harder. (Assumed product: use its name. Truly neutral screen: skip this.) For a marketing/site-family review apply the [marketing distinctiveness comparison](../artifact-preflight/references/marketing-distinctiveness.md) across hero and downstream proof, not only one screen. Shared clear controls, familiar task patterns and truthful technical vocabulary remain valid; no forced difference, missing behavior or lost evidence.
 2. What here would make a designer suspect a model built this? Fix it and ask once more. If you were given references, put yours beside one at the same size, name the gap and fix that.
 3. Name the one choice a competitor couldn't paste. No answer means the moment isn't done. (Truly neutral screen: name the choice that comes from this screen's job, not from its styling.)
 4. Delete one more thing. If something breaks, put it back and stop.
