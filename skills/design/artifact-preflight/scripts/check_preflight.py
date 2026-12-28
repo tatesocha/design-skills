@@ -267,7 +267,97 @@ def validate_landing(plan, receipt, checks, outputs, errors, required):
     ):
         errors.append("landing: required landing-narrative coverage must match route/section observations")
 
-def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False):
+# Creative example fidelity is declared manual review, not automated image classification.
+CREATIVE_MODES = ("photographic-final", "mechanics-schematic")
+CREATIVE_PHOTO_SOURCES = ("owner-cleared-photo", "rights-cleared-photo", "authorized-photoreal-render")
+CREATIVE_SUBJECTS = ("product", "human", "other")
+CREATIVE_DETAIL = {"lighting", "skin", "fine-hair", "fabric", "sweat", "material", "proportions", "other"}
+
+def validate_creative_examples(plan, receipt, checks, outputs, errors, required):
+    if not (required or "creative_examples" in plan or "creative_examples" in receipt):
+        return
+    spec, actual = plan.get("creative_examples"), receipt.get("creative_examples")
+    if not isinstance(spec, dict) or not isinstance(actual, dict):
+        errors.append("creative examples: frozen plan and actual visual observations required")
+        return
+    items = objects(spec.get("items"), "creative example items", errors)
+    observed = objects(actual.get("items"), "creative example observations", errors)
+    expected = {}
+    for sid, row in items.items():
+        oid, mode, subject, source = (row.get(k) for k in ("output", "mode", "subject", "source_kind"))
+        if not isinstance(oid, str) or oid not in outputs:
+            errors.append(f"{sid}: unknown creative output")
+            continue
+        expected.setdefault(oid, set()).add(sid)
+        if mode not in CREATIVE_MODES or subject not in CREATIVE_SUBJECTS:
+            errors.append(f"{sid}: invalid creative visual intent or subject")
+        for key in ("surface", "publication_size", "source_ref", "rights_ref"):
+            if not text(row.get(key)):
+                errors.append(f"{sid}: missing creative {key}")
+        if type(row.get("cleared_photo_available")) is not bool:
+            errors.append(f"{sid}: cleared photographic availability must be declared")
+        if mode == "photographic-final":
+            if source not in CREATIVE_PHOTO_SOURCES:
+                errors.append(f"{sid}: final example requires rights-cleared photographic source or authorized photoreal render")
+            if source in ("owner-cleared-photo", "rights-cleared-photo") and row.get("cleared_photo_available") is not True:
+                errors.append(f"{sid}: selected cleared photo contradicts unavailable declaration")
+            if source == "authorized-photoreal-render" and not text(row.get("representation_label")):
+                errors.append(f"{sid}: illustrative render must be explicitly identified")
+            if row.get("cleared_photo_available") is True and source == "authorized-photoreal-render" and not text(row.get("source_choice_reason")):
+                errors.append(f"{sid}: explain using a render instead of the available cleared photograph")
+            if not text(row.get("optical_brief")):
+                errors.append(f"{sid}: freeze appropriate exposure, focus, contrast and scene context")
+            targets = row.get("detail_targets")
+            if (not coverage(targets) or any(k not in CREATIVE_DETAIL for k in targets)
+                    or "lighting" not in targets or not text(row.get("detail_relevance"))):
+                errors.append(f"{sid}: freeze relevant detail targets and rationale")
+            elif subject == "human" and not set(targets) & {"skin", "fine-hair", "fabric", "sweat"}:
+                errors.append(f"{sid}: human detail review must include observable relevant skin, hair, fabric or sweat")
+        elif mode == "mechanics-schematic":
+            if source != "original-schematic" or not text(row.get("mechanics_reason")) or not text(row.get("schematic_label")):
+                errors.append(f"{sid}: schematic requires deliberate mechanics, source and visible label")
+        obs = observed.get(sid, {})
+        reviewer = obs.get("visual_reviewer")
+        if not text(reviewer) or reviewer.strip().casefold() == str(plan.get("author")).strip().casefold():
+            errors.append(f"{sid}: fresh visual reviewer required")
+        if obs.get("publication_size") != row.get("publication_size") or not text(obs.get("final_size_capture_ref")):
+            errors.append(f"{sid}: exact publication-size capture required")
+        if obs.get("crop_ok") is not True or obs.get("placeholder_free") is not True or not text(obs.get("observed")):
+            errors.append(f"{sid}: unresolved crop/placeholder or missing actual visual finding")
+        if mode == "photographic-final":
+            if obs.get("visual_form") != "photographic" or obs.get("natural_texture_lighting") is not True or obs.get("proportions_ok") is not True:
+                errors.append(f"{sid}: cartoon, wireframe, plastic retouch or unresolved photographic fidelity is HOLD")
+            if obs.get("optical_context_ok") is not True or not text(obs.get("optical_observation")):
+                errors.append(f"{sid}: unresolved focus, exposure, contrast or edge/background transitions")
+            if source == "authorized-photoreal-render" and obs.get("representation_label_visible") is not True:
+                errors.append(f"{sid}: illustrative render label not visible")
+            if obs.get("detail_view") != "100-percent-native-pixels" or not text(obs.get("detail_crop_ref")):
+                errors.append(f"{sid}: useful native-pixel detail crop required")
+            targets = row.get("detail_targets")
+            details = obs.get("detail_observations")
+            if (not coverage(targets) or not isinstance(details, dict) or set(details) != set(targets)
+                    or not all(text(v) for v in details.values())):
+                errors.append(f"{sid}: exact relevant detail observations required")
+        elif mode == "mechanics-schematic":
+            if (obs.get("visual_form") != "schematic" or obs.get("schematic_label_visible") is not True
+                    or obs.get("mechanics_clear") is not True):
+                errors.append(f"{sid}: schematic must explain mechanics and be visibly identified")
+    if observed.keys() != items.keys():
+        errors.append("creative examples: missing or unexpected observations")
+    units = {}
+    for row in checks.values():
+        if row.get("kind") != "creative-example-fidelity" or row.get("required") is not True or not coverage(row.get("coverage")):
+            continue
+        oid = row.get("output")
+        if isinstance(oid, str):
+            units.setdefault(oid, []).extend(row["coverage"])
+    if units.keys() != expected.keys() or any(
+        len(units.get(oid, [])) != len(set(units.get(oid, []))) or set(units.get(oid, [])) != ids
+        for oid, ids in expected.items()
+    ):
+        errors.append("creative examples: required fidelity coverage must match frozen items and outputs")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -345,6 +435,7 @@ def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landin
         errors.append(f"{cid}: unexpected result")
     validate_redesign(plan, receipt, checks, errors, redesign)
     validate_landing(plan, receipt, checks, outputs, errors, landing_narrative)
+    validate_creative_examples(plan, receipt, checks, outputs, errors, creative_examples)
     return errors,optional
 
 def main(argv=None):
@@ -355,13 +446,14 @@ def main(argv=None):
     parser.add_argument("--artifact-root",type=Path)
     parser.add_argument("--redesign",action="store_true",help="Require baseline redesign register and exact observed deltas.")
     parser.add_argument("--landing-narrative",action="store_true",help="Require landing narrative and actual comprehension report.")
+    parser.add_argument("--creative-examples",action="store_true",help="Require final creative example fidelity and manual publication-size evidence.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)
