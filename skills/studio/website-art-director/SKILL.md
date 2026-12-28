@@ -1,6 +1,6 @@
 ---
 name: website-art-director
-description: "Sets a visual world for company sites and launches, and reviews public website copy before release, including a small headline-only edit. Use for art direction, redesign, campaign sites or editorial review; hands off to creative-production-studio and website-motion-developer. For single-screen mockups use design-options."
+description: "Sets a visual world for company sites and launches, and reviews public website copy before release, including a small headline-only edit. Use for art direction, redesign, campaign sites, marketing sameness or editorial review; hands off to creative-production-studio and website-motion-developer. For single-screen mockups use design-options."
 license: MIT
 ---
 
@@ -20,6 +20,8 @@ and record the actual evidence, remaining checks and independent review status. 
 its existing copy-lint on the baseline and candidate and compare findings; it is advisory, not a human language
 review. If unavailable, record that separately and still run the editorial checks. Stop after the scoped copy review
 when no broader design was requested. Do not invent a release approval or a browser check.
+
+For cross-brand marketing reviews, a new or substantially revised marketing direction, or an explicitly generic-looking/sounding marketing section, complete the [marketing distinctiveness review](../../design/artifact-preflight/references/marketing-distinctiveness.md) alongside the editorial gate. Compare masked copy/visual composition in context, voice versus tone versus style, product-specific object/action/evidence and justified KEEP/change/HOLD decisions across major sections. Keep shared useful UI wording and approved logos, signature motion and behavior; do not require novelty or redesign on a copy-only task.
 
 ## Choose the job before the look
 
