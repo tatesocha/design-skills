@@ -1,0 +1,33 @@
+{
+  "schema": "visual-preference-review/v1",
+  "brand_id": "fictional-demo",
+  "recall_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "candidate_revision": "3333333333333333333333333333333333333333",
+  "artifact_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+  "preflight_plan_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "reviewer": "fictional-reviewer",
+  "observations": [
+    {
+      "id": "calm-type",
+      "outcome": "aligned",
+      "observed": "Fictional observation only — actual evidence required.",
+      "evidence_ref": "Fictional example pointer",
+      "acceptance": null
+    },
+    {
+      "id": "dense-cards",
+      "outcome": "aligned",
+      "observed": "Fictional observation only — actual evidence required.",
+      "evidence_ref": "Fictional example pointer",
+      "acceptance": null
+    },
+    {
+      "id": "single-cover",
+      "outcome": "aligned",
+      "observed": "Fictional observation only — actual evidence required.",
+      "evidence_ref": "Fictional example pointer",
+      "acceptance": null
+    }
+  ],
+  "empty_reason": null
+}

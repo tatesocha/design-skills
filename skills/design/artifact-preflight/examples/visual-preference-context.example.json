@@ -1,0 +1,12 @@
+{
+  "schema": "visual-preference-context/v1",
+  "brand_id": "fictional-demo",
+  "project_id": "fictional-project",
+  "work_revision": "cccccccccccccccccccccccccccccccccccccccc",
+  "format": "pdf",
+  "surface": "guide",
+  "author": "fictional-author",
+  "brand_constraints_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "task_constraints_ref": "Fictional guide brief",
+  "task_constraints_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

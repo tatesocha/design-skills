@@ -7,6 +7,8 @@ description: "Prepares design options for the person who has to pick: two or thr
 
 Someone is about to choose what gets built. They should be able to pick in one sitting, and the build should then match what they picked. These rules cover any mockup: a site, an app, one screen or one component.
 
+Recall the authorized private [visual preference library](../artifact-preflight/references/visual-preference-library.md) before preparing options. A single selected option is a scoped choice, not a durable preference; reuse only explicitly recorded rationale and scope.
+
 ## Before you draw
 
 When redesigning an existing surface, use the [redesign acceptance register](../artifact-preflight/references/redesign-acceptance.md) as the baseline. Show the preserve/change/drop tradeoffs with the options, and obtain explicit acceptance of any drop against its exact revision before implementation. Choosing a mockup alone does not approve hidden omissions; retain the behavior when approval is absent.

@@ -9,6 +9,8 @@ license: MIT
 Make the visual world executable, consistent and accountable, not a pile of generated media. Read [the studio contract](references/studio-contract.md).
 A planning-only request stops at the production plan; do not generate, buy, publish or upload by default.
 
+Recall the applicable private [visual preference library](../../design/artifact-preflight/references/visual-preference-library.md) before choosing creative directions; verify actual output against the frozen examples and current brand constraints, not inherited approvals.
+
 ## Plan from real slots
 
 Read the current brand, approved direction, existing asset inventory and placement context. Confirm which
