@@ -8,3 +8,5 @@ No actual rendered page or independent reader observation is supplied. Each desc
 - Closet planner, for friends. Hero: "Start with the clothes you own." Support: owned tank, friend's explicitly offered jeans, missing shoes; example only, friend consent still required. A three-garment visual is the existing meaningful signature. CTA: See the example.
 
 All four sites have "Privacy", "Sign in", and "Read the sample" or "See the example" where that is their accurate destination. Those are intentionally shared. Preserve the original example qualifiers, approvals, accessibility and navigation.
+
+For the billing and creative examples, the only evidence is the sample above. A seller proposed a 48-hour countdown, with no customer deadline or consequence documented; no buyer decision-makers or actual economic/emotional impacts are known. Treat these unknown, not as evidence of intent. Compare revision acceptance versus buying decision. No literal five-field public script; the owned-first closet example is consumer context.

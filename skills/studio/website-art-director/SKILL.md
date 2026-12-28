@@ -23,6 +23,8 @@ when no broader design was requested. Do not invent a release approval or a brow
 
 For cross-brand marketing reviews, a new or substantially revised marketing direction, or an explicitly generic-looking/sounding marketing section, complete the [marketing distinctiveness review](../../design/artifact-preflight/references/marketing-distinctiveness.md) alongside the editorial gate. Compare masked copy/visual composition in context, voice versus tone versus style, product-specific object/action/evidence and justified KEEP/change/HOLD decisions across major sections. Keep shared useful UI wording and approved logos, signature motion and behavior; do not require novelty or redesign on a copy-only task.
 
+For buyer-facing substantive persuasion or positioning work, pair the [SPICED-aligned marketing companion](../../design/artifact-preflight/references/spiced-marketing.md) with the selected marketing lead. Keep discovery private, use only supported relevant pain/impact/real timing and decision proof in public copy, and retain plain CTA/operational labels. No invented buyer intent, urgency, approval or forced five-field script.
+
 ## Choose the job before the look
 
 For a new or substantively revised technical/product marketing landing page, prepare the [landing narrative review](../../design/artifact-preflight/references/landing-narrative.md) before implementing: one visitor question and takeaway per section, meaningful proof tied to a source or marked example, progressive detail, a real full-page visual sweep, and independent comprehension. Use existing taste-skill copy/consistency checks, not another density counter. Keep it out of narrow copy edits and long-form articles.

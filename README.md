@@ -171,6 +171,8 @@ records what was approved and what remains held.
 | [marketing](vendor/marketingskills/) | You need copy, conversion, launch, pricing, SEO or ad work |
 | [social-media](vendor/social-media-skills/) | You're planning, writing or designing social posts and short video |
 
+For applicable buyer discovery, positioning, substantive persuasion and commercial handoffs, pair the selected vendor skill with the [SPICED-aligned marketing companion](skills/design/artifact-preflight/references/spiced-marketing.md). It preserves the vendor snapshot and keeps private discovery separate from public copy.
+
 [vendor/awesome-design-md/](vendor/awesome-design-md/) holds 84 reference DESIGN.md files describing well-known sites'
 design languages, to hand an agent as a style starting point.
 
