@@ -1,0 +1,65 @@
+{
+  "artifact_id": "synthetic-only",
+  "revision": "draft-1",
+  "author": "Example author",
+  "outputs": [
+    {
+      "id": "pdf",
+      "kind": "pdf",
+      "path": "example.pdf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "export-integrity",
+      "output": "pdf",
+      "kind": "export-integrity",
+      "required": true,
+      "coverage": [
+        "page-1",
+        "page-2"
+      ]
+    },
+    {
+      "id": "all-pages",
+      "output": "pdf",
+      "kind": "all-pages",
+      "required": true,
+      "coverage": [
+        "page-1",
+        "page-2"
+      ]
+    },
+    {
+      "id": "font-glyph",
+      "output": "pdf",
+      "kind": "font-glyph",
+      "required": true,
+      "coverage": [
+        "page-1",
+        "page-2"
+      ]
+    },
+    {
+      "id": "links-reading-order",
+      "output": "pdf",
+      "kind": "links-reading-order",
+      "required": true,
+      "coverage": [
+        "page-1",
+        "page-2"
+      ]
+    },
+    {
+      "id": "accessibility-manual",
+      "output": "pdf",
+      "kind": "accessibility-manual",
+      "required": true,
+      "coverage": [
+        "page-1",
+        "page-2"
+      ]
+    }
+  ]
+}

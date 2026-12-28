@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Original artifact-preflight skill: exact coverage registry for all installed core and vendor skills, lead/secondary/negative routes grounded in review feedback, real export checks across PDF, decks, web, native, image and video, glyph/accessibility/motion proof and a frozen-plan structural receipt checker. No new dependencies or vendor edits.
+
 - Original information-design skill: evidence-led visual choice across reports, decks, dashboards and websites; portable exhibit ledger and structural checker, semantic/uncertainty/accessibility gates, whole-document visual review and no default repeated dashboard-card figures. No dependencies or vendored content.
 
 - Studio editorial gate: review each new or changed public website line in context, even copy-only edits;

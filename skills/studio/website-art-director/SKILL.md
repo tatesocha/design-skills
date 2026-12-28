@@ -59,3 +59,5 @@ stop there. Use existing independent review and real browser checks when someone
 as completed based on these studies.
 
 For research publications, metrics, or explanatory exhibits on a site, run [information-design](../../design/information-design/SKILL.md) as the evidence and whole-document visual gate before release. Keep research sources and captions even when a marketing visual would omit them.
+
+Use [artifact-preflight](../../design/artifact-preflight/SKILL.md) for the actual final format and [routing matrix](../../design/artifact-preflight/references/routing.md) to choose specialists by need. A public-copy review does not establish actual rendering or deployment.

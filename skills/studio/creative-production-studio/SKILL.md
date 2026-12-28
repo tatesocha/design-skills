@@ -50,3 +50,5 @@ measured properties; do not label a plan as rendered or a candidate as approved.
 and what can be produced without that dependency. A developer receives approved versions and the scene
 intent, not a promise that everything in a folder is usable. Never copy the user's private project assets
 into this public skill repository.
+
+For a final campaign asset handoff, use [artifact-preflight](../../design/artifact-preflight/SKILL.md) for the target-format receipt and [feedback cases](../../design/artifact-preflight/references/feedback-cases.md) for crop, fidelity, white cutout backgrounds and approved logo/asset handling. Preserve the approved direction.

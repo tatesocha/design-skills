@@ -34,3 +34,5 @@ Build every figure from actual sourced data or explicit conceptual/hypothetical 
 ## Deliver
 
 Return the artifact plus the exhibit ledger, editable source, data/source references and review evidence (what was actually rendered/reviewed, what remains held). The optional offline script `python3 scripts/check_exhibits.py ledger.json` from this skill folder checks structural completeness and repeated-family warning gates; it does not inspect visual output, validate source facts, decide causality, or authorize release. Do not claim completion from a validator alone.
+
+For final PDF, deck, web, image or video exports, use [artifact-preflight](../artifact-preflight/SKILL.md) for exact artifact/coverage, font/glyph, accessibility and motion receipt boundaries. Do not substitute it for the exhibit ledger.

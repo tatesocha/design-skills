@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "design",
-      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots, plus posters and stamps that look printed, and evidence-led information design",
+      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots, plus posters and stamps that look printed, and evidence-led information design, cross-artifact routing and export preflight",
       "source": "./skills",
       "strict": false,
       "skills": [
@@ -23,7 +23,8 @@
         "./design/color-analysis",
         "./design/create-graphics",
         "./design/design-options",
-        "./design/information-design"
+        "./design/information-design",
+        "./design/artifact-preflight"
       ]
     },
     {

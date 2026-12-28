@@ -1,0 +1,68 @@
+{
+  "artifact_id": "synthetic-only",
+  "revision": "draft-1",
+  "reviewer": "Example reviewer",
+  "plan_sha256": "4cb97c38272cfcdbc924de3b52083ee73888c1a015b7f18a57365c65c5fade70",
+  "results": [
+    {
+      "id": "export-integrity",
+      "output": "pdf",
+      "kind": "export-integrity",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "coverage": [],
+      "outcome": "hold",
+      "method": "Synthetic example only",
+      "environment": "No actual artifact or renderer",
+      "evidence_ref": "Example fixture, no proof",
+      "observed": "Required evidence missing"
+    },
+    {
+      "id": "all-pages",
+      "output": "pdf",
+      "kind": "all-pages",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "coverage": [],
+      "outcome": "hold",
+      "method": "Synthetic example only",
+      "environment": "No actual artifact or renderer",
+      "evidence_ref": "Example fixture, no proof",
+      "observed": "Required evidence missing"
+    },
+    {
+      "id": "font-glyph",
+      "output": "pdf",
+      "kind": "font-glyph",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "coverage": [],
+      "outcome": "hold",
+      "method": "Synthetic example only",
+      "environment": "No actual artifact or renderer",
+      "evidence_ref": "Example fixture, no proof",
+      "observed": "Required evidence missing"
+    },
+    {
+      "id": "links-reading-order",
+      "output": "pdf",
+      "kind": "links-reading-order",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "coverage": [],
+      "outcome": "hold",
+      "method": "Synthetic example only",
+      "environment": "No actual artifact or renderer",
+      "evidence_ref": "Example fixture, no proof",
+      "observed": "Required evidence missing"
+    },
+    {
+      "id": "accessibility-manual",
+      "output": "pdf",
+      "kind": "accessibility-manual",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "coverage": [],
+      "outcome": "hold",
+      "method": "Synthetic example only",
+      "environment": "No actual artifact or renderer",
+      "evidence_ref": "Example fixture, no proof",
+      "observed": "Required evidence missing"
+    }
+  ]
+}

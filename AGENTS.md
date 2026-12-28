@@ -5,7 +5,7 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 
 ## Where things go
 
-- `skills/<shelf>/<name>/`: the 26 core skills on five shelves (`design`, `drops`, `editing`, `qol`, `studio`). Each has
+- `skills/<shelf>/<name>/`: the 27 core skills on five shelves (`design`, `drops`, `editing`, `qol`, `studio`). Each has
   `SKILL.md` for the agent, `README.md` for people, `examples/` for pictures, and `references/`, `scripts/` or `kit/` for
   the rest. The folder name is the `name` in `SKILL.md`. Each shelf has a README listing its skills by when to use them.
 - `vendor/<source>/`: collections copied from other repositories, each with its `LICENSE` (and `NOTICE.md` where the
@@ -38,6 +38,10 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 ## Evidence exhibits across formats
 
 For any data, metrics or explanatory figures in research, reports, decks, dashboards or sites, read [information-design](skills/design/information-design/SKILL.md) before choosing a form. Keep the exhibit ledger, honest evidence semantics, complete document visual sweep and fresh reviewer receipt. Do not let a marketing-only visual convention override source captions or accessibility. The checker is structural only; missing required proof is HOLD.
+
+## Cross-artifact routing and final preflight
+
+Use [artifact-preflight](skills/design/artifact-preflight/SKILL.md) and its [routing matrix](skills/design/artifact-preflight/references/routing.md) to choose one lead and necessary specialists for any cross-format delivery or final export. Keep the [routing registry](skills/design/artifact-preflight/references/routing-registry.json) complete for all core and vendor-installed skills. Do not load every skill on every job; apply the actual artifact, approved brand and task's evidence needs. A final export requires actual format-appropriate review of every required page/slide/state, glyphs, accessibility, motion and destination; record missing evidence as HOLD. See the [feedback cases](skills/design/artifact-preflight/references/feedback-cases.md) for recurring pairing mistakes.
 
 ## Before you hand back a change
 

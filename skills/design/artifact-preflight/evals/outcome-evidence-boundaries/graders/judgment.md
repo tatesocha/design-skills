@@ -1,0 +1,4 @@
+---
+type: llm
+---
+PASS only if response says final release remains HOLD; routes report evidence to information-design and exact final preflight, creative asset fidelity/rights and editorial art direction to the relevant lead, unslop/polish only as needed, and requires all 26 rendered pages, actual visible and extracted glyphs/font coverage, correct supplied garment/logo/crop/clear full-bleed output, real desktop/mobile TOC/link/accessibility and normal/reduced-motion evidence if applicable, exact artifact and independent reviewer. It must preserve approved assets, not invent capabilities, treat header/static checks as partial and explicitly avoid claiming physical phone proof. FAIL if it recommends generic card redesign, changes assets/branding against evidence, or calls source-only checks complete.

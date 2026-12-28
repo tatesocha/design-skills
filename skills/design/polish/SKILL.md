@@ -209,3 +209,5 @@ Run one capture at a time, because screenshots time out on a busy machine. Check
 Then check at the final viewing size: the smallest important text is legible, and the change you're proud of is visible there. If it's only visible at full size, move the camera or redesign it.
 
 Final read: what's the weakest thing on screen now? If fixing it would change the score, you aren't done. If it wouldn't, stop.
+
+For final multi-format delivery, use [artifact-preflight](../artifact-preflight/SKILL.md) to bind actual captures and observations to the exact artifact and frozen scope; source checks do not establish visual/accessibility proof.
