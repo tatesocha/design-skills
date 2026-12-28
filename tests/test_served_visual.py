@@ -88,11 +88,23 @@ class ServedVisual(unittest.TestCase):
         self.hold(self.cli(lambda p,r:view(r)["computed_checks"].pop()))
         self.hold(self.cli(lambda p,r:r["results"][-1].update(coverage=["guide/http"])))
         self.hold(self.cli(lambda p,r:p["checks"][-1].update(required=False)))
+        def duplicate_route(p,r):
+            a=copy.deepcopy(plan_route(p));a["id"]="duplicate";p["served_visual"]["routes"].append(a)
+            b=copy.deepcopy(actual_route(r));b["id"]="duplicate";r["served_visual"]["routes"].append(b)
+            p["checks"][-1]["coverage"].extend(["duplicate/http","duplicate/desktop","duplicate/mobile"])
+            r["results"][-1]["coverage"].extend(["duplicate/http","duplicate/desktop","duplicate/mobile"])
+        self.hold(self.cli(duplicate_route))
     def test_explicit_system_fonts_and_document_overflow(self):
         def intended(p,r):
-            plan_route(p)["views"][0].update(expected_fonts=[],document_overflow_expected=True)
-            view(r).update(loaded_fonts=[],document_overflow=True)
+            plan_route(p)["views"][0].update(expected_fonts=[],system_font_reason="Fixture intentionally uses system font",system_face="System Sans",document_overflow_expected=True,overflow_reason="Approved wide fixture")
+            plan_route(p)["views"][0]["computed_checks"][0].update(expected="System Sans")
+            view(r).update(loaded_fonts=[],system_face="System Sans",document_overflow=True,overflow_observation="Fixture actual wide region")
+            view(r)["computed_checks"][0].update(observed="System Sans")
         self.assertEqual(self.cli(intended)[0],0)
+        self.hold(self.cli(lambda p,r:(plan_route(p)["views"][0].update(expected_fonts=[]),view(r).update(loaded_fonts=[]))))
+        self.hold(self.cli(lambda p,r:(plan_route(p)["views"][0].update(document_overflow_expected=True),view(r).update(document_overflow=True))))
+        self.hold(self.cli(lambda p,r:view(r).update(browser_errors=["unclassified fixture warning"])))
+        self.assertEqual(self.cli(lambda p,r:view(r).update(browser_errors=["unrelated fixture warning"],error_review_ref="fixture reason nonblocking"))[0],0)
         def expected_no_csp(p,r):
             plan_route(p).update(csp_expected=False);actual_route(r).update(effective_csp_headers=[])
         self.assertEqual(self.cli(expected_no_csp)[0],0)

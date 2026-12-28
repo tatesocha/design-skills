@@ -492,6 +492,7 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
     routes = objects(spec.get("routes"), "served visual routes", errors)
     observed = objects(actual.get("routes"), "served visual observations", errors)
     expected = {}
+    route_keys = set()
     for rid, row in routes.items():
         oid, boundary, url = row.get("output"), row.get("boundary"), row.get("entry_url")
         origin = served_origin(url)
@@ -500,6 +501,10 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
                 or boundary != "local-preview" and origin[0] != "https"):
             errors.append(f"{rid}: exact web output, HTTP entry point and served boundary required")
             continue
+        route_key = (oid, boundary, url)
+        if route_key in route_keys:
+            errors.append(f"{rid}: duplicate served route/boundary/output")
+        route_keys.add(route_key)
         expected.setdefault(oid, set()).update(f"{rid}/{v}" for v in ("http", "desktop", "mobile"))
         if not sha(row.get("document_sha256")) or not text(row.get("baseline_template_ref")) or not text(row.get("security_baseline_ref")):
             errors.append(f"{rid}: pinned expected document bytes, established template and security baseline required")
@@ -556,6 +561,8 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
             errors_seen, blocking = view.get("browser_errors"), view.get("blocking_errors")
             if not coverage(errors_seen, empty_ok=True) or blocking != [] or view.get("critical_csp_blocked") is not False:
                 errors.append(f"{rid}/{vid}: unresolved browser errors or stylesheet/CSP block")
+            if isinstance(errors_seen, list) and errors_seen and not text(view.get("error_review_ref")):
+                errors.append(f"{rid}/{vid}: nonblocking browser errors require actual disposition evidence")
             loaded = view.get("loaded_css_ids")
             if not coverage(loaded) or set(loaded) != css_ids:
                 errors.append(f"{rid}/{vid}: CSS HTTP success is not loaded stylesheet proof")
@@ -564,6 +571,9 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
             if (not coverage(fonts, empty_ok=True) or not coverage(seen_fonts, empty_ok=True)
                     or set(seen_fonts) != set(fonts) or view.get("font_faces_verified") is not True):
                 errors.append(f"{rid}/{vid}: actual loaded font faces/fallback not verified")
+            if fonts == [] and (not text(v.get("system_font_reason")) or not text(v.get("system_face"))
+                    or view.get("system_face") != v.get("system_face")):
+                errors.append(f"{rid}/{vid}: intentional system face and actual named face required")
             styles = objects(v.get("computed_checks"), f"{rid}/{vid} frozen computed styles", errors)
             seen_styles = objects(view.get("computed_checks"), f"{rid}/{vid} actual computed styles", errors)
             props = [r.get("property") for r in styles.values() if isinstance(r.get("property"), str)]
@@ -577,6 +587,8 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
                         or seen.get("selector") != check.get("selector") or seen.get("property") != check.get("property")
                         or seen.get("observed") != check.get("expected")):
                     errors.append(f"{rid}/{vid}/{cid}: actual computed style differs from frozen expectation")
+            if v.get("document_overflow_expected") is True and (not text(v.get("overflow_reason")) or not text(view.get("overflow_observation"))):
+                errors.append(f"{rid}/{vid}: intentional document overflow requires rationale and actual observation")
             if (type(v.get("document_overflow_expected")) is not bool
                     or view.get("document_overflow") is not v.get("document_overflow_expected")
                     or view.get("layout_ok") is not True or view.get("template_match") is not True):
