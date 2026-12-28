@@ -299,6 +299,8 @@ def validate_creative_examples(plan, receipt, checks, outputs, errors, required)
         if mode == "photographic-final":
             if source not in CREATIVE_PHOTO_SOURCES:
                 errors.append(f"{sid}: final example requires rights-cleared photographic source or authorized photoreal render")
+            if source in ("owner-cleared-photo", "rights-cleared-photo") and row.get("cleared_photo_available") is not True:
+                errors.append(f"{sid}: selected cleared photo contradicts unavailable declaration")
             if source == "authorized-photoreal-render" and not text(row.get("representation_label")):
                 errors.append(f"{sid}: illustrative render must be explicitly identified")
             if row.get("cleared_photo_available") is True and source == "authorized-photoreal-render" and not text(row.get("source_choice_reason")):

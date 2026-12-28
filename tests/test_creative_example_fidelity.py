@@ -64,6 +64,7 @@ class CreativeExamples(unittest.TestCase):
         for key in ("placeholder_free","natural_texture_lighting","proportions_ok","crop_ok","optical_context_ok"):
             self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update({key:False})))
         self.assert_hold(self.cli(lambda p,r:p["creative_examples"]["items"][0].update(source_kind="original-schematic"),flag=False))
+        self.assert_hold(self.cli(lambda p,r:p["creative_examples"]["items"][0].update(cleared_photo_available=False)))
     def test_exact_publication_size_and_native_detail(self):
         for key,bad in (("final_size_capture_ref",""),("publication_size","other size"),("detail_view","interpolated zoom"),("detail_crop_ref",""),("observed",""),("optical_observation","")):
             self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update({key:bad})))
