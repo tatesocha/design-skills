@@ -180,6 +180,11 @@ def recall(l, c, ledger_sha, context_sha):
             suppressed[target] = eid
     require(not (set(suppressed) & set(suppressed.values())), "nested scoped override ambiguous; resolve explicitly")
     chosen = [row for eid,row in applicable.items() if eid not in suppressed]
+    exact_examples = {}
+    for row in chosen:
+        key = (row["criterion"], row["example_sha256"])
+        require(key not in exact_examples or exact_examples[key] == row["verdict"], "same applicable criterion/example has conflicting approved and rejected verdicts; resolve explicitly")
+        exact_examples[key] = row["verdict"]
     return {"schema": RECALL, "brand_id": l["brand_id"], "ledger_sha256": ledger_sha, "context_sha256": context_sha,
             "applicable": chosen, "overridden": [{"id": k, "by": v} for k,v in sorted(suppressed.items())],
             "status": "RECALLED" if chosen else "NO_APPLICABLE_PREFERENCES", "limits": "Private declared preference references only; current approved task, rights, accessibility, brand and authorization prevail."}
@@ -204,8 +209,8 @@ def check_review(r, recalled, recall_sha, context, candidate, artifact, prefligh
             require(row["acceptance"] is None, eid + " unexpected exception approval")
         else:
             a = row["acceptance"]
-            fields(a, "brand_id entry_id recall_sha256 candidate_revision artifact_sha256 decision_ref", "current owner exception")
-            require(all(a[k] == v for k,v in {"brand_id": r["brand_id"], "entry_id": eid, "recall_sha256": recall_sha, "candidate_revision": candidate, "artifact_sha256": artifact}.items()), eid + " exception decision is not bound to exact current scope")
+            fields(a, "brand_id entry_id recall_sha256 candidate_revision artifact_sha256 preflight_plan_sha256 decision_ref", "current owner exception")
+            require(all(a[k] == v for k,v in {"brand_id": r["brand_id"], "entry_id": eid, "recall_sha256": recall_sha, "candidate_revision": candidate, "artifact_sha256": artifact, "preflight_plan_sha256": preflight}.items()), eid + " exception decision is not bound to exact current scope")
             string(a["decision_ref"], eid + " current owner decision reference")
     require(actual == set(planned), "review omitted applicable preference")
     if planned: require(r["empty_reason"] is None, "unexpected empty-scope explanation")

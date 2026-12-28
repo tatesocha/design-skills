@@ -69,6 +69,9 @@ class VisualPreferences(unittest.TestCase):
         bad=copy.deepcopy(n);bad["entries"][-1]["scope"]["project_id"]="*";self.hold(self.invoke(bad,previous=l))
         n2=self.advance(n);new=copy.deepcopy(l["entries"][0]);new.update(id="calm-new",supersedes="calm-type");n2["entries"].append(new)
         self.hold(self.invoke(n2,previous=n)) # stale override cannot silently target new preference
+        bad=self.advance(l);opposed=copy.deepcopy(l["entries"][0]);opposed.update(id="opposed-example",verdict="rejected");bad["entries"].append(opposed)
+        self.hold(self.invoke(bad,previous=l)) # same exact criterion/example contradicts active verdict
+        opposed["example_sha256"]="9"*64;self.assertEqual(self.invoke(bad,previous=l)[0],0) # different approved/rejected examples may complement
     def test_constraint_update_and_general_override_scope(self):
         l=copy.deepcopy(LEDGER);c=copy.deepcopy(CONTEXT);c["brand_constraints_sha256"]="8"*64;self.hold(self.invoke(l,c))
         n=self.advance(l);n["brand_constraints_sha256"]="8"*64
@@ -82,8 +85,10 @@ class VisualPreferences(unittest.TestCase):
         x=copy.deepcopy(r);x["observations"].pop();self.hold(self.invoke(command="review",recall=d,review=x))
         x=copy.deepcopy(r);x["observations"][0]["evidence_ref"]="";self.hold(self.invoke(command="review",recall=d,review=x))
         x=copy.deepcopy(r);x["observations"][0].update(outcome="accepted-exception",acceptance=None);self.hold(self.invoke(command="review",recall=d,review=x))
-        x["observations"][0]["acceptance"]=dict(brand_id=d["brand_id"],entry_id=x["observations"][0]["id"],recall_sha256=sha(raw(d)),candidate_revision="3"*40,artifact_sha256="4"*64,decision_ref="Fictional current owner exception")
+        x["observations"][0]["acceptance"]=dict(brand_id=d["brand_id"],entry_id=x["observations"][0]["id"],recall_sha256=sha(raw(d)),candidate_revision="3"*40,artifact_sha256="4"*64,preflight_plan_sha256="5"*64,decision_ref="Fictional current owner exception")
         self.assertEqual(self.invoke(command="review",recall=d,review=x)[0],0)
+        x["observations"][0]["acceptance"]["preflight_plan_sha256"]="7"*64;self.hold(self.invoke(command="review",recall=d,review=x))
+        x["observations"][0]["acceptance"]["preflight_plan_sha256"]="5"*64
         x["observations"][0]["acceptance"]["candidate_revision"]="7"*40;self.hold(self.invoke(command="review",recall=d,review=x))
         c=copy.deepcopy(CONTEXT);c["work_revision"]="9"*40;self.hold(self.invoke(context=c,command="review",recall=d,review=r))
     def test_empty_scope_is_explicit_and_no_authority(self):
