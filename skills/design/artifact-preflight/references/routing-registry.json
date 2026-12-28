@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "core": [
+    {
+      "path": "skills/design/color-analysis/SKILL.md",
+      "lead_when": "Palette, contrast or color relationship is the problem.",
+      "pair_with": [
+        "unslop",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not a mandate to recolor an approved brand."
+    },
+    {
+      "path": "skills/design/create-graphics/SKILL.md",
+      "lead_when": "Printed-looking poster/stamp as requested.",
+      "pair_with": [
+        "color-analysis",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not product grid or generic research charts."
+    },
+    {
+      "path": "skills/design/design-options/SKILL.md",
+      "lead_when": "Owner choosing between two or three actionable UI directions.",
+      "pair_with": [
+        "unslop",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Do not redesign when user asks a narrow fix."
+    },
+    {
+      "path": "skills/design/information-design/SKILL.md",
+      "lead_when": "Charts, metrics, diagrams, tables and long-form evidence exhibits.",
+      "pair_with": [
+        "unslop",
+        "polish",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not a decorative visual or color-only critique."
+    },
+    {
+      "path": "skills/design/polish/SKILL.md",
+      "lead_when": "Existing working UI needs render/spatial/state or motion finishing.",
+      "pair_with": [
+        "ux-animation",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not a new identity or unverified feature implementation."
+    },
+    {
+      "path": "skills/design/store-screenshots/SKILL.md",
+      "lead_when": "App Store screenshots and exact output variants.",
+      "pair_with": [
+        "polish",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not a general website mockup or automatic submission."
+    },
+    {
+      "path": "skills/design/unreasonable-craft/SKILL.md",
+      "lead_when": "Intentional high-craft visual direction for a wow-worthy product.",
+      "pair_with": [
+        "design-options",
+        "unslop",
+        "polish"
+      ],
+      "avoid_when": "Not routine defect fix or unapproved rebrand."
+    },
+    {
+      "path": "skills/design/unslop/SKILL.md",
+      "lead_when": "Generic/repetitive visuals or AI-looking composition.",
+      "pair_with": [
+        "information-design",
+        "polish"
+      ],
+      "avoid_when": "Do not discard approved data, assets or brand."
+    },
+    {
+      "path": "skills/design/ux-animation/SKILL.md",
+      "lead_when": "Everyday meaningful native/web state transitions and feedback.",
+      "pair_with": [
+        "polish",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not cinematic website motion when studio motion leads."
+    },
+    {
+      "path": "skills/drops/app-audit/SKILL.md",
+      "lead_when": "Requested app launch/security/privacy/accessibility audit.",
+      "pair_with": [
+        "polish",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not styling-only, not authorization for intrusive testing."
+    },
+    {
+      "path": "skills/drops/create-posters/SKILL.md",
+      "lead_when": "Witty subject-specific company moment/poster/social hero.",
+      "pair_with": [
+        "color-analysis",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not generic product grid or data-led report."
+    },
+    {
+      "path": "skills/drops/design-laws/SKILL.md",
+      "lead_when": "Confusing workflow or cognitive friction, onboarding/checkout.",
+      "pair_with": [
+        "design-options",
+        "polish"
+      ],
+      "avoid_when": "Not a color-only fix."
+    },
+    {
+      "path": "skills/drops/design-tips/SKILL.md",
+      "lead_when": "Specific alignment/type/form/spacing/UI details.",
+      "pair_with": [
+        "polish",
+        "unslop"
+      ],
+      "avoid_when": "Not a broad rebrand or data methodology."
+    },
+    {
+      "path": "skills/drops/hero-mockups/SKILL.md",
+      "lead_when": "Poster-like hero directions or mockups before building.",
+      "pair_with": [
+        "design-options",
+        "color-analysis"
+      ],
+      "avoid_when": "Not actual working product proof or another unasked design."
+    },
+    {
+      "path": "skills/editing/3d-explainers/SKILL.md",
+      "lead_when": "Cinematic 3D voiceover cutaway, dimensional technical explainer.",
+      "pair_with": [
+        "reel-plans",
+        "explainers-assets",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not flat garment catalog, copy-only or fake 3D model proof."
+    },
+    {
+      "path": "skills/editing/arcade-assets/SKILL.md",
+      "lead_when": "Explicit retro/pixel/game-style voiceover visuals.",
+      "pair_with": [
+        "reel-plans",
+        "claude-editing",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not high-fashion editorial or default playful art."
+    },
+    {
+      "path": "skills/editing/claude-editing/SKILL.md",
+      "lead_when": "Edit actual talking-head footage, captions, cuts and approved audio.",
+      "pair_with": [
+        "reel-plans",
+        "explainers-assets",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not plan-only or publishing without approval."
+    },
+    {
+      "path": "skills/editing/explainers-assets/SKILL.md",
+      "lead_when": "Timed before/after or worked visual for a voiceover.",
+      "pair_with": [
+        "scripting-voice",
+        "claude-editing",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not static research figure default."
+    },
+    {
+      "path": "skills/editing/reel-plans/SKILL.md",
+      "lead_when": "Plan a reel before filming, script, assets and edit brief.",
+      "pair_with": [
+        "scripting-voice",
+        "explainers-assets"
+      ],
+      "avoid_when": "Not actual edit if user supplied footage; no auto publishing."
+    },
+    {
+      "path": "skills/editing/scripting-voice/SKILL.md",
+      "lead_when": "Actual to-camera lines or voiceovers for Tate.",
+      "pair_with": [
+        "reel-plans",
+        "claude-editing"
+      ],
+      "avoid_when": "Not written article/caption or another founder's voice."
+    },
+    {
+      "path": "skills/qol/eli14/SKILL.md",
+      "lead_when": "Quick clear explanation in plain words.",
+      "pair_with": [
+        "learn-anything"
+      ],
+      "avoid_when": "Not final asset or code-specific own-repo debugging."
+    },
+    {
+      "path": "skills/qol/learn-anything/SKILL.md",
+      "lead_when": "Interactive teaching/learning sequence.",
+      "pair_with": [
+        "eli14",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not a single quick fact or unasked visual lesson."
+    },
+    {
+      "path": "skills/qol/storage-cleanup/SKILL.md",
+      "lead_when": "Mac disk inventory/safe cleanup explicitly requested.",
+      "pair_with": [],
+      "avoid_when": "Never infer deletion authorization or route creative QA here."
+    },
+    {
+      "path": "skills/studio/creative-production-studio/SKILL.md",
+      "lead_when": "Rights-cleared campaign/site asset package from approved direction.",
+      "pair_with": [
+        "website-art-director",
+        "website-motion-developer",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not spend, publishing or changing confirmed source without approval."
+    },
+    {
+      "path": "skills/studio/website-art-director/SKILL.md",
+      "lead_when": "Site identity, campaign direction or scoped website copy review.",
+      "pair_with": [
+        "information-design",
+        "creative-production-studio",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not replacing brand or changing hero when brief asks a small section."
+    },
+    {
+      "path": "skills/studio/website-motion-developer/SKILL.md",
+      "lead_when": "Intentional cinematic site motion, scroll and scene transitions.",
+      "pair_with": [
+        "creative-production-studio",
+        "polish",
+        "artifact-preflight"
+      ],
+      "avoid_when": "Not everyday UI feedback or unnecessary motion."
+    },
+    {
+      "path": "skills/design/artifact-preflight/SKILL.md",
+      "lead_when": "Actual final artifact export/verification and review evidence.",
+      "pair_with": [
+        "information-design",
+        "polish"
+      ],
+      "avoid_when": "Not a brainstorming request or source-only proof."
+    }
+  ],
+  "vendor_groups": [
+    {
+      "plugin": "apple-design",
+      "group": "native-guidelines",
+      "skills": [
+        "apple-design"
+      ],
+      "lead_when": "Native Apple platform review",
+      "pair_with": "polish,ux-animation,artifact-preflight",
+      "avoid_when": "Not generic marketing web or unsupported Apple guideline claims."
+    },
+    {
+      "plugin": "taste-skill",
+      "group": "web-design",
+      "skills": [
+        "taste-skill"
+      ],
+      "lead_when": "Approved company website visual language",
+      "pair_with": "website-art-director,unslop,polish",
+      "avoid_when": "Do not borrow marketing no-caption rule into research; not generic app/screenshot proof."
+    },
+    {
+      "plugin": "impeccable",
+      "group": "frontend-review",
+      "skills": [
+        "impeccable"
+      ],
+      "lead_when": "Frontend critique and build polish",
+      "pair_with": "unslop,design-options,polish",
+      "avoid_when": "Not source facts, media rights or brand overhaul by default."
+    },
+    {
+      "plugin": "marketing",
+      "group": "research-strategy",
+      "skills": [
+        "competitor-profiling",
+        "competitors",
+        "customer-research",
+        "reverse-engineer-marketing",
+        "marketing-council",
+        "marketing-ideas",
+        "marketing-plan",
+        "marketing-psychology",
+        "product-marketing",
+        "offers",
+        "pricing",
+        "content-strategy",
+        "marketing-loops"
+      ],
+      "lead_when": "Named buyer, offer, research or commercial strategy need",
+      "pair_with": "information-design,website-art-director",
+      "avoid_when": "No invented market evidence or precious ongoing-work distraction."
+    },
+    {
+      "plugin": "marketing",
+      "group": "measurement",
+      "skills": [
+        "ab-testing",
+        "analytics",
+        "attribution",
+        "conversion-tracking",
+        "cro",
+        "churn-prevention",
+        "revops"
+      ],
+      "lead_when": "Named metric/test/analytics workflow",
+      "pair_with": "information-design,artifact-preflight",
+      "avoid_when": "Not factual verification from mock data or unapproved tracking/spend."
+    },
+    {
+      "plugin": "marketing",
+      "group": "creative-copy",
+      "skills": [
+        "ad-creative",
+        "ads",
+        "copy-editing",
+        "copywriting",
+        "image",
+        "video",
+        "emails",
+        "lead-magnets",
+        "sales-enablement"
+      ],
+      "lead_when": "Named marketing copy or ad asset task",
+      "pair_with": "creative-production-studio,website-art-director,artifact-preflight",
+      "avoid_when": "No marketing claim without proof, no unapproved asset use or sending."
+    },
+    {
+      "plugin": "marketing",
+      "group": "channel-conversion",
+      "skills": [
+        "ai-seo",
+        "aso",
+        "co-marketing",
+        "cold-email",
+        "community-marketing",
+        "directory-submissions",
+        "events",
+        "free-tools",
+        "influencer-marketing",
+        "launch",
+        "link-building",
+        "onboarding",
+        "paywalls",
+        "popups",
+        "programmatic-seo",
+        "prospecting",
+        "public-relations",
+        "referrals",
+        "schema",
+        "seo-audit",
+        "signup",
+        "site-architecture",
+        "sms",
+        "social"
+      ],
+      "lead_when": "Named channel/SEO/lifecycle/conversion workflow",
+      "pair_with": "website-art-director,artifact-preflight",
+      "avoid_when": "No outbound send, publishing or account changes beyond authorization."
+    },
+    {
+      "plugin": "social-media",
+      "group": "research-planning",
+      "skills": [
+        "audience-research",
+        "brand-profile",
+        "campaign-and-launch-planning",
+        "competitor-analysis",
+        "content-audit",
+        "content-calendar",
+        "content-pillars",
+        "content-research-and-sourcing",
+        "data-and-original-research",
+        "goals-and-kpis",
+        "idea-generation-and-ideation",
+        "social-strategy",
+        "viral-reverse-engineering",
+        "trend-jacking",
+        "seasonal-and-moment-marketing"
+      ],
+      "lead_when": "Named social research, brand, content strategy or ideation",
+      "pair_with": "information-design,website-art-director",
+      "avoid_when": "No guessed facts, growth claims, or scraping/private-data use."
+    },
+    {
+      "plugin": "social-media",
+      "group": "measurement",
+      "skills": [
+        "analytics-and-reporting",
+        "experimentation-and-ab-testing"
+      ],
+      "lead_when": "Named analytics or experimentation request",
+      "pair_with": "information-design,artifact-preflight",
+      "avoid_when": "No invented numbers, no tracker activation without authority."
+    },
+    {
+      "plugin": "social-media",
+      "group": "asset-production",
+      "skills": [
+        "ai-image-editing",
+        "ai-music-and-sound",
+        "ai-video",
+        "ai-voiceover",
+        "canva",
+        "capcut",
+        "descript",
+        "design-and-templates",
+        "flux",
+        "grok-imagine",
+        "heygen",
+        "ideogram",
+        "image-prompt",
+        "infographic-and-data-viz",
+        "kling",
+        "luma",
+        "nano-banana",
+        "opus-clip",
+        "pinterest-pin-design",
+        "quote-cards-and-text-graphics",
+        "runway",
+        "suno",
+        "synthesia",
+        "thumbnail-design",
+        "veo-3",
+        "voice-builder",
+        "podcast-and-audiograms",
+        "talking-head-and-piece-to-camera",
+        "tiktok-photo-mode",
+        "captions-and-clipping"
+      ],
+      "lead_when": "Named image/video/audio or data graphic task, selected specific tool",
+      "pair_with": "creative-production-studio,information-design,artifact-preflight",
+      "avoid_when": "No default paid provider, external data upload, unauthorized tracks or copied assets."
+    },
+    {
+      "plugin": "social-media",
+      "group": "story-copy",
+      "skills": [
+        "caption-writer",
+        "carousel-writer",
+        "contrarian-and-opinion",
+        "educational-content-and-how-to",
+        "hook-writer",
+        "linkedin-post-writer",
+        "listicle-and-roundup",
+        "meme-and-culture",
+        "reels-script",
+        "scripting-and-storyboarding",
+        "short-form-video-script",
+        "story-writer",
+        "storytelling-and-narrative",
+        "text-post-and-microblog",
+        "thread-writer",
+        "threads-post",
+        "tiktok-script",
+        "writing-style-and-tone",
+        "behind-the-scenes-and-founder",
+        "before-after-and-transformation",
+        "social-proof-and-testimonials"
+      ],
+      "lead_when": "Named storytelling, script, caption or post format",
+      "pair_with": "scripting-voice,website-art-director,artifact-preflight",
+      "avoid_when": "On-camera voice and published writing are distinct; no invented testimonials."
+    },
+    {
+      "plugin": "social-media",
+      "group": "platform-operations",
+      "skills": [
+        "ai-search-optimization",
+        "batch-content-plan",
+        "collabs-and-cross-promotion",
+        "community-management",
+        "content-recycling",
+        "creator-monetization",
+        "crisis-and-moderation",
+        "cross-platform-repurposing",
+        "email-and-newsletter",
+        "engagement-routine",
+        "facebook-groups",
+        "facebook-strategy",
+        "hashtag-strategy",
+        "instagram-growth",
+        "instagram-reels-publishing",
+        "instagram-seo",
+        "interactive-content",
+        "lead-magnets-and-funnels",
+        "link-in-bio-and-traffic",
+        "linkedin-company-pages",
+        "linkedin-growth",
+        "livestream-and-realtime",
+        "pinterest-growth",
+        "pinterest-seo",
+        "platform-specs-and-validation",
+        "profile-optimization",
+        "reddit-marketing",
+        "reply-and-comment-writer",
+        "scheduling-and-queue",
+        "social-selling-and-dm",
+        "social-seo",
+        "threads-growth",
+        "tiktok-growth",
+        "tiktok-video-publishing",
+        "ugc-and-influencer",
+        "x-growth",
+        "youtube-long-form",
+        "youtube-publishing-and-metadata",
+        "youtube-shorts"
+      ],
+      "lead_when": "Named platform, community, scheduling, engagement or distribution task",
+      "pair_with": "artifact-preflight",
+      "avoid_when": "Drafts/readbacks only unless explicitly approved to send, post, connect or spend."
+    }
+  ]
+}
