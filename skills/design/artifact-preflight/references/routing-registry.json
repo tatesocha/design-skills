@@ -248,12 +248,12 @@
     },
     {
       "path": "skills/design/artifact-preflight/SKILL.md",
-      "lead_when": "Actual final artifact export/verification and review evidence.",
+      "lead_when": "Actual final artifact export/verification and review evidence. For requested multi-item owner review or before/after handoff, use the private owner board with actual evidence and explicit pending decisions.",
       "pair_with": [
         "information-design",
         "polish"
       ],
-      "avoid_when": "Not a brainstorming request or source-only proof."
+      "avoid_when": "Not a brainstorming request or source-only proof. Do not turn a board into release authority or publish it automatically."
     }
   ],
   "vendor_groups": [
