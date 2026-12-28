@@ -30,22 +30,25 @@
     },
     {
       "path": "skills/design/information-design/SKILL.md",
-      "lead_when": "Charts, metrics, diagrams, tables and long-form evidence exhibits.",
+      "lead_when": "Charts, metrics, diagrams, tables and long-form evidence exhibits. Pair polish and color-analysis when the evidence focal point or necessary label contrast is wrong.",
       "pair_with": [
         "unslop",
         "polish",
-        "artifact-preflight"
+        "artifact-preflight",
+        "color-analysis"
       ],
-      "avoid_when": "Not a decorative visual or color-only critique."
+      "avoid_when": "Not a decorative visual or color-only critique. Keep shared scales, label context and intentional balanced comparisons."
     },
     {
       "path": "skills/design/polish/SKILL.md",
-      "lead_when": "Existing working UI needs render/spatial/state or motion finishing.",
+      "lead_when": "Existing working UI needs render/spatial/state or motion finishing. Pair design-tips for observed type/spacing/baseline/visual hierarchy defects, design-laws only for next-action or grouping friction.",
       "pair_with": [
         "ux-animation",
-        "artifact-preflight"
+        "artifact-preflight",
+        "design-tips",
+        "design-laws"
       ],
-      "avoid_when": "Not a new identity or unverified feature implementation."
+      "avoid_when": "Not a new identity or unverified feature implementation. Do not run all pairs or force a single global focal point on balanced evidence."
     },
     {
       "path": "skills/design/store-screenshots/SKILL.md",
@@ -212,24 +215,26 @@
     },
     {
       "path": "skills/studio/creative-production-studio/SKILL.md",
-      "lead_when": "Rights-cleared campaign/site asset package from approved direction.",
+      "lead_when": "Rights-cleared campaign/site asset package from approved direction. Pair format-owning lead and color-analysis for observed photo/crop/overlay focal competition.",
       "pair_with": [
         "website-art-director",
         "website-motion-developer",
-        "artifact-preflight"
+        "artifact-preflight",
+        "color-analysis"
       ],
-      "avoid_when": "Not spend, publishing or changing confirmed source without approval."
+      "avoid_when": "Not spend, publishing or changing confirmed source without approval. Do not force poster cropping or recolor approved assets."
     },
     {
       "path": "skills/studio/website-art-director/SKILL.md",
-      "lead_when": "Site identity, campaign direction or scoped website copy review; substantive product landing requires narrative review.",
+      "lead_when": "Site identity, campaign direction or scoped website copy review; substantive product landing requires narrative review. Pair polish and design-tips for observed hierarchy, alignment or responsive finish under the landing narrative when applicable.",
       "pair_with": [
         "information-design",
         "creative-production-studio",
         "artifact-preflight",
-        "polish"
+        "polish",
+        "design-tips"
       ],
-      "avoid_when": "Not replacing brand or changing hero when brief asks a small section."
+      "avoid_when": "Not replacing brand or changing hero when brief asks a small section. No art-direction pass for a routine unrelated fix."
     },
     {
       "path": "skills/studio/website-motion-developer/SKILL.md",

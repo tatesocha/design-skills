@@ -16,7 +16,7 @@ For a redesign, verify the [redesign acceptance register](../artifact-preflight/
 
 1. **Render it,** at its real size and at the smallest size it will be seen. Capture each state and each motion as frames (Verify, below, has the scripts). Measure in the pixels people see: on a scaled stage, a 42 px button may be 37 px on screen.
 2. **Score it** against the anchors below and name the weakest thing on screen in one sentence.
-3. **Structure:** fix hierarchy and containers before details. Polishing the wrong structure is wasted work.
+3. **Structure:** fix hierarchy and containers before details. Polishing the wrong structure is wasted work. When actual rendered hierarchy, type, spacing, alignment or focal order is the defect, read [visual hierarchy](../artifact-preflight/references/visual-hierarchy.md) and pair [design-tips](../../drops/design-tips/SKILL.md); pair [design-laws](../../drops/design-laws/SKILL.md) only when next-action or grouping friction is the problem. Use measured before/after and actual-size review, preserve deliberate balanced evidence, and avoid expanding a routine unrelated fix.
 4. **States:** map every state, including empty, loading, error and success, and design the unhappy ones.
 5. **Details:** run the details table.
 6. **Motion:** walk the three decision trees, then storyboard.
