@@ -11,6 +11,8 @@ For an owner-requested multi-item review or before/after handoff, use the [priva
 
 ## 1. Plan the real checks
 
+For materially affected AI-assisted decision, approval, uncertainty or recovery interfaces or consequential AI creative outputs, include the [AI interaction review](references/ai-interaction-review.md) in the existing plan and receipt. Freeze affected states, human comprehension/recovery observations and separate hard eligibility from aesthetic/model review; no new global gate on unrelated artifact edits.
+
 For a technical, commercial or product marketing landing-page launch or substantive redesign that explains the offer, complete the [landing narrative review](references/landing-narrative.md) and run the same checker with `--landing-narrative`. Route existing copy/density, visual evidence and actual responsive review checks into one frozen receipt; a decorative visual or a source-only report cannot establish comprehension. A scoped copy fix, application dashboard or long-form research article is not automatically a landing-page redesign.
 
 For a redesign of an existing surface, complete the [redesign acceptance register](references/redesign-acceptance.md) before implementation. Use the baseline inventory, owner-approved exact drops and observed before/after deltas within this same plan/receipt. Invoke the checker with `--redesign` for this task; missing baseline coverage, unapproved drops and differences between planned and observed deltas are HOLD. A new artifact or narrow fix that retains existing behavior does not require the whole redesign register, but any proposed removal still requires specific acceptance.

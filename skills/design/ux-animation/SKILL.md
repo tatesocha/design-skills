@@ -9,6 +9,8 @@ From Charles Liu's reels "20 Principles of UX & Animation" and "20 Practical Ani
 
 Every interaction answers six questions, in this order: should it move, does it answer at once, where should the eye go, how should it move, can people find it, hit it, choose it and type into it, and can they finish. A later answer never rescues an earlier one: the best curve on an animation that shouldn't exist is still wrong.
 
+For new or materially changed AI-assisted decisions, approval, uncertainty or recovery states, pair [AI interaction review](../artifact-preflight/references/ai-interaction-review.md). Validate actual state and human understanding before visual polish; immediate input feedback does not imply verified execution. Its consequential/uncertain action recovery and permission boundaries take precedence over ordinary optimistic UI patterns below. Preserve input and hold unknown prior outcomes before retry; never invent controls.
+
 ## Run it
 
 1. **Match the stack.** Find what the project already animates with (CSS transitions, Tailwind, Motion as `motion` or `framer-motion`, React Spring, WAAPI) and write in that. State changes stay CSS transitions. Where Motion is installed, use it only for what CSS can't do: animating an element out as it unmounts, layout changes, and springs that follow a finger. A change a CSS transition can do never pulls in a library, and a project that has Motion never gets a hand-written spring. Why: two systems animating the same kind of change drift apart in timing and in how they handle interruption.

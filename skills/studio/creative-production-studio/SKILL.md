@@ -29,6 +29,8 @@ If a finished image's subject, crop or overlay competes with the intended focal 
 
 Before a final photographic example is accepted in any public format, route to the [creative example fidelity review](../../design/artifact-preflight/references/creative-example-fidelity.md). Preserve deliberate labeled mechanics schematics, but never substitute generic placeholder art for a finished product/human example; inspect actual final placement and native-pixel detail.
 
+For consequential AI-output review or an AI judge used to triage creative variants, use the [AI interaction review](../../design/artifact-preflight/references/ai-interaction-review.md) to separate critical acceptance (rights, claims, revision, actual format) from subjective brand/aesthetic judgment; use the existing engineering calibration protocol for any proxy. A score cannot substitute for receiving-owner acceptance.
+
 ## Rights, budgets and production
 
 - Inventory provided originals and record source and allowed uses, including transformations, licensing,

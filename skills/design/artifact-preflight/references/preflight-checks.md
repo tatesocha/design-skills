@@ -20,6 +20,8 @@ Cmap mappings, PDF text extraction, font embedding and a valid font file are dif
 
 ## Accessibility and motion
 
+For materially changed AI approval, uncertainty or recovery flows, also inspect [AI interaction review](ai-interaction-review.md): actual task/state, independent comprehension without hints and safe recovery paths. A passing judge or polished UI cannot establish what a person understood or whether a consequent action occurred.
+
 For complex data/diagrams keep the full text/data equivalent from information-design. Use keyboard focus, names/roles/state, reading order, contrast, zoom/reflow, non-color encodings, caption/transcript, correct language and motion controls as applicable. Automatic scans, semantic snapshots and a static photo do not prove screen-reader behavior. Record which manual or actual assistive checks ran and which were not available; no conformance claims unless independently scoped against the applicable standard.
 
 For motion use existing polish and ux-animation; capture the actual normal and reduced-motion variants, interaction trigger, timing/target, pause/stop where required, rest state, focus and information continuity. A still can be an intentional fallback; confirm change actually happens in target runtime. If no motion exists, observe that actual path and state the result. Static exports need not invent motion. For deck/video motion check transitions/timecodes and any captions and safety; do not equate a static first frame to full playback.
