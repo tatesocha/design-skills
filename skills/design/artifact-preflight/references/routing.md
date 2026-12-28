@@ -16,7 +16,7 @@ Choose craft once; preflight is the delivery proof, not a mandate to replace wor
 
 If the active platform already has a native document, slides, app, or PDF editing skill, use it for that file type rather than building a parallel renderer. Use this skill for the final-format evidence checklist. For mixed output (e.g. public HTML and downloadable PDF), inspect both, with a shared claim/source ledger and a direct parity check; a green check on one never substitutes for the other.
 
-Do not require every skill on each job. Select the smallest applicable set and state what each contributes, preserving source assets and established brand. If skill unavailable, use its core review principle here and mark unobserved execution boundaries. Do not publish, connect accounts, install runtimes or pay for services merely because a skill or reference suggests it.
+Do not require every skill on each job. For existing surface redesigns, the [redesign acceptance register](redesign-acceptance.md) is the shared baseline and tradeoff gate, regardless of which lead is chosen. Select the smallest applicable set and state what each contributes, preserving source assets and established brand. If skill unavailable, use its core review principle here and mark unobserved execution boundaries. Do not publish, connect accounts, install runtimes or pay for services merely because a skill or reference suggests it.
 
 ## Exact coverage and precedence
 

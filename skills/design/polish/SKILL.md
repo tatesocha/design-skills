@@ -12,6 +12,8 @@ Most work stops at level 3 of 10, because it works and it's easy to stop. The di
 
 ## Run it
 
+For a redesign, verify the [redesign acceptance register](../artifact-preflight/references/redesign-acceptance.md) against actual before/after rendered states, including normal and reduced motion. Keep unapproved behavior rather than silently simplifying it. For a scoped polish that preserves behavior, retain normal regression checks; if any existing behavior would be dropped, negotiate that specific drop first.
+
 1. **Render it,** at its real size and at the smallest size it will be seen. Capture each state and each motion as frames (Verify, below, has the scripts). Measure in the pixels people see: on a scaled stage, a 42 px button may be 37 px on screen.
 2. **Score it** against the anchors below and name the weakest thing on screen in one sentence.
 3. **Structure:** fix hierarchy and containers before details. Polishing the wrong structure is wasted work.

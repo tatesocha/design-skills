@@ -21,6 +21,8 @@ when no broader design was requested. Do not invent a release approval or a brow
 
 ## Choose the job before the look
 
+For an existing site redesign, start with the [redesign acceptance register](../../design/artifact-preflight/references/redesign-acceptance.md): inventory current rendered states including signature color/motion, distinguish preserve/change/drop in every direction, and obtain specific owner approval before dropping visible behavior. A broad art-direction choice is not a drop approval. Retain it if unapproved; verify actual before/after behavior and record gaps.
+
 - Read the existing DESIGN.md, PRODUCT.md, tokens, current routes, brand and user-approved claims; name the
   audience, one primary action, and behaviors to preserve. Classify surfaces as persuade/experience versus
   operate/read. Expressive compositions belong on persuasion surfaces, not everywhere in the product.

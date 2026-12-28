@@ -41,6 +41,8 @@ For any data, metrics or explanatory figures in research, reports, decks, dashbo
 
 ## Cross-artifact routing and final preflight
 
+For redesigns of existing surfaces, the [redesign acceptance register](skills/design/artifact-preflight/references/redesign-acceptance.md) is mandatory before choosing or building a direction. Preserve existing visible behavior by default; explain each planned change or drop and obtain specific owner acceptance before dropping it. Compare the pinned baseline and candidate in actual states. A visual cleanup or a broad redesign approval is not permission to remove a feature or signature motion. No register or unapproved omission is HOLD for redesign acceptance.
+
 Use [artifact-preflight](skills/design/artifact-preflight/SKILL.md) and its [routing matrix](skills/design/artifact-preflight/references/routing.md) to choose one lead and necessary specialists for any cross-format delivery or final export. Keep the [routing registry](skills/design/artifact-preflight/references/routing-registry.json) complete for all core and vendor-installed skills. Do not load every skill on every job; apply the actual artifact, approved brand and task's evidence needs. A final export requires actual format-appropriate review of every required page/slide/state, glyphs, accessibility, motion and destination; record missing evidence as HOLD. See the [feedback cases](skills/design/artifact-preflight/references/feedback-cases.md) for recurring pairing mistakes.
 
 ## Before you hand back a change
