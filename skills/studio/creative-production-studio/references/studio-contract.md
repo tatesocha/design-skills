@@ -40,6 +40,8 @@ routes, actions and working behavior unless the owner authorizes a different sco
   observed viewports or missing render checks; independent reviewer and pass/hold with evidence. Self-review
   is labeled separately. No release on an unobserved check.
 
+For requested distinctiveness or portfolio marketing reviews, record the [marketing distinctiveness comparison](../../../design/artifact-preflight/references/marketing-distinctiveness.md) for every major in-scope persuasive section. Require the full contextual object/action/evidence, a specific collision finding or KEEP reason, disposition, and reader response; shared actions and functional/legal language do not need creative novelty. Preserve exact evidence semantics and mark unavailable required review HOLD.
+
 Example, as an editorial fixture, not a claim about the current product:
 - **FAIL:** “See what needs doing. Know when it’s done.” Generic paired imperative fragments, awkward
   “needs doing”, and no identifiable evidence outcome; another task app could paste it unchanged.
