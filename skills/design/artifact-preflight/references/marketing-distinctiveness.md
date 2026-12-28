@@ -4,6 +4,8 @@ Use for a new or materially revised marketing page, portfolio/company family, or
 
 ## 1. Freeze the real product and its voice
 
+For applicable buyer-facing substantive work, use [SPICED-aligned marketing](spiced-marketing.md) to ground the audience's object, decision and proof. It is a private discovery companion, not a public headline formula or requirement to replace effective copy.
+
 For each brand and route in scope, record the exact baseline/revision, audience, visitor question per major persuasive section, evidence status, approved factual basis, primary action and current brand rules. Recall the authorised [visual preferences](visual-preference-library.md). Identify what must remain: exact names/logos, distinctive approved artwork and motion, accessibility, navigation, product truth, limitations and functioning action. Use the [redesign acceptance register](redesign-acceptance.md) before a redesign or proposed loss.
 
 Separate three things:
