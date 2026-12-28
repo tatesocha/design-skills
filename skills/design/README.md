@@ -1,10 +1,11 @@
 # Design
 
-Skills for app UI: first make a screen look designed, then make it feel finished.
+Skills for app UI and information design: make screens feel finished and evidence exhibits answer real questions.
 ux-animation is the most requested of them.
 
 | Skill | Use it when |
 | --- | --- |
+| [information-design](information-design/) | Research, decks, reports, dashboards and site exhibits need truthful visual forms, metric definitions and whole-document review |
 | [unslop](unslop/) | A screen looks AI-generated and you want it to look designed |
 | [polish](polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
 | [ux-animation](ux-animation/) | Your interface works but doesn't feel good yet, on the web, a phone or a tablet: taps, menus, modals and page changes that should move with intent |

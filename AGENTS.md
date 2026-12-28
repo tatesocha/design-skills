@@ -5,7 +5,7 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 
 ## Where things go
 
-- `skills/<shelf>/<name>/`: the 25 core skills on five shelves (`design`, `drops`, `editing`, `qol`, `studio`). Each has
+- `skills/<shelf>/<name>/`: the 26 core skills on five shelves (`design`, `drops`, `editing`, `qol`, `studio`). Each has
   `SKILL.md` for the agent, `README.md` for people, `examples/` for pictures, and `references/`, `scripts/` or `kit/` for
   the rest. The folder name is the `name` in `SKILL.md`. Each shelf has a README listing its skills by when to use them.
 - `vendor/<source>/`: collections copied from other repositories, each with its `LICENSE` (and `NOTICE.md` where the
@@ -34,6 +34,10 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 - Every skill on design, editing, qol and studio has `evals/` (two `trigger-*`, one `no-trigger-*`, one `outcome-*`). After
   changing a description or a rule, run `node scripts/eval.mjs <skill>` from a terminal signed in to Claude Code.
 - `scripts/copies.json` lists files that must stay identical copies of one source; change the source and copy it across.
+
+## Evidence exhibits across formats
+
+For any data, metrics or explanatory figures in research, reports, decks, dashboards or sites, read [information-design](skills/design/information-design/SKILL.md) before choosing a form. Keep the exhibit ledger, honest evidence semantics, complete document visual sweep and fresh reviewer receipt. Do not let a marketing-only visual convention override source captions or accessibility. The checker is structural only; missing required proof is HOLD.
 
 ## Before you hand back a change
 

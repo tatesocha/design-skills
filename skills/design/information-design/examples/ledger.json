@@ -1,0 +1,73 @@
+{
+  "artifact_id": "synthetic-worked-example",
+  "revision": "v1",
+  "exhibits": [
+    {
+      "id": "E01",
+      "question": "What happens after a correction?",
+      "takeaway": "The proposed review flow separates acceptance and deployment.",
+      "form": "diagram",
+      "family": "sequence",
+      "reason": "Shows who acts in order.",
+      "evidence": "proposed",
+      "evidence_label": "Proposed workflow, not verified in production.",
+      "sources": [
+        {
+          "label": "Fictional workflow brief",
+          "reference": "Example fixture v1; not production data",
+          "as_of": "2026-12-27"
+        }
+      ],
+      "alt_or_equivalent": "A reviewer accepts a version; independent deployment remains unobserved. Same description appears in caption."
+    },
+    {
+      "id": "E02",
+      "question": "How would per-asset review rates compare?",
+      "takeaway": "Illustrative review rate depends on the denominator, not generation volume.",
+      "form": "chart",
+      "family": "comparison-bar",
+      "reason": "Common zero baseline for two hypothetical rates.",
+      "evidence": "hypothetical",
+      "evidence_label": "Worked example, fictional values.",
+      "sources": [
+        {
+          "label": "Synthetic input note",
+          "reference": "Example only; no actual brand data",
+          "as_of": "2026-12-27"
+        }
+      ],
+      "alt_or_equivalent": "Hypothetical values and their denominators are provided in accompanying example table.",
+      "measure": {
+        "unit": "percent of eligible deliverables",
+        "population": "fictional eligible deliverables",
+        "grain": "per deliverable",
+        "period": "example period",
+        "aggregation": "eligible accepted divided by eligible attempted",
+        "missing": "unknown remains excluded and reported",
+        "uncertainty": "illustrative inputs, no empirical interval",
+        "kind": "ratio",
+        "scale": "zero-baseline",
+        "numerator": "accepted eligible deliverables",
+        "denominator": "all eligible attempted deliverables"
+      }
+    },
+    {
+      "id": "E03",
+      "question": "Can we claim deployment?",
+      "takeaway": "Not observed in the example.",
+      "form": "table",
+      "family": "receipt",
+      "reason": "Exact state and missing proof are clearer as a record.",
+      "evidence": "unknown",
+      "evidence_label": "Not observed",
+      "sources": [
+        {
+          "label": "Fictional receipt",
+          "reference": "Example fixture v1",
+          "as_of": "2026-12-27"
+        }
+      ],
+      "alt_or_equivalent": "Status is written as Not observed in plain text."
+    }
+  ]
+}
