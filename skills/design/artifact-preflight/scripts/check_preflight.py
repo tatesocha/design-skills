@@ -303,6 +303,8 @@ def validate_creative_examples(plan, receipt, checks, outputs, errors, required)
                 errors.append(f"{sid}: illustrative render must be explicitly identified")
             if row.get("cleared_photo_available") is True and source == "authorized-photoreal-render" and not text(row.get("source_choice_reason")):
                 errors.append(f"{sid}: explain using a render instead of the available cleared photograph")
+            if not text(row.get("optical_brief")):
+                errors.append(f"{sid}: freeze appropriate exposure, focus, contrast and scene context")
             targets = row.get("detail_targets")
             if (not coverage(targets) or any(k not in CREATIVE_DETAIL for k in targets)
                     or "lighting" not in targets or not text(row.get("detail_relevance"))):
@@ -323,6 +325,8 @@ def validate_creative_examples(plan, receipt, checks, outputs, errors, required)
         if mode == "photographic-final":
             if obs.get("visual_form") != "photographic" or obs.get("natural_texture_lighting") is not True or obs.get("proportions_ok") is not True:
                 errors.append(f"{sid}: cartoon, wireframe, plastic retouch or unresolved photographic fidelity is HOLD")
+            if obs.get("optical_context_ok") is not True or not text(obs.get("optical_observation")):
+                errors.append(f"{sid}: unresolved focus, exposure, contrast or edge/background transitions")
             if source == "authorized-photoreal-render" and obs.get("representation_label_visible") is not True:
                 errors.append(f"{sid}: illustrative render label not visible")
             if obs.get("detail_view") != "100-percent-native-pixels" or not text(obs.get("detail_crop_ref")):

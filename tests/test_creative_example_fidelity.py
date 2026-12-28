@@ -28,7 +28,8 @@ def add(p,r,mode="photographic-final",subject="product"):
     row=dict(id="example",output="asset",mode=mode,subject=subject,surface="page 12 example",publication_size="612x792 pt / example crop",source_kind="owner-cleared-photo",source_ref="fictional photo",rights_ref="fictional owner clearance",cleared_photo_available=True)
     obs=dict(id="example",visual_reviewer="new visual reviewer",publication_size=row["publication_size"],final_size_capture_ref="fictional placement",observed="fixture only",crop_ok=True,placeholder_free=True,visual_form="photographic",natural_texture_lighting=True,proportions_ok=True,detail_view="100-percent-native-pixels",detail_crop_ref="fictional crop")
     if mode=="photographic-final":
-        row.update(detail_targets=["lighting","fabric" if subject=="human" else "material"],detail_relevance="Actual relevant visible detail, not forced pores at small scale")
+        row.update(optical_brief="Everyday ambient exposure and practical focus",detail_targets=["lighting","fabric" if subject=="human" else "material"],detail_relevance="Actual relevant visible detail, not forced pores at small scale")
+        obs.update(optical_context_ok=True,optical_observation="Fixture only, practical focus and natural edges")
         obs["detail_observations"]={k:"fixture observation" for k in row["detail_targets"]}
     else:
         row.update(source_kind="original-schematic",mechanics_reason="Explain sequence only",schematic_label="Illustrative mechanism")
@@ -60,15 +61,16 @@ class CreativeExamples(unittest.TestCase):
     def test_finished_example_cannot_be_placeholder_or_cartoon(self):
         for visual in ("cartoon","wireframe","schematic","placeholder"):
             self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update(visual_form=visual)))
-        for key in ("placeholder_free","natural_texture_lighting","proportions_ok","crop_ok"):
+        for key in ("placeholder_free","natural_texture_lighting","proportions_ok","crop_ok","optical_context_ok"):
             self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update({key:False})))
         self.assert_hold(self.cli(lambda p,r:p["creative_examples"]["items"][0].update(source_kind="original-schematic"),flag=False))
     def test_exact_publication_size_and_native_detail(self):
-        for key,bad in (("final_size_capture_ref",""),("publication_size","other size"),("detail_view","interpolated zoom"),("detail_crop_ref",""),("observed","")):
+        for key,bad in (("final_size_capture_ref",""),("publication_size","other size"),("detail_view","interpolated zoom"),("detail_crop_ref",""),("observed",""),("optical_observation","")):
             self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update({key:bad})))
         self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0]["detail_observations"].pop("material")))
         self.assert_hold(self.cli(lambda p,r:r["creative_examples"]["items"][0].update(visual_reviewer="AUTHOR")))
         self.assert_hold(self.cli(lambda p,r:p["creative_examples"]["items"][0].update(rights_ref="")))
+        self.assert_hold(self.cli(lambda p,r:p["creative_examples"]["items"][0].update(optical_brief="")))
     def test_human_detail_relevance_and_legitimate_schematic(self):
         self.assertEqual(self.cli(subject="human")[0],0)
         def no_detail(p,r):
