@@ -148,7 +148,126 @@ def validate_redesign(plan, receipt, checks, errors, required):
     if len(units) != len(set(units)) or set(units) != set(inventory):
         errors.append("redesign: required redesign-delta coverage must match inventory exactly")
 
-def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False):
+
+# Landing narrative is a reported comprehension/visual review, not a new renderer.
+LANDING_ROLES = ("offer", "explanation", "proof", "action", "reference")
+LANDING_VISUALS = ("product-ui", "diagram", "document", "comparison", "photo", "table", "none", "decorative")
+LANDING_STATES = ("actual", "example", "proposed", "not-applicable")
+LANDING_VIEWS = ("desktop-1440x900", "mobile-390x844")
+LANDING_QUESTIONS = ("what", "who", "outcome", "next-action", "evidence-status")
+LANDING_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+LANDING_PATH = re.compile(r"^/(?:[A-Za-z0-9_.~-]+/)*[A-Za-z0-9_.~-]*$")
+
+def landing_path(value):
+    return (isinstance(value, str) and LANDING_PATH.fullmatch(value) is not None
+            and all(segment not in (".", "..") for segment in value.split("/")))
+
+def validate_landing(plan, receipt, checks, outputs, errors, required):
+    if not (required or "landing_narrative" in plan or "landing_narrative" in receipt):
+        return
+    spec = plan.get("landing_narrative")
+    actual = receipt.get("landing_narrative")
+    if not isinstance(spec, dict) or not isinstance(actual, dict):
+        errors.append("landing: frozen narrative and actual observations required")
+        return
+    sections = objects(spec.get("sections"), "landing sections", errors)
+    observed = objects(actual.get("sections"), "landing observations", errors)
+    expected_units = {}
+    routes = {}
+    for sid, row in sections.items():
+        oid, route = row.get("output"), row.get("route")
+        if not (isinstance(oid, str) and LANDING_ID.fullmatch(oid) and LANDING_ID.fullmatch(sid)
+                and oid in outputs and outputs[oid].get("kind") == "web" and landing_path(route)):
+            errors.append(f"{sid}: landing section needs unambiguous IDs and absolute internal route")
+            continue
+        group = routes.setdefault((oid, route), [])
+        group.append(row)
+        for v in LANDING_VIEWS:
+            expected_units.setdefault(oid, set()).add(f"{sid}/{v}")
+        role, visual, status = row.get("role"), row.get("visual"), row.get("evidence_status")
+        if role not in LANDING_ROLES or visual not in LANDING_VISUALS or status not in LANDING_STATES:
+            errors.append(f"{sid}: invalid narrative role, visual or evidence status")
+        for k in ("question", "takeaway", "next_step"):
+            if not text(row.get(k)):
+                errors.append(f"{sid}: missing landing {k}")
+        if role == "proof" and (visual in ("none", "decorative") or status == "not-applicable"):
+            errors.append(f"{sid}: proof requires meaningful evidence visual and explicit status")
+        if status != "not-applicable" and not text(row.get("source_ref")):
+            errors.append(f"{sid}: evidence source/context missing")
+        if role == "reference" and not text(row.get("detail_destination")):
+            errors.append(f"{sid}: reference destination required")
+        item = observed.get(sid, {})
+        views = objects(item.get("views"), f"{sid} landing views", errors)
+        if set(views) != set(LANDING_VIEWS):
+            errors.append(f"{sid}: exact desktop/mobile landing views required")
+        for vid, view in views.items():
+            for k in ("capture_ref", "density_report_ref"):
+                if not text(view.get(k)):
+                    errors.append(f"{sid}/{vid}: missing {k}")
+            if view.get("takeaway_visible") is not True or view.get("qualification_visible") is not True:
+                errors.append(f"{sid}/{vid}: hidden takeaway or required qualification")
+            if view.get("next_step_reachable") is not True or view.get("density_stretched") is not False:
+                errors.append(f"{sid}/{vid}: inaccessible next step or stretched density denominator")
+            if role == "proof" and view.get("visual_supports_takeaway") is not True:
+                errors.append(f"{sid}/{vid}: decorative/absent proof cannot pass")
+            if view.get("density") not in ("within", "exception-reviewed"):
+                errors.append(f"{sid}/{vid}: density finding unresolved")
+            elif view.get("density") == "exception-reviewed" and not text(view.get("density_reason")):
+                errors.append(f"{sid}/{vid}: density exception requires rationale")
+    if observed.keys() != sections.keys():
+        errors.append("landing: missing or unexpected section observations")
+    readers = objects(actual.get("readers"), "landing route reviews", errors)
+    route_specs = objects(spec.get("routes"), "landing route answer keys", errors)
+    planned_routes = set()
+    for (oid, route), rows in routes.items():
+        rid = oid + ":" + route  # IDs/paths validated above; separator cannot occur within either.
+        planned_routes.add(rid)
+        if not all(any(r.get("role") == role for r in rows) for role in ("offer", "proof", "action")):
+            errors.append(f"{rid}: route requires offer, meaningful proof and action")
+        if sum(r.get("visual") in ("none", "decorative") and r.get("role") in ("offer", "explanation", "proof") for r in rows) >= 2:
+            errors.append(f"{rid}: repeated selling sections without meaningful visual")
+        key_answers = route_specs.get(rid, {}).get("expected_answers")
+        if not isinstance(key_answers, dict) or set(key_answers) != set(LANDING_QUESTIONS) or not all(text(v) for v in key_answers.values()):
+            errors.append(f"{rid}: frozen comprehension answer key required")
+        # Redundant selling copy is not unique evidence; repeated navigation CTA labels are allowed.
+        takeaways = [r["takeaway"].strip().casefold() for r in rows if text(r.get("takeaway")) and r.get("role") != "action"]
+        if len(set(takeaways)) != len(takeaways):
+            errors.append(f"{rid}: repeated section takeaway")
+        expected_units[oid].update(f"{rid}/{v}" for v in ("outline", "reflow-320", "keyboard", "comprehension"))
+        reader = readers.get(rid, {})
+        for k in ("contact_sheet_ref", "outline_ref", "reflow_ref", "keyboard_ref", "reader_ref"):
+            if not text(reader.get(k)):
+                errors.append(f"{rid}: missing actual {k}")
+        if reader.get("reflow_ok") is not True or reader.get("keyboard_ok") is not True or reader.get("outline_ok") is not True:
+            errors.append(f"{rid}: accessible conversion path not established")
+        answers = reader.get("answers")
+        if not isinstance(answers, dict) or set(answers) != set(LANDING_QUESTIONS):
+            errors.append(f"{rid}: exact independent reader questions required")
+        else:
+            for key, answer in answers.items():
+                if not isinstance(answer, dict) or not text(answer.get("observed")) or answer.get("correct") is not True:
+                    errors.append(f"{rid}: reader did not establish {key}")
+        if not text(reader.get("reader")) or (isinstance(reader.get("reader"), str) and reader["reader"].strip().casefold() == str(plan.get("author")).strip().casefold()):
+            errors.append(f"{rid}: fresh reader required")
+    if route_specs.keys() != planned_routes:
+        errors.append("landing: missing or unexpected route answer key")
+    if readers.keys() != planned_routes:
+        errors.append("landing: missing or unexpected route review")
+    # Required check coverage remains bound to the frozen parent plan and output digest.
+    actual_units = {}
+    for row in checks.values():
+        if row.get("kind") != "landing-narrative" or row.get("required") is not True or not coverage(row.get("coverage")):
+            continue
+        oid = row.get("output")
+        if isinstance(oid, str):
+            actual_units.setdefault(oid, []).extend(row["coverage"])
+    if actual_units.keys() != expected_units.keys() or any(
+        len(actual_units.get(oid, [])) != len(set(actual_units.get(oid, []))) or set(actual_units.get(oid, [])) != units
+        for oid, units in expected_units.items()
+    ):
+        errors.append("landing: required landing-narrative coverage must match route/section observations")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -225,6 +344,7 @@ def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False):
     for cid in results.keys()-checks.keys():
         errors.append(f"{cid}: unexpected result")
     validate_redesign(plan, receipt, checks, errors, redesign)
+    validate_landing(plan, receipt, checks, outputs, errors, landing_narrative)
     return errors,optional
 
 def main(argv=None):
@@ -234,13 +354,14 @@ def main(argv=None):
     parser.add_argument("--expected-plan-sha256",required=True)
     parser.add_argument("--artifact-root",type=Path)
     parser.add_argument("--redesign",action="store_true",help="Require baseline redesign register and exact observed deltas.")
+    parser.add_argument("--landing-narrative",action="store_true",help="Require landing narrative and actual comprehension report.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)
