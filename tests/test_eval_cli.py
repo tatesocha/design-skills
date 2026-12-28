@@ -19,10 +19,13 @@ TRIGGERS = {
     "trigger-full-site": "fired",
     "trigger-launch-direction": "fired",
     "trigger-public-copy": "fired",
+    "trigger-marketing-sameness": "loaded",
+    "no-trigger-shared-cta": "not-fired",
 }
 OUTCOMES = {
     "outcome-unapproved-claims": "findings",
     "outcome-public-copy-only": "findings",
+    "outcome-distinctiveness-audit": "findings",
 }
 
 
@@ -113,7 +116,10 @@ sys.exit(int(os.environ['FAKE_CLAUDE_EXIT']))
                 self.assert_held(good, code=exitcode)
 
     def test_public_copy_cases_cannot_be_omitted_from_a_complete_report(self):
-        for mode, name in (("triggers", "trigger-public-copy"), ("outcomes", "outcome-public-copy-only")):
+        for mode, name in (("triggers", "trigger-public-copy"), ("outcomes", "outcome-public-copy-only"),
+                           ("triggers", "trigger-marketing-sameness"),
+                           ("triggers", "no-trigger-shared-cta"),
+                           ("outcomes", "outcome-distinctiveness-audit")):
             with self.subTest(mode=mode):
                 missing = report(mode)
                 missing["cases"] = [c for c in missing["cases"] if c["name"] != name]

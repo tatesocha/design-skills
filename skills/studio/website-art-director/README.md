@@ -25,4 +25,4 @@ design-options for interactive comparisons; hero-mockups for first-screen studie
 Planning needs no additional installation. Implementation and production use available project tools within the
 approved scope; browser, device and provider checks are reported only if actually run.
 
-Read the [studio contract](references/studio-contract.md). Original Studio skill, [MIT](LICENSE).
+Read the [studio contract](references/studio-contract.md) and [marketing distinctiveness review](../../design/artifact-preflight/references/marketing-distinctiveness.md) for a brand-family or generic marketing critique. Original Studio skill, [MIT](LICENSE).
