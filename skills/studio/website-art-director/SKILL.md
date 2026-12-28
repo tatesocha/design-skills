@@ -9,6 +9,8 @@ license: MIT
 A direction is a repeatable visual language for a real offer, not a gallery of attractive heroes. The final
 deliverable is a decision and a brief that survive handoff to another agent. Read [the studio contract](references/studio-contract.md).
 
+Recall authorized private [visual preferences](../../design/artifact-preflight/references/visual-preference-library.md) before a new or substantive visual direction; compare actual candidate against frozen scope before handoff. No cross-brand default or implied approval.
+
 ## Public-copy editorial gate (including copy-only changes)
 
 For each new or changed public line, run the [editorial gate in the Studio contract](references/studio-contract.md#public-copy-editorial-gate)

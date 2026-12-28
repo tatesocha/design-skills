@@ -1,0 +1,97 @@
+{
+  "schema": "visual-preferences/v1",
+  "brand_id": "fictional-demo",
+  "revision": 1,
+  "previous_sha256": null,
+  "brand_constraints_ref": "Fictional constraints example — not a real brand",
+  "brand_constraints_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "entries": [
+    {
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "owner_decision_ref": "Fictional owner decision only",
+      "constraint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "linked_constraints": [
+        "Fictional brand design reference"
+      ],
+      "general_override_refs": [],
+      "override_ids": [],
+      "override_reason": null,
+      "supersedes": null,
+      "id": "calm-type",
+      "criterion": "editorial-spacing",
+      "decision_scope": "durable",
+      "verdict": "approved",
+      "why": "Fictional approved heading grouping made the guide easier to scan.",
+      "example_ref": "Fictional approved example pointer (not an image)",
+      "example_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "scope": {
+        "formats": [
+          "pdf"
+        ],
+        "surfaces": [
+          "guide"
+        ],
+        "project_id": "*",
+        "work_revision": null
+      }
+    },
+    {
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "owner_decision_ref": "Fictional owner decision only",
+      "constraint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "linked_constraints": [
+        "Fictional brand design reference"
+      ],
+      "general_override_refs": [],
+      "override_ids": [],
+      "override_reason": null,
+      "supersedes": null,
+      "id": "dense-cards",
+      "criterion": "decorative-card-density",
+      "decision_scope": "durable",
+      "verdict": "rejected",
+      "why": "Fictional repeated cards displaced source qualifications.",
+      "example_ref": "Fictional rejected example pointer (not an image)",
+      "example_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "scope": {
+        "formats": [
+          "pdf"
+        ],
+        "surfaces": [
+          "guide"
+        ],
+        "project_id": "*",
+        "work_revision": null
+      }
+    },
+    {
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "owner_decision_ref": "Fictional owner decision only",
+      "constraint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "linked_constraints": [
+        "Fictional brand design reference"
+      ],
+      "general_override_refs": [],
+      "override_ids": [],
+      "override_reason": null,
+      "supersedes": null,
+      "id": "single-cover",
+      "criterion": "cover-image",
+      "decision_scope": "one-off",
+      "verdict": "approved",
+      "why": "Fictional choice applied only to this brief, not future work.",
+      "example_ref": "Fictional one-off pointer (not an image)",
+      "example_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scope": {
+        "formats": [
+          "pdf"
+        ],
+        "surfaces": [
+          "guide"
+        ],
+        "project_id": "fictional-project",
+        "work_revision": "cccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  ]
+}
