@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Original information-design skill: evidence-led visual choice across reports, decks, dashboards and websites; portable exhibit ledger and structural checker, semantic/uncertainty/accessibility gates, whole-document visual review and no default repeated dashboard-card figures. No dependencies or vendored content.
+
 - Studio editorial gate: review each new or changed public website line in context, even copy-only edits;
   retain a diff-aware copy-lint advisory, independent evidence and explicit holds without forcing a redesign.
 

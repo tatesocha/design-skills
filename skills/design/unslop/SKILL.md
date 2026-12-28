@@ -182,3 +182,5 @@ How to choose and generate scenes and objects is in [references/visuals.md](refe
 3. Name the one choice a competitor couldn't paste. No answer means the moment isn't done. (Truly neutral screen: name the choice that comes from this screen's job, not from its styling.)
 4. Delete one more thing. If something breaks, put it back and stop.
 5. Compare with the audit list and report the direction, what changed per pass, and any prompt you wrote.
+
+For evidence-bearing figures across research, reports, decks, dashboards or sites, start with [information-design](../information-design/SKILL.md) to establish the evidence and form; use unslop on the resulting whole artifact as well as individual exhibits.

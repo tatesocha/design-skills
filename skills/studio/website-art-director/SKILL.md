@@ -57,3 +57,5 @@ motion intent per scene to website-motion-developer. A production handoff cannot
 name the visible result, fallback, and the user's action it must support. If the task ends at art direction,
 stop there. Use existing independent review and real browser checks when someone builds; do not report them
 as completed based on these studies.
+
+For research publications, metrics, or explanatory exhibits on a site, run [information-design](../../design/information-design/SKILL.md) as the evidence and whole-document visual gate before release. Keep research sources and captions even when a marketing visual would omit them.

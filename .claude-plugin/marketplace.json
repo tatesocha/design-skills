@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "design",
-      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots, plus posters and stamps that look printed",
+      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots, plus posters and stamps that look printed, and evidence-led information design",
       "source": "./skills",
       "strict": false,
       "skills": [
@@ -22,7 +22,8 @@
         "./design/store-screenshots",
         "./design/color-analysis",
         "./design/create-graphics",
-        "./design/design-options"
+        "./design/design-options",
+        "./design/information-design"
       ]
     },
     {
