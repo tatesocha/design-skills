@@ -155,6 +155,12 @@ LANDING_VISUALS = ("product-ui", "diagram", "document", "comparison", "photo", "
 LANDING_STATES = ("actual", "example", "proposed", "not-applicable")
 LANDING_VIEWS = ("desktop-1440x900", "mobile-390x844")
 LANDING_QUESTIONS = ("what", "who", "outcome", "next-action", "evidence-status")
+LANDING_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+LANDING_PATH = re.compile(r"^/(?:[A-Za-z0-9_.~-]+/)*[A-Za-z0-9_.~-]*$")
+
+def landing_path(value):
+    return (isinstance(value, str) and LANDING_PATH.fullmatch(value) is not None
+            and all(segment not in (".", "..") for segment in value.split("/")))
 
 def validate_landing(plan, receipt, checks, outputs, errors, required):
     if not (required or "landing_narrative" in plan or "landing_narrative" in receipt):
@@ -170,8 +176,9 @@ def validate_landing(plan, receipt, checks, outputs, errors, required):
     routes = {}
     for sid, row in sections.items():
         oid, route = row.get("output"), row.get("route")
-        if not isinstance(oid, str) or oid not in outputs or outputs[oid].get("kind") != "web" or not text(route):
-            errors.append(f"{sid}: landing section needs web output and route")
+        if not (isinstance(oid, str) and LANDING_ID.fullmatch(oid) and LANDING_ID.fullmatch(sid)
+                and oid in outputs and outputs[oid].get("kind") == "web" and landing_path(route)):
+            errors.append(f"{sid}: landing section needs unambiguous IDs and absolute internal route")
             continue
         group = routes.setdefault((oid, route), [])
         group.append(row)
@@ -213,7 +220,7 @@ def validate_landing(plan, receipt, checks, outputs, errors, required):
     route_specs = objects(spec.get("routes"), "landing route answer keys", errors)
     planned_routes = set()
     for (oid, route), rows in routes.items():
-        rid = oid + ":" + route
+        rid = oid + ":" + route  # IDs/paths validated above; separator cannot occur within either.
         planned_routes.add(rid)
         if not all(any(r.get("role") == role for r in rows) for role in ("offer", "proof", "action")):
             errors.append(f"{rid}: route requires offer, meaningful proof and action")

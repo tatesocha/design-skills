@@ -99,3 +99,42 @@ class LandingNarrative(unittest.TestCase):
         self.assertEqual(self.cli(lambda p,r:r["landing_narrative"]["readers"][0].update(reader="AUTHOR"))[0],1)
         self.assertEqual(self.cli(lambda p,r:r["landing_narrative"]["readers"].clear())[0],1)
         self.assertEqual(self.cli(lambda p,r:r["landing_narrative"]["readers"][0]["answers"].pop("what"),flag=False)[0],1)
+
+    def test_unambiguous_route_and_output_ids(self):
+        for value in ("https://example.test/", "home", "//example.test", "/x?query=y", "/x#frag", "/a/../x", "/a/./x", "/a//b", "/a:b", "/a%2fb", "/a\\b", "/a b"):
+            with self.subTest(route=value):
+                self.assertEqual(self.cli(lambda p,r:p["landing_narrative"]["sections"][0].update(route=value))[0],1)
+        for value in ("web:other", "web/other", "web other"):
+            with self.subTest(output=value):
+                self.assertEqual(self.cli(lambda p,r:(p["outputs"][0].update(id=value),p["landing_narrative"]["sections"][0].update(output=value)))[0],1)
+        self.assertEqual(self.cli(lambda p,r:p["landing_narrative"]["sections"][0].update(id="hero/variant"))[0],1)
+    def test_multiple_routes_and_outputs_exact_coverage(self):
+        def multi(p,r):
+            for oid,route,prefix in (("web","/enterprise/","ent"),("other","/enterprise/","other")):
+                if oid=="other":
+                    out=copy.deepcopy(p["outputs"][0]);out.update(id=oid,path="other.html");p["outputs"].append(out)
+                    for checkrow,resultrow in zip(list(p["checks"][:6]),list(r["results"][:6])):
+                        q=copy.deepcopy(checkrow);q.update(id=oid+"-"+q["id"],output=oid);p["checks"].append(q)
+                        a=copy.deepcopy(resultrow);a.update(id=q["id"],output=oid);r["results"].append(a)
+                first=p["landing_narrative"]["sections"][:4];first_actual=r["landing_narrative"]["sections"][:4]
+                ids=[]
+                for x,y in zip(first,first_actual):
+                    a=copy.deepcopy(x);a.update(id=prefix+"-"+x["id"],output=oid,route=route)
+                    b=copy.deepcopy(y);b.update(id=a["id"]);ids.append(a["id"])
+                    p["landing_narrative"]["sections"].append(a);r["landing_narrative"]["sections"].append(b)
+                route_id=oid+":"+route
+                route_spec=copy.deepcopy(p["landing_narrative"]["routes"][0]);route_spec.update(id=route_id);p["landing_narrative"]["routes"].append(route_spec)
+                reader=copy.deepcopy(r["landing_narrative"]["readers"][0]);reader.update(id=route_id);r["landing_narrative"]["readers"].append(reader)
+                units=[sid+"/"+v for sid in ids for v in ("desktop-1440x900","mobile-390x844")]+[route_id+"/"+v for v in ("outline","reflow-320","keyboard","comprehension")]
+                q=copy.deepcopy(p["checks"][6]);q.update(id=prefix+"-narrative",output=oid,coverage=units);p["checks"].append(q)
+                a=copy.deepcopy(r["results"][6]);a.update(id=q["id"],output=oid,coverage=units);r["results"].append(a)
+        self.assertEqual(self.cli(multi)[0],0)
+        def wrong_output(p,r):
+            multi(p,r)
+            p["checks"][-1]["output"]="web"
+            r["results"][-1]["output"]="web"
+        self.assertEqual(self.cli(wrong_output)[0],1)
+        def conflated_readers(p,r):
+            multi(p,r)
+            r["landing_narrative"]["readers"][-1]["id"]="web:/enterprise/"
+        self.assertEqual(self.cli(conflated_readers)[0],1)
