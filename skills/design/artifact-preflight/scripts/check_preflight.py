@@ -608,7 +608,99 @@ def validate_served_visual(plan, receipt, checks, outputs, errors, required):
     ):
         errors.append("served visual: required route/view coverage must match frozen web output")
 
-def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False, creative_geometry=False, served_visual=False):
+# For affected display headings, freeze actual type review in the same receipt.
+# This validates reported evidence, not pixels or the authenticity of captures.
+HEADING_ROLES = {"wide", "narrow", "zoom", "intermediate"}
+
+def heading_text(value):
+    return " ".join(value.split()) if text(value) else None
+
+def heading_lines(value):
+    return isinstance(value, list) and bool(value) and all(text(v) for v in value)
+
+def compact_heading(values):
+    return "".join("".join(v.split()) for v in values)
+
+def validate_heading_review(plan, receipt, checks, outputs, errors, required):
+    if not (required or "heading_review" in plan or "heading_review" in receipt):
+        return
+    items = objects(plan.get("heading_review"), "heading review plan", errors)
+    observations = objects(receipt.get("heading_review"), "heading review observations", errors)
+    by_output = {}
+    for hid, row in items.items():
+        oid, route, copy = row.get("output"), row.get("route"), heading_text(row.get("text"))
+        if (not LANDING_ID.fullmatch(hid) or not isinstance(oid, str) or oid not in outputs
+                or outputs[oid].get("kind") != "web" or not landing_path(route)
+                or not text(row.get("heading_ref")) or copy is None):
+            errors.append(f"{hid}: exact web heading identity and copy required")
+            continue
+        beats = row.get("beats")
+        if not heading_lines(beats) or compact_heading(beats) != compact_heading([copy]):
+            errors.append(f"{hid}: planned semantic beats must retain full copy")
+            beats = []
+        views = objects(row.get("views"), f"{hid} frozen heading views", errors)
+        actual = observations.get(hid, {})
+        seen = objects(actual.get("views"), f"{hid} actual heading views", errors)
+        if seen.keys() != views.keys():
+            errors.append(f"{hid}: missing or unexpected heading renders")
+        roles = set()
+        wide, narrow = [], []
+        semantic_view = False
+        for vid, spec in views.items():
+            role, mode, width, height, zoom = (spec.get(k) for k in ("role", "wrap", "width", "height", "zoom_percent"))
+            unit = f"{hid}/{vid}"
+            if (not LANDING_ID.fullmatch(vid) or not isinstance(role, str) or role not in HEADING_ROLES
+                    or mode not in ("semantic-beats", "reflow")
+                    or any(type(v) is not int or v <= 0 for v in (width, height, zoom))):
+                errors.append(f"{unit}: invalid heading viewport, zoom, role or wrap policy")
+                continue
+            roles.add(role)
+            if role in ("wide", "narrow", "intermediate") and zoom != 100 or role == "zoom" and zoom < 200:
+                errors.append(f"{unit}: normal review at 100%, zoom review at least 200%")
+            if role == "wide":
+                wide.append(width)
+                semantic_view = semantic_view or mode == "semantic-beats"
+            if role == "narrow":
+                narrow.append(width)
+            if role in ("narrow", "zoom") and mode != "reflow":
+                errors.append(f"{unit}: narrow/zoom review must allow accessible reflow")
+            by_output.setdefault(oid, set()).add(unit)
+            obs = seen.get(vid, {})
+            if any(obs.get(k) != spec.get(k) or type(obs.get(k)) is not type(spec.get(k))
+                   for k in ("width", "height", "zoom_percent")):
+                errors.append(f"{unit}: actual heading viewport or zoom differs")
+            if heading_text(obs.get("reading_text")) != copy:
+                errors.append(f"{unit}: reading order or heading copy changed")
+            lines = obs.get("rendered_lines")
+            if not heading_lines(lines) or compact_heading(lines) != compact_heading([copy]):
+                errors.append(f"{unit}: rendered lines must account for all heading text")
+            elif mode == "semantic-beats" and [heading_text(v) for v in lines] != [heading_text(v) for v in beats]:
+                errors.append(f"{unit}: rendered lines do not match frozen semantic beats")
+            for key in ("browser", "font_face", "computed_type_ref", "capture_ref", "detail_crop_ref", "observed"):
+                if not text(obs.get(key)):
+                    errors.append(f"{unit}: missing actual {key}")
+            if (obs.get("meaningful_breaks") is not True or obs.get("glyph_collision") is not False
+                    or obs.get("clipped") is not False or obs.get("reflow_ok") is not True):
+                errors.append(f"{unit}: line rhythm, glyph collision, clipping or reflow unresolved")
+        if not {"wide", "narrow", "zoom"} <= roles or not wide or not narrow or min(wide) <= max(narrow):
+            errors.append(f"{hid}: representative wide, narrow and zoom evidence required")
+        if len(beats) > 1 and not semantic_view:
+            errors.append(f"{hid}: multiple meaningful beats require a declared wide semantic-beat view")
+    if observations.keys() != items.keys():
+        errors.append("heading review: missing or unexpected heading observations")
+    covered = {}
+    for row in checks.values():
+        if row.get("kind") == "heading-review" and row.get("required") is True and coverage(row.get("coverage")):
+            oid = row.get("output")
+            if isinstance(oid, str):
+                covered.setdefault(oid, []).extend(row["coverage"])
+    if covered.keys() != by_output.keys() or any(
+        len(covered.get(oid, [])) != len(set(covered.get(oid, []))) or set(covered.get(oid, [])) != units
+        for oid, units in by_output.items()
+    ):
+        errors.append("heading review: required rendered heading/view coverage must match frozen web outputs")
+
+def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landing_narrative=False, creative_examples=False, creative_geometry=False, served_visual=False, heading_review=False):
     errors=[]; optional=[]
     for key in ("artifact_id","revision","author"):
         if not text(plan.get(key)):
@@ -689,6 +781,7 @@ def validate(plan, receipt, plan_sha, artifact_root=None, redesign=False, landin
     validate_creative_examples(plan, receipt, checks, outputs, errors, creative_examples or creative_geometry or "creative_geometry" in plan or "creative_geometry" in receipt)
     validate_creative_geometry(plan, receipt, checks, outputs, errors, creative_geometry)
     validate_served_visual(plan, receipt, checks, outputs, errors, served_visual)
+    validate_heading_review(plan, receipt, checks, outputs, errors, heading_review)
     return errors,optional
 
 def main(argv=None):
@@ -702,13 +795,14 @@ def main(argv=None):
     parser.add_argument("--creative-examples",action="store_true",help="Require final creative example fidelity and manual publication-size evidence.")
     parser.add_argument("--creative-geometry",action="store_true",help="Require reference-bound component geometry and actual comparison evidence.")
     parser.add_argument("--served-visual",action="store_true",help="Require actual served HTTP and browser style/layout review.")
+    parser.add_argument("--heading-review",action="store_true",help="Require actual display-heading line rhythm and glyph fit evidence.")
     args=parser.parse_args(argv)
     try:
         raw=args.plan.read_bytes()
         actual=digest(raw)
         if not sha(args.expected_plan_sha256) or actual!=args.expected_plan_sha256:
             raise ValueError("plan digest mismatch")
-        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples,args.creative_geometry,args.served_visual)
+        errors,optional=validate(read(raw),read(args.receipt.read_bytes()),actual,args.artifact_root,args.redesign,args.landing_narrative,args.creative_examples,args.creative_geometry,args.served_visual,args.heading_review)
     except (OSError, ValueError, TypeError) as exc:
         errors=[str(exc)];optional=[]
     for val in optional:print("OPTIONAL NOT PASSED:",val)
