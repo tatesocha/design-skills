@@ -1,6 +1,6 @@
 # Phones and tablets
 
-Contents: [before designing](#before-designing) · [showing options](#showing-options) · [layout and touch](#layout-and-touch) · [removing something](#removing-something) · [motion patterns](#motion-patterns) · [motion rules](#motion-rules) · [timing on touch](#timing-on-touch) · [what stays still](#what-stays-still) · [tablet](#tablet) · [checks](#checks)
+Contents: [before designing](#before-designing) · [showing options](#showing-options) · [count the taps](#count-the-taps) · [layout and touch](#layout-and-touch) · [removing something](#removing-something) · [motion patterns](#motion-patterns) · [motion rules](#motion-rules) · [timing on touch](#timing-on-touch) · [what stays still](#what-stays-still) · [tablet](#tablet) · [checks](#checks)
 
 For any phone or tablet screen, native or web, whether you're designing it, changing it, building it or reviewing it. SKILL.md's rules and numbers hold here too. This file adds what touch changes, and where one of those rules bends on a phone it says so.
 
@@ -14,11 +14,27 @@ The aim is that a thing on screen stays the same thing. When someone taps it, it
 
 ## Showing options
 
-When someone has to choose between designs for a phone or tablet, put them on one page that works by thumb, with today's version beside each new one and both moving. The design-options skill has the rest: how many to show, the hard cases, and what to check before it goes out.
+When someone has to choose between designs for a phone or tablet, put them on one page that works by thumb, with today's version beside each new one, both moving, and the tap count on each. The design-options skill has the rest: how many to show, the hard cases, and what to check before it goes out.
+
+## Count the taps
+
+1. **Count today's version** along the path most people take: from the start to the job done, and then to get back. Each tap, hold, swipe or drag counts as one. Typing and scrolling don't, but the tap into a field does.
+2. **The new version needs fewer, or the same.** If it needs more, write down the reason.
+3. **Cut in this order:** do it for them (fill it in, or remember their last answer), do it in place, use a drawer, and only then add a screen.
+4. **Home is one tap from any screen,** a step in the middle of a flow included. Going home never asks whether to discard, because leaving keeps what they had chosen. A drawer or a popup isn't a screen, so it closes first.
+5. **Never cut a tap that confirms** sending, paying, sharing or deleting for good, and never do one of those for them. What was filled in for them (who, where, how much) is in view before that tap, and nothing that costs extra or shares more is chosen for them.
+
+Three things add a tap and are worth it, so they already count as a written reason:
+
+- **The hold before removing something** ([removing something](#removing-something)).
+- **One decision per step** where people weigh options against each other (Hick's law). Let the choice itself move them on where they can go back and change it, so the step costs one tap.
+- **A tap that confirms.** The button that does it is one, with the act named on it ("Pay $40 to Sam"), and it always stays. If today's version then asks a second time, keep that question for anything that can't be taken back, like a payment, a share or a permanent delete. Where Undo can take all of it back, as with a message still held in its Undo window, Undo replaces the second question (question 2).
+
+Cutting a tap never cuts what it did. If a screen goes, everything people could do there still has a place.
 
 ## Layout and touch
 
-- **Change it in place first.** If that can't work, use a drawer over a dimmed screen. A new screen needs a reason, such as a camera, a canvas, a full photo or several steps of making something. A popup (a dialog that stops everything until it's answered) is only for something that can't be undone. Why: each new screen hides what the person was looking at.
+- **Change it in place first.** If that can't work, use a drawer over a dimmed screen. A new screen is the last choice and needs a reason, such as a camera, a canvas, a full photo or several steps of making something. A popup (a dialog that stops everything until it's answered) is only for something that can't be undone. Why: each new screen hides what the person was looking at.
 - **Join controls that belong together.** One capsule or one slim bar beats a row of separate buttons, and a bar can turn into the choices for the thing just tapped. Each control inside it still gets its own 44×44px target.
 - **Groups can open where they stand.** A pile fans out and closes again without leaving the page.
 - **Keep the content in view.** Editing controls sit under the photo, and the whole photo stays visible.
@@ -95,9 +111,10 @@ Some things stay still on purpose:
 
 ## Checks
 
-Run these with the ones in SKILL.md's Verify. In a report, removing sorts under question 2, the motion patterns and rules under 4, layout and tablet under 5, and never losing their place under 6. A review changes nothing, so it runs what it can of the first; the rest are for work you build.
+Run these with the ones in SKILL.md's Verify. In a report, removing sorts under question 2, taps under 6, the motion patterns and rules under 4, layout and tablet under 5, and never losing their place under 6. A review changes nothing, so it runs what it can of the first two; the rest are for work you build.
 
 - [ ] **Every moment of the motion:** look before, during and after it, with a double tap, leaving in mid-air, Reduce Motion, a larger text size and a tablet width.
+- [ ] **Taps:** walk the finished path and count again, there and back. The count matches the one that was agreed.
 - [ ] **Property tests:** any arithmetic or sequence of states (positions, paging, what Undo restores) has one in the project's own test suite, and each new test fails on the old behaviour.
 - [ ] **A second reader:** someone other than the builder has read the change, as well as replaying the motion (Fresh eyes).
 - [ ] **Bugs:** every one found on the way is fixed or logged.

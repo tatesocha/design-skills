@@ -31,7 +31,7 @@ pinned here and checked by `tests/test_copy.py`.
   playbook's link check (`scripts/check_links.py`, with reasoned exceptions in `scripts/link-ignore.json`) and `tests/`.
 - `design-options`, [information-design](skills/design/information-design/) and [artifact-preflight](skills/design/artifact-preflight/) are original additions here and aren't in his collection. The [Studio roles](skills/studio/) are also original additions; preserve them when updating upstream. See [Studio notice](skills/studio/NOTICE.md).
 - `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, toast times (3s, or 6s with an action) in
-  `references/recipes.md`, a shorter description and two evals. `unreasonable-craft` shows a person the best two or
+  `references/recipes.md`, a shorter description and three evals. `unreasonable-craft` shows a person the best two or
   three directions. Keep these when pulling in his changes.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
 - The three generated 3D models in `skills/editing/3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,

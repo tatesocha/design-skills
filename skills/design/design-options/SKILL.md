@@ -27,10 +27,11 @@ When redesigning an existing surface, use the [redesign acceptance register](../
 
 1. Put the options on one interactive page. It works by thumb, because it often gets opened on a phone.
 2. Show today's version beside each new one (on a phone, a tap or a swipe apart), and let both move. Why: a still can't show how a screen feels to use. If nothing exists today, say so.
-3. Mark the suggested option and give its reason in a sentence.
-4. Keep the empty and messy cases a tap away from each option, so the page opens on the choice.
-5. Let them send their pick from the page itself.
-6. Save what wasn't picked as a backup for later testing.
+3. Put the tap count on today's version and on each option (clicks on a laptop): from the start to the job done, and to get back. An option that needs more than today says why. ux-animation's phone and tablet reference has how to count, what to cut first and which taps to keep.
+4. Mark the suggested option and give its reason in a sentence.
+5. Keep the empty and messy cases a tap away from each option, so the page opens on the choice.
+6. Let them send their pick from the page itself.
+7. Save what wasn't picked as a backup for later testing.
 
 ## Before it goes out
 
@@ -40,6 +41,7 @@ Someone who didn't make it (a colleague, or a fresh agent with no context) tries
 - [ ] Every option holds up empty and with the big, messy load, at each size.
 - [ ] They can say back what the user gets from the first line alone.
 - [ ] Everything drawn exists in the product today, and new ideas are only named beside the options.
+- [ ] The tap counts are right when they walk each path themselves, any extra tap has its reason, and no option drops a tap that confirms sending, paying, sharing or deleting for good.
 - [ ] The page works by thumb, everything that looks tappable answers, and a pick can be sent.
 
 Asked only to check a mockup? Change nothing. Say first whether it's ready to send, then list what's missing against these checks, the ones that would lead to a wrong pick first.
