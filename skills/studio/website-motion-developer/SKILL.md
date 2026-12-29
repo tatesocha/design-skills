@@ -43,6 +43,8 @@ missing, simplify it before adding polish.
 
 ## Verify on actual routes
 
+If refreshing an existing route, [redesign acceptance](../../design/artifact-preflight/references/redesign-acceptance.md) requires per-scene before/after evidence: separate header fade, scroll reveals and signature artwork/animation, not one aggregate motion row. Inspect actual trigger, intermediate, settled and reduced-motion states. For affected display headings, use [rendered display-heading review](../../design/artifact-preflight/references/rendered-heading-review.md) and verify readable line breaks, spacing and glyph integrity through transitions; do not hide or clip the heading.
+
 Use the existing test harness; test normal, reduced-motion, keyboard, touch/mobile, resize and rapid interruption.
 Check a failed/slow asset, no animation library execution, back/forward and repeat entry/exit. Compare screenshot
 or frame samples at initial, intermediate and final state; test the CTA and navigation with animation active.

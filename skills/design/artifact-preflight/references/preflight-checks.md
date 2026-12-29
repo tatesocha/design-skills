@@ -16,6 +16,8 @@ Freeze expected artifact identity and coverage first. Never let the artifact or 
 
 List actual fonts/fallbacks by output, verify font files and rights from the established workflow. Freeze the representative character set from the real document: smart quotes, em/en dashes, arrows, fractions, Greek/math, currency signs, accented names and non-Latin language text. If the existing local tool can inspect a cmap or font inventory, use it to identify missing mappings. For PDFs, compare actual visible glyphs and extracted Unicode (or an accessible textual equivalent for graphics), and verify embedding/subsets where required. For actual web/app, wait for loaded fonts and inspect long text with realistic locales; unavailable web fonts cannot be assumed loaded.
 
+For changed web display headings, use [rendered display-heading review](rendered-heading-review.md) for actual semantic-line rhythm at intended wide measure, narrow/zoom reflow, loaded font face and native-pixel collision/clipping review; record computed tracking/leading but do not infer readability from them.
+
 Cmap mappings, PDF text extraction, font embedding and a valid font file are different signals. None alone proves shaping, visibility, reading order or accessibility. Check combining marks, ligatures, right-to-left order and mathematical symbols if present. A deliberate alternative must preserve meaning and licensing. Do not use glyph substitutions merely to pass a visual check; fix the font/export path and re-render affected pages/paths.
 
 ## Accessibility and motion

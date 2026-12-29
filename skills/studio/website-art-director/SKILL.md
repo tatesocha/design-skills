@@ -31,6 +31,8 @@ For a new or substantively revised technical/product marketing landing page, pre
 
 For an observed composition, emphasis, typography or alignment defect, pair [polish](../../design/polish/SKILL.md) and [design-tips](../../drops/design-tips/SKILL.md) via [visual hierarchy](../../design/artifact-preflight/references/visual-hierarchy.md) after selecting the narrative and proof surface. Preserve purposeful visual balance and explicit qualifications; do not treat a narrow copy/link fix as a site redesign.
 
+For a new/changed hero or display heading, plan semantic reading beats and compare actual wide, narrow and zoom rendering via [rendered display-heading review](../../design/artifact-preflight/references/rendered-heading-review.md). Preserve the heading text and check for touching glyphs/clipping; do not compress tracking to force the composition.
+
 For an existing site redesign, start with the [redesign acceptance register](../../design/artifact-preflight/references/redesign-acceptance.md): inventory current rendered states including signature color/motion, distinguish preserve/change/drop in every direction, and obtain specific owner approval before dropping visible behavior. A broad art-direction choice is not a drop approval. Retain it if unapproved; verify actual before/after behavior and record gaps.
 
 - Read the existing DESIGN.md, PRODUCT.md, tokens, current routes, brand and user-approved claims; name the

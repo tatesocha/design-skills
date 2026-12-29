@@ -16,6 +16,8 @@ For reference-bound physical examples, add [creative geometry](creative-geometry
 
 For a changed stylesheet-dependent web template, [served web-template integrity](served-web-template.md) extends the same frozen plan/receipt with `--served-visual` and exact actual HTTP/browser route/view coverage. Record effective CSP, MIME, loaded assets/font faces, computed properties, errors and template comparison, preserving unrelated security directives. No structural PASS claims browser proof.
 
+For applicable hero/display heading edits, use [rendered display-heading review](rendered-heading-review.md) and `--heading-review` on the same frozen plan/receipt. Actual line text, representative widths/zoom, glyph fit, face and evidence references are required. This validates reported evidence, not visual quality.
+
 - `artifact_id`, `revision`, `author` (nonempty strings).
 - `outputs` (nonempty objects: unique id, kind, relative local path, exact lowercase SHA-256). Kind is pdf, deck, web, native, image or video; web/native may be an exported build artifact or archive. A deployed route is a separate actual verification boundary.
 - `checks` (unique check id, output id, kind, required boolean, nonempty ordered coverage list of unique strings) describing actual expected units. For PDF pages/slides use physical indexes; for UI use explicit route/state/viewport/device/normal/reduced mode; for media time ranges/placements. Include all applicable extra checks beyond the minimum.

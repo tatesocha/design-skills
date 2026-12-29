@@ -21,6 +21,8 @@ For final campaign/product/human examples in any published format, use the [crea
 
 For a reference-bound physical product, hardware or other final photographic example, complete the [creative geometry review](references/creative-geometry.md) with `--creative-geometry`. Compare the whole image, final placement crop and actual native detail with the approved reference; count named components and distinguish intentional asymmetry/perspective from errors. Critical unknown or hidden details are HOLD, not fabricated repairs.
 
+For a new or modified web hero/display heading (copy, type, tracking, line height or available width), use [rendered display-heading review](references/rendered-heading-review.md) and `--heading-review`: semantic beats where they fit, responsive reflow, actual loaded face and visible glyph separation, clipping and representative widths/zoom. A narrow type fix can need this review without a full redesign.
+
 For a changed stylesheet-dependent web template, guide or publication, use [served web-template integrity](references/served-web-template.md) and `--served-visual`. Actual served HTTP security headers, MIME and loaded assets plus computed styles, font faces and desktop/mobile layout are mandatory evidence; an HTTP 200 or local source does not prove the browser applied CSS.
 
 Before substantial visual design and affected visual edits, use the authorized private [visual preference library](references/visual-preference-library.md) to recall the brand's applicable approved/rejected examples and reasons; compare actual candidate against frozen recall before release review. Do not conflate one-off selection with durable preference, or store private examples in public Git.
