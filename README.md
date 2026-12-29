@@ -108,7 +108,7 @@ Codex uses `$unslop` instead of the slash.
 | Skill | Use it when |
 | --- | --- |
 | [artifact-preflight](skills/design/artifact-preflight/) | Pair the right skills across formats; verify actual PDF, deck, mobile, site, media and accessibility evidence before handoff |
-| [information-design](skills/design/information-design/) | Research, decks, reports, dashboards and site exhibits need defensible chart, diagram or table choice, metric definitions and whole-document review |
+| [information-design](skills/design/information-design/) | Research, decks, reports, dashboards and operating evidence views need defensible chart, diagram or table choice, metric definitions and whole-document review |
 | [unslop](skills/design/unslop/) | A screen looks AI-generated and you want it to look designed |
 | [polish](skills/design/polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
 | [ux-animation](skills/design/ux-animation/) | Your interface works but doesn't feel good yet, on the web, a phone or a tablet: taps, menus, modals and page changes that should move with intent |

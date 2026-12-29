@@ -37,7 +37,7 @@ A public marketplace of design, marketing and content skills for Claude Code, Co
 
 ## Evidence exhibits across formats
 
-For any data, metrics or explanatory figures in research, reports, decks, dashboards or sites, read [information-design](skills/design/information-design/SKILL.md) before choosing a form. Keep the exhibit ledger, honest evidence semantics, complete document visual sweep and fresh reviewer receipt. Do not let a marketing-only visual convention override source captions or accessibility. The checker is structural only; missing required proof is HOLD.
+For any data, metrics or explanatory figures in research, reports, decks, dashboards or sites, read [information-design](skills/design/information-design/SKILL.md) before choosing a form. Keep the exhibit ledger, honest evidence semantics, complete document visual sweep and fresh reviewer receipt. Do not let a marketing-only visual convention override source captions or accessibility. The checker is structural only; missing required proof is HOLD. For operating maps, forecast versus observed outcomes or evidence relationships, read the [operating evidence views companion](skills/design/information-design/references/operating-evidence-views.md) with the existing information-design lead. Preserve native table/SVG, scoped records, provenance and uncertainty; library install is not implied.
 
 ## Cross-artifact routing and final preflight
 

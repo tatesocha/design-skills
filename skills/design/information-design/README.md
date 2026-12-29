@@ -16,6 +16,7 @@ Add `-g` for every project or copy the folder to your agent's skills directory.
 - Defines evidence, measures, denominators, comparison basis, uncertainty, and accessible alternatives before rendering.
 - Reviews the whole artifact, not just the prettiest page; repeated forms require a comparison rationale.
 - Keeps a portable exhibit ledger, editable source, and honest review holds.
+- Routes operational maps, forecast comparisons and evidence relationships through the [operating evidence views companion](references/operating-evidence-views.md), without prescribing packages.
 
 Read the [skill](SKILL.md), [decision table](references/decision-table.md), [exhibit ledger](references/exhibit-ledger.md), and [sources](references/source-guide.md). Here is a [synthetic ledger](examples/ledger.json) that contains no business or customer data.
 

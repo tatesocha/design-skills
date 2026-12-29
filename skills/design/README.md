@@ -6,7 +6,7 @@ ux-animation is the most requested of them.
 | Skill | Use it when |
 | --- | --- |
 | [artifact-preflight](artifact-preflight/) | Pair skills across formats and check actual exports, glyphs, accessibility, motion and proof boundaries |
-| [information-design](information-design/) | Research, decks, reports, dashboards and site exhibits need truthful visual forms, metric definitions and whole-document review |
+| [information-design](information-design/) | Research, decks, reports, dashboards and operating evidence views need truthful visual forms, metric definitions and whole-document review |
 | [unslop](unslop/) | A screen looks AI-generated and you want it to look designed |
 | [polish](polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
 | [ux-animation](ux-animation/) | Your interface works but doesn't feel good yet, on the web, a phone or a tablet: taps, menus, modals and page changes that should move with intent |
