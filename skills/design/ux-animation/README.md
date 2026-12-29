@@ -17,7 +17,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Asks whether something should move at all, and makes every tap answer at once
 - Picks how it moves: easing, duration, origin, stagger, arcs and springs
 - Checks that people can find, hit and choose what you built, and get to the end of the task
-- Handles phones and tablets: what opens in place, how removing works by touch, what follows the finger
+- Handles phones and tablets: how many taps a job takes, what opens in place, how removing works by touch, what follows the finger
 - Scrubs each animation slowly, interrupts it halfway and turns motion off before it calls it done
 
 ## Try it
@@ -92,7 +92,8 @@ It also carries more laws of UX, for how a screen groups and how a flow ends:
 
 [references/mobile.md](references/mobile.md) has the rules for touch screens, native or web:
 
-- [Before designing](references/mobile.md#before-designing) and [showing options](references/mobile.md#showing-options)
+- [Before designing](references/mobile.md#before-designing), [showing options](references/mobile.md#showing-options)
+  and [counting the taps](references/mobile.md#count-the-taps)
 - [Layout and touch](references/mobile.md#layout-and-touch) and
   [removing something](references/mobile.md#removing-something)
 - [Motion patterns](references/mobile.md#motion-patterns), [motion rules](references/mobile.md#motion-rules) and

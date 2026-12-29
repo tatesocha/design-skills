@@ -14,7 +14,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 - Looks at three products that do it well, and at what their own users dislike
 - Draws two or three options with one suggested, each shown empty, overloaded, and at every size on its own terms
-- Puts them on one page beside today's version, where a pick can be sent, after someone else has tried to break it
+- Puts them on one page beside today's version, each with its tap count, where a pick can be sent, after someone else has tried to break it
 
 ## Try it
 
