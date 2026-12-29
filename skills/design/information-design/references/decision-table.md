@@ -11,6 +11,7 @@
 | What is associated with what? | Scatter plot, direct labels and sample size | Causal arrow or trendline presented as proof |
 | What accounts for movement between totals? | Waterfall/bridge for additive components; reconcile totals | Stacking overlapping causes or percentages |
 | What flows between states? | Sankey for measured conserved flow; sequence/swimlane or labeled process for conceptual workflow | Width implies magnitude without actual quantities |
+| Where are relevant locations or measured adjacency? | Scoped location/zone table first; native schematic or map with documented units and source when geography changes a decision | Decorative tiles, guessed locations, unapproved geometry or movement treated as completion |
 | Which entities depend on each other? | Directed lineage graph with labeled relationships and version/identity; tree only for real hierarchy | Same-sized boxes with arrows that conceal relationship meaning |
 | Who acts, in which order? | Sequence/swimlane with owners, actions and boundaries | Fake screenshot of a dashboard or a ribbon of anonymous steps |
 | What is allowed to change? | State-transition diagram or compact decision table with guards and held cases | Approval represented as arbitrary model score |
