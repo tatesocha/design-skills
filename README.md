@@ -43,7 +43,7 @@ cover additional formats, tasks, and situations. [Workflow modes](WORKFLOW.md) d
 
 ## Original work
 
-[Worked Studio exercise](examples/studio-operator/README.md): the same fictional planning decision in two source treatments with actual desktop/mobile rendering and interaction evidence. [Controlled design benchmark](benchmarks/design/README.md): ten fixed briefs and three comparison arms; no measured results yet.
+[Worked Studio exercise](examples/studio-operator/README.md): the same fictional planning decision in two source treatments with actual desktop/mobile rendering and interaction evidence. [Controlled design benchmark](benchmarks/design/README.md): the registered ten-brief, three-arm study remains unexecuted. A [separate rendered three-arm pilot](benchmarks/design/pilot-b01/README.md) provides actual browser checks and AI visual observations, not human preference or measured general superiority.
 
 [Studio](skills/studio/) has three distinct roles: art direction, creative asset production and website motion.
 The [shared contract](skills/studio/website-art-director/references/studio-contract.md) carries approved direction,

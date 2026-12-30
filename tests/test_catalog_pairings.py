@@ -73,3 +73,15 @@ class PublicCatalog(unittest.TestCase):
             self.assertEqual(capture["sha256"],hashlib.sha256((root/capture["file"]).read_bytes()).hexdigest())
             key=Path(capture["file"]).stem+"-no-preference-closed.png"
             self.assertEqual(capture["source_png_sha256"],all_pngs[key])
+
+
+    def test_feedback_pairing_rows_share_one_contiguous_table(self):
+        path=ROOT/"skills/design/artifact-preflight/references/feedback-cases.md"
+        lines=path.read_text().splitlines()
+        def contiguous(candidate):
+            rows=[i for i,line in enumerate(candidate) if line.startswith("|")]
+            return len(rows)>3 and rows==list(range(rows[0],rows[-1]+1)) and all(candidate[i].endswith("|") for i in rows)
+        self.assertTrue(contiguous(lines), "A blank line splits feedback rows out of the rendered table")
+        rows=[i for i,line in enumerate(lines) if line.startswith("|")]
+        for boundary in rows[1:]:
+            self.assertFalse(contiguous(lines[:boundary]+[""]+lines[boundary:]))
