@@ -19,6 +19,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Checks that people can find, hit and choose what you built, and get to the end of the task
 - Handles phones and tablets: how many taps a job takes, what opens in place, how removing works by touch, what follows the finger
 - Scrubs each animation slowly, interrupts it halfway and turns motion off before it calls it done
+- Uses the [component adoption companion](references/component-adoption.md) to compare a native interaction with one rights-cleared external alternative before adoption
 
 ## Try it
 

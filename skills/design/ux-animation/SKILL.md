@@ -14,6 +14,7 @@ For new or materially changed AI-assisted decisions, approval, uncertainty or re
 ## Run it
 
 1. **Match the stack.** Find what the project already animates with (CSS transitions, Tailwind, Motion as `motion` or `framer-motion`, React Spring, WAAPI) and write in that. State changes stay CSS transitions. Where Motion is installed, use it only for what CSS can't do: animating an element out as it unmounts, layout changes, and springs that follow a finger. A change a CSS transition can do never pulls in a library, and a project that has Motion never gets a hand-written spring. Why: two systems animating the same kind of change drift apart in timing and in how they handle interruption.
+   If selecting an external UI library, primitive or example, use the [component adoption companion](references/component-adoption.md): compare the existing/native path, pin the exact rights and scope, retain behavior and test the real interaction. A reference is not permission to install or copy.
 2. **List the interactions** in scope. For each one, write what starts it (pointer, touch, keyboard, network, scroll), how often one person sets it off in a day, and what it has to tell them. Then cut, or in a review flag, every element and step that doesn't serve the task (Occam's razor, question 6) before polishing anything. Why: how often decides question 1, what it tells decides what the motion has to show, and polishing something that's about to be deleted is wasted work.
 3. **Walk questions 1–6** for every interaction. Each subsection says when it applies; skip one that nothing in scope can trigger (nothing travels across the screen, so no Arcs).
 4. **Name the numbers.** Durations, curves and springs live in named tokens (custom properties, the theme, or one constants file), every animation uses them, and elements that behave alike share them. A sequence of three or more stages gets a storyboard ([storyboards](references/techniques.md#storyboards)). Why: a number nobody can find is a number nobody tunes, and two durations 20ms apart read as a mistake.
@@ -318,6 +319,23 @@ People spend most of their time in other products and expect yours to work the s
 ### Postel's law
 
 Accept messy input and give back one clean format. A date picked from a range you know (a delivery day, a booking) uses a picker limited to valid days. Anything people type from what they already know (a birthday, a phone or card number, an email) is a text field that parses every common form: "15 jan 2026", "2026-01-15" and "1/15/26" in their locale, numbers with spaces, dashes or brackets, emails with stray spaces or capitals, pasted values with trailing whitespace. Free-form values show back normalized on blur ("Thursday, 15 January 2026"). Validate on blur or submit, never while someone is still typing a field for the first time; once an error shows, re-check on every keystroke so it clears the moment it's fixed. When parsing truly fails, keep what they typed and name the format that works, with an example. Why: a strict format moves your work onto the person.
+
+**Composition-safe text entry.** This applies to custom Enter-to-submit/send/search handlers, not every native
+one-field form. A key that confirms an in-progress input method editor (IME) candidate is editing, not consent:
+never submit, search, clear or lose the composed text. Check native event composition state (including through
+framework event wrappers) and the affected-browser Enter/229 compatibility case; don't treat 229, Process or
+Unidentified as a command. Keep the composition state and native editing behavior intact. Only a separate,
+deliberate Enter after composition can trigger the custom action once. Ignore held-key repeat, preserve the
+chosen modifier policy and multiline newline path, and keep the visible submit control usable by pointer,
+touch and keyboard. Preserve native validation and don't trigger a second submit via the default form action.
+Never submit on compositionend.
+
+Test Korean, Japanese and Chinese candidate confirmation separately, a subsequent Enter, held key, intentional
+modifier/newline, normal paste and explicit submit, with rejected/invalid inputs still present. An event-level
+fixture is not a physical IME test: actual target browser, OS, input method and versions remain HOLD if not
+observed. See the pinned [IME composition reference](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/docs/ime-composition.md)
+for an upstream technical example; do not import its code or whole skill.
+
 
 ## 6. Can people finish?
 
