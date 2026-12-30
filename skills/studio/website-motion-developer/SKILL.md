@@ -41,6 +41,10 @@ promise universal thresholds or field Core Web Vitals from one local trace. Avoi
 content for network and main-thread time. If the scene exceeds the agreed budget or a usable fallback is
 missing, simplify it before adding polish.
 
+When a proposed scene uses an external component or animation library, read the
+[component adoption companion](../../design/ux-animation/references/component-adoption.md) before selection.
+Use the same scene budget and actual baseline; a catalog or paid demo is not a dependency approval or proof.
+
 ## Verify on actual routes
 
 If refreshing an existing route, [redesign acceptance](../../design/artifact-preflight/references/redesign-acceptance.md) requires per-scene before/after evidence: separate header fade, scroll reveals and signature artwork/animation, not one aggregate motion row. Inspect actual trigger, intermediate, settled and reduced-motion states. For affected display headings, use [rendered display-heading review](../../design/artifact-preflight/references/rendered-heading-review.md) and verify readable line breaks, spacing and glyph integrity through transitions; do not hide or clip the heading.

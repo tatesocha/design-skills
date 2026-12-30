@@ -15,7 +15,18 @@ Example (fictional): preserving a color transition on desktop and its reduced-mo
 
 ## Actual comparison and one receipt
 
-After building, inspect the same baseline/candidate states and viewport/device/motion modes. Reconcile every frozen item as observed preserve/change/drop (unobserved is HOLD, never synthetic "same"). Record actual before/after screenshots or frame/video links, applicable behavior tests and mismatch. Any unexpected drop or mismatch returns to fix or explicit re-planning/acceptance. Retain prior tests and reproduce regressions at entry points; audit equivalent surfaces. Distinguish source, renderer, device, assistive, release and live verification boundaries. Neither source comparison nor a screenshot proves interactive parity.
+After building, inspect the same baseline/candidate states and viewport/device/motion modes. For an existing operational UI,
+record a matched-state setup before comparing: exact fixture/data revision, ordering, active filters, role,
+selection, scroll position and viewport, including the relevant platform and motion mode. Replay the same
+setup on both builds; deliberately changed inputs or behavior need an explained task impact and the existing
+approved change/drop decision where applicable. Do not make the candidate look better by choosing a different
+dataset, role, scroll point or convenient viewport. Repeat with a second relevant state (for example another
+filter, role or selected item) and verify the approved cue or interaction still works. If the state cannot be
+matched or the secondary path cannot be observed, record the discrepancy and HOLD the parity claim.
+The [pinned reference checklist](https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/examples/review-checklist.md)
+informed this comparison refinement; the existing register, not a new gate, owns the evidence.
+
+Reconcile every frozen item as observed preserve/change/drop (unobserved is HOLD, never synthetic "same"). Record actual before/after screenshots or frame/video links, applicable behavior tests and mismatch. Any unexpected drop or mismatch returns to fix or explicit re-planning/acceptance. Retain prior tests and reproduce regressions at entry points; audit equivalent surfaces. Distinguish source, renderer, device, assistive, release and live verification boundaries. Neither source comparison nor a screenshot proves interactive parity.
 
 Extend the existing [preflight plan and receipt](receipt.md) rather than creating a new release authority:
 
