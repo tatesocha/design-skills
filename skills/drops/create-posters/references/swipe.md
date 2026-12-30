@@ -1,5 +1,7 @@
 # The swipe file: 22 real posters
 
+Contents: Read every poster as one move; What the run has in common; How the NVIDIA poster was made (the making-of).
+
 Quartr posts a poster before big companies' earnings calls. The ones below are the most liked and most shared, mostly
 from the 2026 run (picked 19 Nov 2026). They're by Oliver Hamrin (Quartr co-founder), Haris Cehic and Jacob Titus, who
 say they use Figma and Midjourney: "a mix of photos, vector, overlays, and AI-generated imagery". Their influences:

@@ -33,6 +33,7 @@ pinned here and checked by `tests/test_copy.py`.
 - `ux-animation` gains `references/mobile.md` (phones and tablets), with links to it in `SKILL.md`, toast times (3s, or 6s with an action) in
   `references/recipes.md`, a shorter description and three evals. `unreasonable-craft` shows a person the best two or
   three directions. Keep these when pulling in his changes.
+- Four drops retain their original launch-description YAML verbatim in each `references/launch-description.md`; compact install-time listings, reference contents indexes and fictional routing/outcome fixtures are local additions. Instruction bodies, attribution and vendor snapshots are unchanged. Live routing and outcomes remain to be tested. The animated UX example is not changed unless lossless frame/timing equivalence is established.
 - `scripts/upstream-status.mjs` reports whether upstream has moved past the pinned commit.
 - The three generated 3D models in `skills/editing/3d-explainers/kit/models/` (`head.glb`, `hand-sculpt.glb`,
   `hand.glb`) are removed from the files and from every commit, because this repository is public: fal.ai's terms grant

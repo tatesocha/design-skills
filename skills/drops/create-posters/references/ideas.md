@@ -1,5 +1,7 @@
 # Finding the idea
 
+Contents: 1. Collect the subject's world; 2. Write at least 20 ideas; 3. Score them and keep three; 4. Pick one, then subtract; Ideas that always lose; When the company's world is thin.
+
 The picture is the poster. There's almost no type, so the whole job of being seen falls on one image, and the
 image is only as good as the idea behind it. The NVIDIA team made about 25 well-crafted versions before one worked;
 every reject was beautiful and the wrong idea. Spend your effort here.

@@ -1,5 +1,7 @@
 # Craft
 
+Contents: What the best heroes share; Type system; Headline treatment; Layouts; Colour; Light; Backgrounds; People and objects; Small type; The tells; Variations.
+
 Read this before writing pages and again before reviewing renders. The trees are the default; leave one only for a reason you can name. `headline_note` goes into the prompt word for word, so it holds instructions for the model, not reasons.
 
 ## What the best heroes share

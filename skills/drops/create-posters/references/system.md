@@ -1,5 +1,7 @@
 # The system
 
+Contents: Canvas; Type; The logo (every poster); Words the user gave (only when they gave them); Event posters (only when asked); Layouts; The 2025 look (event posters, only when asked); Finish.
+
 Measured from Quartr's 2026 posters' full-size files (NVIDIA, Nu, Tesla, Hermès). `kit/template/system.css` holds
 every number here, so a poster built from the template is on-system before you touch it. Change a number only for a
 reason you can name.
