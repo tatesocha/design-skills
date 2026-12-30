@@ -66,3 +66,7 @@ Use [receipt-template.json](receipt-template.json) for the slot, check and judgm
 Predeclare before collection: minimum 10 briefs, three repetitions, all 90 planned slots accounted for, two independent human reviewers, no hidden acceptance gate or resource changes. A workflow is a **candidate** for adoption on a brief type only if it improves paired visual judgments or task completion without lowering hard acceptance, factual correctness, accessibility or agreed resource ceiling. A tie is legitimate. No “X% better,” agent score, proof of Apple quality, or publication of gallery as benchmark output without valid measured comparison and independent review. A missing run is not a zero-quality measurement.
 
 References (methods only, original protocol): [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices), especially blind/randomized human comparison and position bias; [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for scoped accessibility checks. No upstream material or proprietary assets copied.
+
+## First separate feasibility diagnostic
+
+The [B01 three-arm rendered pilot](pilot-b01/README.md) retains the same fictional brief, three original source artifacts, actual browser and arm-blind AI visual evidence, a publication-quality defect found in one treatment, and a separate fail-first correction. It is not a registered 90-slot run or a human preference result.

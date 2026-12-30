@@ -1,0 +1,21 @@
+{
+  "id": "B01",
+  "surface": "SaaS homepage",
+  "brand": "Harborline",
+  "audience": "operations lead at a 10\u201350 person service company",
+  "goal": "Understand how the product helps and request a walkthrough",
+  "visual": "Quiet, precise, warm-white and navy, one purposeful accent; original editorial type hierarchy; avoid generic glowing panels",
+  "facts": [
+    "Harborline connects job lists and invoices in one review workspace.",
+    "It catches mismatched references for an owner to review; it does not recover money automatically.",
+    "No live customer results, integrations, testimonials, or pricing supplied."
+  ],
+  "deliverable": "Responsive homepage, local simulated walkthrough request; no external send.",
+  "checks": [
+    "First viewport states audience, problem and next action",
+    "Three distinct explanatory sections: import, compare, review",
+    "Request button opens accessible local form; validation and success labeled simulated",
+    "At 390 and 1440 widths, all core copy and action visible without clipping",
+    "No invented customer claim or logos"
+  ]
+}
