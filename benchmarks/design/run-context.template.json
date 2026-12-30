@@ -1,0 +1,22 @@
+{
+  "schema": "design-benchmark-context-v1",
+  "repository_commit": "REQUIRED_EXACT_GIT_SHA",
+  "model": "REQUIRED_EXACT_MODEL",
+  "harness": "REQUIRED_HARNESS_VERSION",
+  "runtime": "REQUIRED_OS_CPU_RUNTIME",
+  "browser": "REQUIRED_BROWSER_VERSION",
+  "max_model_tokens": 0,
+  "max_agent_turns": 0,
+  "max_tool_calls": 0,
+  "max_wall_seconds": 0,
+  "token_accounting": "REQUIRED_ENFORCEABLE_METHOD_OR_UNKNOWN",
+  "model_seed_support": "REQUIRED_SUPPORTED_OR_UNSUPPORTED",
+  "reviewer_ids": [
+    "REQUIRED_REVIEWER_1",
+    "REQUIRED_REVIEWER_2"
+  ],
+  "artifact_tools": "REQUIRED_EXISTING_LOCAL_TOOLS_ONLY",
+  "network": "disabled",
+  "external_calls": "none",
+  "spend_authorized": false
+}

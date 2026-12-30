@@ -15,7 +15,9 @@
       "lead_when": "Printed-looking poster/stamp as requested.",
       "pair_with": [
         "color-analysis",
-        "artifact-preflight"
+        "artifact-preflight",
+        "creative-production-studio",
+        "information-design"
       ],
       "avoid_when": "Not product grid or generic research charts."
     },
@@ -24,7 +26,10 @@
       "lead_when": "Owner choosing between two or three actionable UI directions.",
       "pair_with": [
         "unslop",
-        "artifact-preflight"
+        "artifact-preflight",
+        "polish",
+        "website-art-director",
+        "ux-animation"
       ],
       "avoid_when": "Do not redesign when user asks a narrow fix."
     },
@@ -35,7 +40,9 @@
         "unslop",
         "polish",
         "artifact-preflight",
-        "color-analysis"
+        "color-analysis",
+        "website-art-director",
+        "creative-production-studio"
       ],
       "avoid_when": "Not a decorative visual or color-only critique. Keep shared scales, label context and intentional balanced comparisons."
     },
@@ -46,7 +53,9 @@
         "ux-animation",
         "artifact-preflight",
         "design-tips",
-        "design-laws"
+        "design-laws",
+        "color-analysis",
+        "unslop"
       ],
       "avoid_when": "Not a new identity or unverified feature implementation. Do not run all pairs or force a single global focal point on balanced evidence."
     },
@@ -55,7 +64,9 @@
       "lead_when": "App Store screenshots and exact output variants.",
       "pair_with": [
         "polish",
-        "artifact-preflight"
+        "artifact-preflight",
+        "design-options",
+        "creative-production-studio"
       ],
       "avoid_when": "Not a general website mockup or automatic submission."
     },
@@ -74,7 +85,10 @@
       "lead_when": "Generic/repetitive visuals or AI-looking composition.",
       "pair_with": [
         "information-design",
-        "polish"
+        "polish",
+        "design-tips",
+        "design-laws",
+        "artifact-preflight"
       ],
       "avoid_when": "Do not discard approved data, assets or brand."
     },
@@ -83,7 +97,9 @@
       "lead_when": "Everyday meaningful native/web state transitions and feedback.",
       "pair_with": [
         "polish",
-        "artifact-preflight"
+        "artifact-preflight",
+        "design-options",
+        "design-laws"
       ],
       "avoid_when": "Not cinematic website motion when studio motion leads."
     },
@@ -128,7 +144,10 @@
       "lead_when": "Poster-like hero directions or mockups before building.",
       "pair_with": [
         "design-options",
-        "color-analysis"
+        "color-analysis",
+        "website-art-director",
+        "creative-production-studio",
+        "artifact-preflight"
       ],
       "avoid_when": "Not actual working product proof or another unasked design."
     },
@@ -220,7 +239,10 @@
         "website-art-director",
         "website-motion-developer",
         "artifact-preflight",
-        "color-analysis"
+        "color-analysis",
+        "information-design",
+        "create-graphics",
+        "store-screenshots"
       ],
       "avoid_when": "Not spend, publishing or changing confirmed source without approval. Do not force poster cropping or recolor approved assets."
     },
@@ -232,7 +254,11 @@
         "creative-production-studio",
         "artifact-preflight",
         "polish",
-        "design-tips"
+        "design-tips",
+        "design-options",
+        "unslop",
+        "hero-mockups",
+        "website-motion-developer"
       ],
       "avoid_when": "Not replacing brand or changing hero when brief asks a small section. No art-direction pass for a routine unrelated fix."
     },
@@ -242,7 +268,9 @@
       "pair_with": [
         "creative-production-studio",
         "polish",
-        "artifact-preflight"
+        "artifact-preflight",
+        "ux-animation",
+        "website-art-director"
       ],
       "avoid_when": "Not everyday UI feedback or unnecessary motion."
     },
@@ -251,7 +279,10 @@
       "lead_when": "Actual final artifact export/verification and review evidence. For requested multi-item owner review or before/after handoff, use the private owner board with actual evidence and explicit pending decisions.",
       "pair_with": [
         "information-design",
-        "polish"
+        "polish",
+        "creative-production-studio",
+        "website-art-director",
+        "ux-animation"
       ],
       "avoid_when": "Not a brainstorming request or source-only proof. Do not turn a board into release authority or publish it automatically."
     }

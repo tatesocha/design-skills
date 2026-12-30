@@ -1,11 +1,16 @@
 # Design skills
 
 [![checks](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/tatesocha/design-skills/actions/workflows/checks.yml)
-[![Skills: 190](https://img.shields.io/badge/skills-190-555)](#install)
+[![27 core + 163 curated skills](https://img.shields.io/badge/skills-190-555)](#skill-catalog)
 
-A curated, tested set of design, marketing and content skills for Claude Code, Codex and any agent that reads
-`SKILL.md`: make UI look designed, review it against Apple's guidelines, build sites with taste, plan and edit video,
-write marketing and social content. One marketplace, ten plugins, with every plugin's structure and links checked on every change.
+An integrated creative studio and skill library for Claude Code, Codex and agents that read
+`SKILL.md`. Start with a single craft, add complementary skills as the work needs them, or run a complete
+Studio workflow from direction to delivered artifact.
+
+**27 core skills** (6 original, 21 adapted) and **163 packaged upstream skills** across ten plugins. The
+original Studio roles, handoff contracts, evaluation infrastructure and artifact preflight distinguish this repository.
+[See the catalog and provenance](CATALOG.md). Automated checks cover structure, links and defined fixtures;
+they are not evidence that every skill improves live model output.
 
 <p align="center">
 <a href="skills/drops/hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
@@ -16,7 +21,74 @@ write marketing and social content. One marketplace, ten plugins, with every plu
 <a href="skills/editing/3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
 </p>
 
+The gallery illustrates the upstream creative range. [Example provenance](EXAMPLES.md) records what is known
+and what has not been recovered; these are not controlled benchmark results.
+
+## Start here
+
+| I want to… | Start with | Add when the work needs it |
+| --- | --- | --- |
+| Improve an existing interface | [unslop](skills/design/unslop/) | Polish, design-tips, design-laws |
+| Refine an already-good interface | [polish](skills/design/polish/) | Color-analysis, UX animation |
+| Design a website from scratch | [website-art-director](skills/studio/website-art-director/) | Creative production, hero mockups, design-options, taste-skill |
+| Produce a whole website or campaign | [Studio](skills/studio/) | Marketing, photo/video production, motion, independent preflight |
+| Design a native app flow | [design-laws](skills/drops/design-laws/) | Apple HIG, design-options, UX animation, polish |
+| Make interface motion feel right | [ux-animation](skills/design/ux-animation/) | Polish, Emil Kowalski motion references |
+| Make App Store screenshots | [store-screenshots](skills/design/store-screenshots/) | Creative production, design-options, polish |
+| Publish a research report or data story | [information-design](skills/design/information-design/) | Studio, copy review, artifact-preflight |
+| Review a finished deliverable | [artifact-preflight](skills/design/artifact-preflight/) | The format-owning skill and only relevant specialists |
+
+These are starting points, not exclusive recipes. [Full pairings and conditional routes](skills/design/artifact-preflight/references/routing.md)
+cover additional formats, tasks, and situations. [Workflow modes](WORKFLOW.md) distinguish quick exploration from production and release.
+
+## Original work
+
+[Worked Studio exercise](examples/studio-operator/README.md): the same fictional planning decision in two source treatments (render verification pending). [Controlled design benchmark](benchmarks/design/README.md): ten fixed briefs and three comparison arms; no measured results yet.
+
+[Studio](skills/studio/) has three distinct roles: art direction, creative asset production and website motion.
+The [shared contract](skills/studio/website-art-director/references/studio-contract.md) carries approved direction,
+asset identity, review and open decisions between roles. Start with one role or install all three.
+
+[Design options](skills/design/design-options/), [information design](skills/design/information-design/) and
+[artifact preflight](skills/design/artifact-preflight/) are also original here. They connect owner decisions,
+evidence-led exhibits and checks on the actual exported artifact. The [test suite](tests/) and
+[evaluation runner](scripts/eval.mjs) check defined contracts and fixtures. [Provenance](CATALOG.md) distinguishes
+these contributions from credited adaptations and packaged sources.
+
+
+
+## From research to release
+
+[Content & Research Playbook](https://github.com/tatesocha/content-research-playbook) establishes the opportunity, claims and evidence.
+Design Skills turns that decision into a coherent, usable and verifiable experience.
+[Engineering Playbook](https://github.com/tatesocha/engineering-playbook) implements the experience, checks the result and governs release.
+Research then measures the outcome and revisits assumptions.
+
+The three repositories work independently. The shared principle is accountable delegation: keep the human's decision,
+source evidence, creative direction and actual shipped output connected without requiring every tool for every task.
+
 ## Install
+
+For a first UI review in Claude Code, install the design plugin and start a new session:
+
+```text
+/plugin install design --marketplace tatesocha/design-skills
+/design:unslop Review my landing page and improve its visual hierarchy.
+```
+
+For end-to-end website or campaign work, install the independently available Studio plugin instead:
+
+```text
+/plugin install studio --marketplace tatesocha/design-skills
+/studio:website-art-director Develop a coherent visual direction for my site.
+```
+
+Add specialists only when you need them.
+
+<details>
+<summary>All ten plugin installation commands</summary>
+
+<br>
 
 In Claude Code, install any plugin in one step:
 
@@ -33,6 +105,8 @@ In Claude Code, install any plugin in one step:
 /plugin install social-media --marketplace tatesocha/design-skills
 ```
 
+</details>
+
 On Claude Code before 2.1.275, run `/plugin marketplace add tatesocha/design-skills` once, then
 `/plugin install design@design-skills`. A plugin skill is called with its plugin in front, like
 `/design:unslop`. Get updates with `/plugin marketplace update design-skills`, or turn on auto-update for it
@@ -42,7 +116,7 @@ under `/plugin` > Marketplaces.
 | --- | --- | --- |
 | `design` | 10 | Make UI look designed and feel finished: unslop, polish, motion, award-level craft, colour critique, App Store screenshots, printed-looking posters and stamps, mockups, evidence-led information design, and final artifact preflight |
 | `drops` | 5 | One craft each, done deep: landing-page hero mockups, design tips, laws of UX, brand posters, a pre-launch app audit |
-| `editing` | 6 | His reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
+| `editing` | 6 | A talking-head reel pipeline: plan, script and edit talking-head videos, with explainer, 3D and pixel-art visuals timed to the words |
 | `qol` | 3 | Everyday helpers: explain anything clearly, learn a topic in minutes, find what's filling your Mac |
 | `studio` | 3 | Website art direction, creative asset production and cinematic website motion; versioned handoffs and independent review |
 | `apple-design` | 1 | Review iOS, macOS and cross-platform screens against Apple's HIG (run its pull script once, below) |
@@ -88,7 +162,7 @@ Pick one way to install: a skill installed two ways loads twice.
 
 ## Use
 
-Start a new session, then ask for it by name:
+For marketplace installs, use plugin-qualified names. For individually installed skills (see npx/manual above), use the unqualified names below. Start a new session:
 
 ```text
 /unslop this login page
@@ -101,7 +175,9 @@ Start a new session, then ask for it by name:
 
 Codex uses `$unslop` instead of the slash.
 
-## The skills
+## Skill catalog
+
+See [origin and attribution](CATALOG.md) for every core skill and vendor group. The full collection remains available.
 
 ### [Design](skills/design/): app, site and information design
 

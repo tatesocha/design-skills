@@ -15,3 +15,5 @@ not a publication decision. No paid calls or new provider access are implicit.
 
 The shared [studio contract](website-art-director/references/studio-contract.md) keeps the same handoff semantics
 even when each role is installed separately. See [original contribution notice](NOTICE.md).
+
+For a quick rough direction, use [Explore mode](../../WORKFLOW.md); for production and shipping, use the relevant handoff and exact checks. [Worked exercise](../../examples/studio-operator/README.md) and [controlled benchmark](../../benchmarks/design/README.md) distinguish source demonstrations from measurable quality.
