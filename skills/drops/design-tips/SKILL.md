@@ -1,6 +1,6 @@
 ---
 name: design-tips
-description: "20 practical design tips as one procedure for building or reviewing a screen: alignment, weight and line height, baselines, blue-tinted grays, text on color, one hue per color, dark-mode colors, layered shadows, padding, heading and stacked-text spacing, Delete away from Save, labels above fields, right-aligned table numbers, sentence case, button labels, empty states and landing-page CTAs. Each tip has its numbers, its reason and a check, and a review mode returns a findings table. Use when building, styling or reviewing any screen, form, table, dialog, empty state or landing page, or when a UI looks off or amateur. Triggers on: button text size, button height, line height, font weight, centered text, baseline, gray, grey, shadows, text on color, hue, dark mode colors, padding, spacing, stacked text, delete button, placeholder, form labels, table numbers, sentence case, title case, Submit button, empty state, CTA, landing page, make my UI look designed, review my screen."
+description: "Builds/styles/reviews screens, forms, tables, dialogs, empty states and landing-page CTAs: button text size/height, font weight, line height, centered text/baseline/alignment, gray/grey, shadows, color/hue/dark mode, text on color, padding/spacing/stacked text, Delete away from Save, placeholder/form labels, table numbers, sentence/title case, Submit/action copy. Returns findings for off or amateur designs; pairs with design-laws/polish."
 ---
 
 # Design tips

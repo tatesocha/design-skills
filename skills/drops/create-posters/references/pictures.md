@@ -1,5 +1,7 @@
 # Making the picture
 
+Contents: Photographs (image models); Prints and paintings; Pixels, halftones and dithers (art.js); Type as image; Collage; The tells: check every picture at 100%.
+
 The swipe file uses five media. Pick the one that fits the idea and the company, then make it look like the real
 thing: a photograph that a photographer could have taken, a print that came off a press, pixels that look printed.
 

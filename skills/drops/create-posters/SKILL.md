@@ -1,6 +1,6 @@
 ---
 name: create-posters
-description: "Make posters and social graphics with the art direction of Quartr's viral posters on X (Jensen Huang's jacket alone on a coat rack, cockroaches for Rollins, a tree of price tags for Dollar Tree): one witty picture idea that could only be this subject, from its own world (name, logo, founder, product, motto, material, heritage, news), made as a photograph, print, pixel field, type texture or collage in the brand's real colours, with a print finish and almost no type. By default the poster is the picture and the subject's logo; event details (an earnings call's date, time and quarter, a publisher line) go on only when the user asks for an event poster. It writes 20+ ideas and kills the weak ones, makes the picture with fal.ai models or code, renders it in Chrome and checks it beside the real posters at feed size. Use when someone wants a poster, key visual or social graphic in this style for a company, brand, product, launch or event (earnings calls included), or wants one critiqued."
+description: "Creates and critiques Quartr-inspired editorial posters, key visuals and social graphics for brands, companies, products, launches and events including earnings calls: one original subject-specific idea, brand colours, print finish, minimal type and feed-size review. Uses photo, print, pixel, type or collage; verifies event facts only when requested. Pairs with art direction and artifact preflight."
 ---
 
 # Create posters
