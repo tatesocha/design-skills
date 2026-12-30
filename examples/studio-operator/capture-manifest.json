@@ -1,0 +1,26 @@
+[
+  {
+    "file": "captures/before-1280.webp",
+    "sha256": "1e864530635e3b901decd43758d0c1713efc54cd173b6e8e314a8cdbceab6e72",
+    "source_png_sha256": "aa1b32196eaee469ac8a72b36f501b4576065096151ce8331876d8189742da52",
+    "lossless_pixel_match": true
+  },
+  {
+    "file": "captures/before-390.webp",
+    "sha256": "54083b80d626f996b1a52e25eb6211d42b7a6b7de9a6917e95df35d350e1ca00",
+    "source_png_sha256": "0b567721d9967429ea565540014922bc28c3708297ee726479cc47f000476b51",
+    "lossless_pixel_match": true
+  },
+  {
+    "file": "captures/after-1280.webp",
+    "sha256": "43d3e4c8bfcc099ac6ce117f1da34305a07ffca3ce29c9ff9bb66b229f2666a3",
+    "source_png_sha256": "646e92926b7b3914aba51fe3e0496ed140b80e4b57f4be8ab35f8a2b37835c4c",
+    "lossless_pixel_match": true
+  },
+  {
+    "file": "captures/after-390.webp",
+    "sha256": "3f16b0e02cbf83d1859e14f6ea93b6f35efa5ef9e94f320d89b058296e3dba74",
+    "source_png_sha256": "3f54e7d274200c4aa725b1306051e104c8d034692d8ec197b1e3ab5921b9ddcf",
+    "lossless_pixel_match": true
+  }
+]

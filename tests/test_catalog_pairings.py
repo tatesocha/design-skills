@@ -1,6 +1,7 @@
 """Preserve origin, full routes and benchmark status in the public entry point."""
 from pathlib import Path
 import json
+import hashlib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,7 @@ class PublicCatalog(unittest.TestCase):
 
     def test_no_gallery_or_benchmark_overclaim(self):
         examples=(ROOT/"EXAMPLES.md").read_text()
-        for needle in ("unknown", "not evidence", "No rendered acceptance"):
+        for needle in ("unknown", "not evidence", "no controlled model or human preference result"):
             self.assertIn(needle,examples)
         self.assertIn("not run",(ROOT/"benchmarks/design/README.md").read_text().splitlines()[0])
         brief=(ROOT/"examples/studio-operator/brief.md").read_text()
@@ -47,3 +48,28 @@ class PublicCatalog(unittest.TestCase):
             for fact in ("18","17","35 min","6/6","5/6","Estimate basis","No live dispatch"):
                 self.assertIn(fact,source)
             self.assertNotRegex(source,r'https?://')
+
+    def test_render_receipt_matches_delivered_source_and_captures(self):
+        root=ROOT/"examples/studio-operator"
+        rows=json.loads((root/"render-receipt.json").read_text())
+        self.assertEqual(len(rows),16)
+        self.assertEqual({(x["treatment"],x["width"],x["motion"]) for x in rows},
+            {(state,width,motion) for state in ("before","after") for width in (1280,768,390,320) for motion in ("no-preference","reduce")})
+        all_pngs={}
+        for row in rows:
+            self.assertEqual(len(row["checks"]),20)
+            self.assertTrue(all(v is True for v in row["checks"].values()))
+            self.assertEqual(row["source_sha256"],hashlib.sha256((root/f'{row["treatment"]}.html').read_bytes()).hexdigest())
+            self.assertEqual(row["errors"],[])
+            all_pngs.update(row["capture_sha256"])
+        self.assertEqual(len(all_pngs),32)
+        for name,digest in all_pngs.items():
+            if "no-preference" in name:
+                self.assertEqual(digest,all_pngs[name.replace("no-preference","reduce")])
+        manifest=json.loads((root/"capture-manifest.json").read_text())
+        self.assertEqual({r["file"] for r in manifest},{f"captures/{state}-{width}.webp" for state in ("before","after") for width in (1280,390)})
+        for capture in manifest:
+            self.assertTrue(capture["lossless_pixel_match"])
+            self.assertEqual(capture["sha256"],hashlib.sha256((root/capture["file"]).read_bytes()).hexdigest())
+            key=Path(capture["file"]).stem+"-no-preference-closed.png"
+            self.assertEqual(capture["source_png_sha256"],all_pngs[key])

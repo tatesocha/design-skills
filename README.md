@@ -43,7 +43,7 @@ cover additional formats, tasks, and situations. [Workflow modes](WORKFLOW.md) d
 
 ## Original work
 
-[Worked Studio exercise](examples/studio-operator/README.md): the same fictional planning decision in two source treatments (render verification pending). [Controlled design benchmark](benchmarks/design/README.md): ten fixed briefs and three comparison arms; no measured results yet.
+[Worked Studio exercise](examples/studio-operator/README.md): the same fictional planning decision in two source treatments with actual desktop/mobile rendering and interaction evidence. [Controlled design benchmark](benchmarks/design/README.md): ten fixed briefs and three comparison arms; no measured results yet.
 
 [Studio](skills/studio/) has three distinct roles: art direction, creative asset production and website motion.
 The [shared contract](skills/studio/website-art-director/references/studio-contract.md) carries approved direction,

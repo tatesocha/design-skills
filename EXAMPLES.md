@@ -17,4 +17,4 @@ For new reproducible examples, retain the brief, permitted references, original 
 
 ## Original source exercise
 
-[Field planning before and after](examples/studio-operator/README.md) contains both standalone source treatments and a frozen fictional brief. No rendered acceptance or controlled model result yet. [Benchmark protocol](benchmarks/design/README.md) is separate.
+[Field planning before and after](examples/studio-operator/README.md) contains both standalone source treatments and a frozen fictional brief. Actual responsive browser rendering and interaction evidence is retained; no controlled model or human preference result yet. [Benchmark protocol](benchmarks/design/README.md) is separate.
