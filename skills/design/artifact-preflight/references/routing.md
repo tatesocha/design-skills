@@ -29,6 +29,29 @@ For an observed visual hierarchy, alignment, image focal point or emphasis defec
 
 Do not require every skill on each job. For existing surface redesigns, the [redesign acceptance register](redesign-acceptance.md) is the shared baseline and tradeoff gate, regardless of which lead is chosen. Select the smallest applicable set and state what each contributes, preserving source assets and established brand. If skill unavailable, use its core review principle here and mark unobserved execution boundaries. Do not publish, connect accounts, install runtimes or pay for services merely because a skill or reference suggests it.
 
+## Frequently used combinations
+
+These additive combinations resolve real deliverable-specific gaps. They do not replace the full routes above or require all listed specialists for an exploratory task.
+
+| Deliverable | Lead and additions | Check |
+| --- | --- | --- |
+| Research cover, one-page executive overview and long-form publication | Information-design leads the evidence; website-art-director owns editorial direction; creative-production-studio owns distinct cover/physical plausibility; public-copy review and artifact-preflight verify actual language and every exported page. | Lead with a real business decision; named source-supported case or clearly illustrative scenario, distinct verified artwork, accurate visual evidence, readable useful full-width exhibits and exact PDF/HTML parity. No invented results, generic dashboard cards or technical jargon masquerading as decision guidance. |
+| Thumb-friendly native design choices | Design-options + design-laws; Apple HIG for native platform; UX animation for actual motion, polish for real implementation, private owner-review-board for a selected comparison. | Show current alongside alternatives; real permitted avatars, one-letter name initials only where appropriate, drawer rather than unnecessary page when suitable, normal/reduced motion and actual selectable choices. Retain unselected options without replacing approved paths. |
+| Product workflow visualization on a marketing page | Website-art-director + information-design + creative-production-studio, with taste-skill and unslop where needed, motion for meaningful interactions, artifact-preflight. | Actual supported integrations/approved marks, sample vs observed status, source/decision/outcome continuity, readable responsive content. Do not invent working connectors or data. |
+| Public copy or outreach | Format-owning copywriting/editorial lead + no-AI-slop review, Studio editorial gate for changed site copy, relevant marketing distinctiveness and SPICED companions where triggered. | Meaning survives read-aloud, no generic slogans or unexplained jargon, retain accurate qualifications and approved voice. Outreach variants may be drafted for A/B testing; no automatic contact or publication. |
+| Motion or component selection (not a new design by itself) | UX animation or Studio motion with [component adoption](../../ux-animation/references/component-adoption.md), polish and applicable accessibility checks. | Use what the product already supports; test actual behavior, input modes and fallback. New package needs a specific benefit, license and measured comparison. |
+
+### Optional external companions
+
+These are references rather than vendored plugins, so they do not change the installation count or imply permission to install or spend. Use an existing authorized installation where available; otherwise apply the corresponding local review principle and record any unexecuted boundary.
+
+- [Peter Yang's no-ai-slop](https://github.com/petergyang/no-ai-slop): public site/article/report copy and outreach voice; pair with the task's copywriting lead, not the visual-only unslop skill. Preserve factual qualifiers.
+- [Emil Kowalski's design engineering skills](https://github.com/emilkowalski/skills): pair with ux-animation for gestures, native motion and timing; Studio motion for intentional site scenes; polish for observed layout shift. Use the relevant current skill rather than blindly loading every reference.
+- [Content & Research Playbook](https://github.com/tatesocha/content-research-playbook): pair research-evidence with information-design for claims, quantitative exhibits, rights and editorial depth; publication workflow with artifact-preflight for exact export checks. Keep source/evidence and visual proof distinct.
+- [Engineering Playbook](https://github.com/tatesocha/engineering-playbook): pair property/regression proof and release receipts with native visual checks on implementation; design approval alone never proves a production fix.
+
+For actual use not covered by a recipe, record the task, lead, distinct specialist contribution and observed artifact in the authorized private handoff; then add a generalized, non-private route here and update the core registry for applicable installed skills. No duplicate skill or vendor change is needed.
+
 ## Exact coverage and precedence
 
 The [routing registry](routing-registry.json) names all 27 core skills individually (lead, supplemental pairs and negative scope) and all 163 installed vendor skills exactly once in scoped plugin groups. This is a routing census, not evidence the 190 skills have each been executed. Use actual skill descriptions and the named task to pick a lead within a vendor group; choose complementary specialists only when they address an observed gap. The registry test holds additions/removals without routing updates. Uninstalled awesome-design reference material is not a skill.

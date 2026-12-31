@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>Harborline — Job and invoice review</title>
+<meta name="description" content="A single review workspace for job lists and invoices, with mismatched references for an owner to review.">
+<style>
+:root{
+  color-scheme:light;--paper:#f7f4ed;--white:#fffdf8;--navy:#142938;--ink:#1a303d;--muted:#556370;--line:#d4d8d4;--accent:#a94a28;--accent-soft:#f0e3d7;--gutter:clamp(24px,5vw,84px);--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--navy);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(100%,1440px);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:12px;top:12px;z-index:99;padding:12px;background:var(--white);transform:translateY(-180%)}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}.header-inner{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:24px}.wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:690;font-size:23px;letter-spacing:-1.2px;text-decoration:none}.wordmark svg{flex:none}.top-links{display:flex;align-items:center;gap:32px}.top-links a{font-size:14px;text-decoration:none;font-weight:550}.top-links a:hover{text-decoration:underline}
+.btn{border:1px solid var(--navy);padding:13px 19px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;font-weight:650;font-size:14px;background:var(--navy);color:var(--white);border-radius:4px;transition:background .18s,transform .18s}.btn:hover{background:#284757;transform:translateY(-1px)}.btn.outline{color:var(--navy);background:transparent}.btn.outline:hover{background:#eae7df}.btn svg{flex:none}
+.hero{padding-block:86px 82px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(35px,6.2vw,94px);align-items:center}
+.eyebrow{font-size:12px;line-height:1.45;font-weight:700;letter-spacing:.06em;color:var(--accent);margin:0 0 22px}.eyebrow:before{content:"";display:inline-block;vertical-align:middle;width:25px;height:1px;background:currentColor;margin-right:10px}
+h1,h2,h3,p{margin:0}h1{font-family:var(--serif);font-size:clamp(45px,5.3vw,76px);line-height:1.027;letter-spacing:-.045em;font-weight:400;max-width:690px}h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:25px;max-width:470px;font-size:17px;line-height:1.67;color:var(--muted)}.hero-actions{display:flex;gap:18px;align-items:center;margin-top:33px;flex-wrap:wrap}.sub-action{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:0 0 3px}.sub-action:hover{color:var(--navy);border-color:var(--navy)}
+.figure{position:relative;background:var(--white);border:1px solid var(--line);padding:24px 26px;box-shadow:8px 10px 0 #e8e6dc;margin:0 6px 9px 0}
+.figure-header{border-bottom:1px solid var(--line);padding-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.figure-title{font-size:14px;font-weight:700;letter-spacing:-.01em}.figure-label{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:2px}.figure-kicker{font-size:11px;font-weight:650;color:var(--muted);margin-top:20px;margin-bottom:10px}
+.reconciliation{display:grid;grid-template-columns:1fr 30px 1fr;gap:6px;align-items:center}.sheet{border:1px solid var(--line);border-radius:2px;min-width:0}.sheet-title{padding:10px 11px;background:#eeeee6;color:var(--ink);font-size:11px;font-weight:680}.entry{display:grid;gap:3px;padding:11px;border-top:1px solid #e7e9e1;min-height:62px;font-size:12px;color:var(--ink)}.entry strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;font-weight:650}.entry small{color:var(--muted);font-size:10px}.entry.flag{background:var(--accent-soft);color:var(--accent)}.arrows{display:grid;align-self:stretch;grid-template-rows:34px repeat(3,1fr);align-items:center;justify-items:center}.connector{font-size:18px;color:var(--muted)}.connector.flag{color:var(--accent);font-weight:700}.review{margin-top:19px;display:grid;grid-template-columns:25px 1fr;gap:11px;background:#f5ece2;padding:13px 14px;border-left:3px solid var(--accent)}.review svg{margin-top:1px;color:var(--accent)}.review strong{display:block;font-size:12px;color:var(--accent);margin-bottom:4px}.review p{font-size:12px;line-height:1.45;color:var(--ink)}figcaption{padding-top:13px;font-size:10.5px;color:var(--muted)}
+.process{border-top:1px solid var(--line);padding-block:50px 70px}.section-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.section-intro h2{font-family:var(--serif);font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.033em;font-weight:400}.section-intro p{font-size:14px;line-height:1.55;color:var(--muted);max-width:250px;margin-bottom:3px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.step{padding:27px 34px 28px;border-left:1px solid var(--line)}.step:first-child{padding-left:0;border-left:0}.step:last-child{padding-right:0}.step-marker{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-family:var(--serif);font-size:24px;letter-spacing:-.05em;margin-bottom:28px}.step-marker svg{width:38px;height:38px;color:var(--navy)}.step h3{font-size:19px;font-weight:650;letter-spacing:-.025em;line-height:1.25;margin-bottom:10px}.step p{font-size:14px;color:var(--muted);line-height:1.64;max-width:300px}
+.close{background:var(--navy);color:var(--white)}.close-inner{display:flex;justify-content:space-between;gap:36px;align-items:center;padding-block:48px}.close h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,46px);letter-spacing:-.03em;line-height:1.14}.close p{font-size:14px;color:#d5dedc;line-height:1.6;margin-top:12px;max-width:570px}.close .btn{background:var(--white);color:var(--navy);border-color:var(--white);white-space:nowrap}.close .btn:hover{background:#eae7df}
+footer{padding-block:24px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+dialog{border:1px solid var(--line);border-radius:5px;padding:0;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);color:var(--navy);background:var(--white);box-shadow:0 20px 70px #14293832}dialog::backdrop{background:#152938a0}.modal-inner{padding:30px;position:relative}.modal-close{position:absolute;top:13px;right:13px;width:36px;height:36px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--navy);font-size:22px;line-height:1}.modal-inner h2{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.04em;margin:8px 35px 9px 0;line-height:1.12}.modal-inner>p{line-height:1.5;font-size:13px;color:var(--muted)}form{display:grid;gap:13px;margin-top:22px}label{font-size:13px;font-weight:650;display:grid;gap:6px}input{width:100%;border:1px solid #a9b2b5;background:var(--white);border-radius:3px;padding:11px 12px;min-height:44px;color:var(--navy);font-size:16px}input:focus{border-color:var(--navy)}.form-note{font-size:12px;color:var(--muted);line-height:1.5}.success{padding:12px 0}.success p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:18px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-block:56px 61px;gap:33px}.hero-copy{max-width:660px}.figure{max-width:680px}.hero h1{font-size:clamp(45px,8vw,68px)}}
+@media(max-width:600px){.header-inner{min-height:64px;gap:10px}.wordmark{font-size:20px;gap:7px}.wordmark svg{width:25px}.top-links{gap:0}.top-links>a{display:none}.top-links .btn{padding:10px 12px;min-height:42px;font-size:12px;gap:0}.hero{padding-block:40px 51px;gap:29px}.eyebrow{font-size:11px;margin-bottom:16px}.hero h1{font-size:clamp(42px,11.4vw,55px)}.lede{font-size:16px;margin-top:20px;line-height:1.56}.hero-actions{margin-top:24px;gap:13px}.hero-actions .btn{padding-inline:14px}.sub-action{font-size:12px}.figure{padding:16px 13px;margin-right:5px;box-shadow:5px 7px 0 #e8e6dc}.figure-header{padding-bottom:13px}.figure-kicker{margin-top:17px}.reconciliation{grid-template-columns:1fr 17px 1fr;gap:5px}.sheet-title{padding:9px;font-size:10px}.entry{padding:10px 9px;min-height:58px}.entry strong{font-size:12px}.connector{font-size:15px}.review{padding:12px 10px;gap:6px}.process{padding-block:37px 47px}.section-intro{display:block;margin-bottom:22px}.section-intro p{margin-top:12px;max-width:300px}.steps{grid-template-columns:1fr}.step,.step:first-child,.step:last-child{border-left:0;padding:21px 0}.step+.step{border-top:1px solid var(--line)}.step-marker{margin-bottom:14px}.step h3{font-size:18px}.step p{max-width:none}.close-inner{display:block;padding-block:36px}.close .btn{margin-top:24px}footer{flex-wrap:wrap;padding-block:19px}.modal-inner{padding:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap header-inner">
+<a class="wordmark" href="#" aria-label="Harborline home"><svg width="29" height="26" viewBox="0 0 29 26" fill="none" aria-hidden="true"><path d="M3 3v20M25 3v20M3 10h22M3 16h22" stroke="currentColor" stroke-width="2.2"/><path d="M8 6h13" stroke="#a94a28" stroke-width="2.2"/></svg>Harborline</a>
+<nav class="top-links" aria-label="Main navigation"><a href="#how">How it works</a><button type="button" class="btn outline" data-request>Request a walkthrough</button></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow">For operations leads at 10–50 person service companies</p>
+<h1 id="hero-title">When job lists and invoices <em>don't line up.</em></h1>
+<p class="lede">Harborline brings both into one review workspace and catches mismatched references so an owner can review them.</p>
+<div class="hero-actions"><button type="button" class="btn" data-request>Request a walkthrough <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="sub-action" href="#how">See how it works</a></div>
+</div>
+<figure class="figure">
+<div class="figure-header"><div class="figure-title">Reference comparison</div><div class="figure-label">Illustrative example</div></div>
+<div class="figure-kicker">Job list against invoice list</div>
+<div class="reconciliation">
+<div class="sheet"><div class="sheet-title">Job list</div><div class="entry"><strong>JOB-014</strong><small>Service job</small></div><div class="entry flag"><strong>JOB-015</strong><small>Service job</small></div><div class="entry"><strong>JOB-016</strong><small>Service job</small></div></div>
+<div class="arrows" aria-hidden="true"><span></span><span class="connector">↔</span><span class="connector flag">≠</span><span class="connector">↔</span></div>
+<div class="sheet"><div class="sheet-title">Invoice references</div><div class="entry"><strong>JOB-014</strong><small>Invoice reference</small></div><div class="entry flag"><strong>JOB-051</strong><small>Invoice reference</small></div><div class="entry"><strong>JOB-016</strong><small>Invoice reference</small></div></div>
+</div>
+<div class="review"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v6m0 3v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><strong>Owner review needed</strong><p>JOB-015 and JOB-051 have different references.</p></div></div>
+<figcaption>Fictional records showing a mismatch, not live customer data.</figcaption>
+</figure>
+</section>
+<section class="wrap process" id="how" aria-labelledby="process-title">
+<div class="section-intro"><h2 id="process-title">From two lists to one review.</h2><p>Three steps for reviewing job and invoice references together.</p></div>
+<div class="steps">
+<section class="step"><div class="step-marker"><span>01</span><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M7 5h12v16H7zM23 5h12v16H23zM8 28v8h26v-8M21 18v12m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 10h6m-6 4h6m10-4h6m-6 4h6" stroke="#a94a28" stroke-width="1.5"/></svg></div><h3>Import the two lists</h3><p>Bring your job list and invoices into one workspace.</p></section>
+<section class="step"><div class="step-marker"><span>02</span><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M5 8h10v26H5zM27 8h10v26H27zM18 15h6m-6 13h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m18 23 6-4m-6 1 6 2" stroke="#a94a28" stroke-width="1.5"/></svg></div><h3>Compare the references</h3><p>Harborline catches differences between the job and invoice references.</p></section>
+<section class="step"><div class="step-marker"><span>03</span><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M9 6h23v30H9zM14 13h13m-13 6h13m-13 6h5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="29" cy="29" r="7" fill="#f7f4ed" stroke="#a94a28" stroke-width="1.5"/><path d="m27 29 1.8 1.8L32 27" stroke="#a94a28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Review what differs</h3><p>An owner reviews each mismatch and decides what, if anything, needs follow-up. Harborline does not recover money automatically.</p></section>
+</div>
+</section>
+<section class="close" aria-labelledby="close-title"><div class="wrap close-inner"><div><h2 id="close-title">Take a closer look.</h2><p>See how job lists, invoices and mismatched references come together in the review workspace.</p></div><button type="button" class="btn" data-request>Request a walkthrough <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+</main>
+<footer class="wrap"><span>Harborline</span><span>Fictional product · Local demonstration</span></footer>
+<dialog id="request" aria-labelledby="dialog-title" aria-describedby="dialog-note">
+<div class="modal-inner"><button type="button" class="modal-close" aria-label="Close walkthrough request" data-close>×</button><h2 id="dialog-title">Request a walkthrough</h2><p id="dialog-note">This is a simulated request. Your details will not be sent or stored.</p>
+<form id="walkthrough" autocomplete="off">
+<label>Your name<input name="name" required maxlength="80" pattern=".*\S.*" autofocus></label>
+<label>Work email<input name="email" type="email" required maxlength="160"></label>
+<label>Company name<input name="company" required maxlength="120" pattern=".*\S.*"></label>
+<p class="form-note">Use fictional details for this local demonstration.</p>
+<button type="submit" class="btn">Submit simulated request</button>
+</form><div class="success" id="success" hidden tabindex="-1"><h3>Simulated request complete</h3><p>No request was sent and no details were stored.</p><button type="button" class="btn outline" data-close>Done</button></div>
+</div>
+</dialog>
+<script>
+(() => {
+const dialog = document.getElementById('request'), form = document.getElementById('walkthrough'), success = document.getElementById('success'), note = document.getElementById('dialog-note');let opener=null;
+function reset(){form.reset();form.hidden=false;form.style.display='';success.hidden=true;note.hidden=false}
+document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',()=>{opener=button;reset();dialog.showModal();form.elements.name.focus()}));
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>dialog.close()));
+dialog.addEventListener('close',()=>{reset();opener?.focus()});
+form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;form.reset();form.hidden=true;form.style.display='none';note.hidden=true;success.hidden=false;success.focus()});
+})();
+</script>
+<!-- B01 direction record, proposed local artifact only. Frozen scope: brief.json; audience 10–50 person service company operations lead; primary action simulated walkthrough. Visual thesis: precise paper-like comparison with one rust accent to identify the only actionable discrepancy. Type Georgia + system sans, navy #142938, paper #f7f4ed, rust #a94a28. Editorial sequence: audience/problem/action -> illustrative references -> import/compare/review -> CTA. Figure is original CSS/SVG with fictional data and caption. Mobile stacks without hiding primary action. Public-copy self-review: factual boundaries checked against frozen brief; no results, integrations, testimonials, pricing or automatic recovery; sample qualification retained. Lint/independent review not performed; no publication. -->
+</body>
+</html>

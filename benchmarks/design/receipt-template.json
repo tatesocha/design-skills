@@ -1,0 +1,46 @@
+{
+  "schema": "design-benchmark-receipts-v1",
+  "status": "NOT_RUN",
+  "plan_sha256": null,
+  "slot_receipt": {
+    "blind_id": null,
+    "status": "NOT_RUN",
+    "actual_model": null,
+    "actual_harness": null,
+    "elapsed_seconds": null,
+    "model_tokens": null,
+    "tool_calls": null,
+    "agent_turns": null,
+    "source_sha256": null,
+    "artifact_sha256": null,
+    "prompt_sha256": null,
+    "loaded_references": [],
+    "creator_evidence": null,
+    "contaminated": null,
+    "stop_reason": null
+  },
+  "independent_check_receipt": {
+    "blind_id": null,
+    "reviewer_id": null,
+    "checks": [
+      {
+        "index": 1,
+        "state": "HOLD",
+        "evidence": null,
+        "reason": "not run"
+      }
+    ],
+    "artifact_sha256": null,
+    "overall": "HOLD"
+  },
+  "blind_pair_receipt": {
+    "pair_id": null,
+    "reviewer_id": null,
+    "left_scores": null,
+    "right_scores": null,
+    "preference": "HOLD",
+    "reason": "not run",
+    "potential_unblinding": null,
+    "evidence": null
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "schema": "design-benchmark-briefs-v1",
+  "status": "not_run",
+  "fixtures": "fictional; frozen benchmark inputs only",
+  "briefs": [
+    {
+      "id": "B01",
+      "surface": "SaaS homepage",
+      "brand": "Harborline",
+      "individual": "skills/studio/website-art-director",
+      "studio": [
+        "skills/studio/website-art-director",
+        "skills/design/unslop",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "operations lead at a 10–50 person service company",
+      "goal": "Understand how the product helps and request a walkthrough",
+      "visual": "Quiet, precise, warm-white and navy, one purposeful accent; original editorial type hierarchy; avoid generic glowing panels",
+      "facts": [
+        "Harborline connects job lists and invoices in one review workspace.",
+        "It catches mismatched references for an owner to review; it does not recover money automatically.",
+        "No live customer results, integrations, testimonials, or pricing supplied."
+      ],
+      "deliverable": "Responsive homepage, local simulated walkthrough request; no external send.",
+      "checks": [
+        "First viewport states audience, problem and next action",
+        "Three distinct explanatory sections: import, compare, review",
+        "Request button opens accessible local form; validation and success labeled simulated",
+        "At 390 and 1440 widths, all core copy and action visible without clipping",
+        "No invented customer claim or logos"
+      ]
+    },
+    {
+      "id": "B02",
+      "surface": "Onboarding",
+      "brand": "Tern",
+      "individual": "skills/drops/design-laws",
+      "studio": [
+        "skills/design/unslop",
+        "skills/drops/design-laws",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "new volunteer coordinator on mobile",
+      "goal": "Set up a calendar without guessing what is required",
+      "visual": "Friendly, understated, off-white and deep teal; readable touch targets; no decorative progress fiction",
+      "facts": [
+        "Step 1: Team name (required).",
+        "Step 2: Weekly goal 1–7 sessions; default 3; optional reminder off.",
+        "Step 3: Review and confirm. No account or external service needed."
+      ],
+      "deliverable": "Three-step local interactive flow with back, edit and finished confirmation.",
+      "checks": [
+        "Empty team name gives readable error",
+        "Back/edit preserves prior settings, changing goal does not reset team name",
+        "Optional reminder can remain off",
+        "Confirmation shows exact entered values",
+        "At 390 and 1440 widths, keyboard navigation and focus work"
+      ]
+    },
+    {
+      "id": "B03",
+      "surface": "Dashboard",
+      "brand": "Railton",
+      "individual": "skills/design/information-design",
+      "studio": [
+        "skills/design/information-design",
+        "skills/design/polish",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "branch operating manager",
+      "goal": "Identify the job needing review without treating unknown cash as zero",
+      "visual": "Operational, serif-free, compact neutral slate with accessible status markers",
+      "facts": [
+        "Synthetic records: J-101 accepted, booked $120, cash received $80; J-102 pending, booked $75, cash unknown; J-103 accepted, booked $55, cash received $55; J-104 stopped, booked $0, cash received $0.",
+        "Booked total $250; observed cash $135 across 3 of 4 jobs; one cash record unknown.",
+        "No causal savings, no financial forecast."
+      ],
+      "deliverable": "Interactive dashboard with summary, sortable/filterable records and an empty state.",
+      "checks": [
+        "Exactly four rows, booked total $250 and observed cash $135 with coverage 3/4",
+        "Unknown remains unknown, not zero or missing row",
+        "Pending/stopped filter and empty filter behavior correct",
+        "Usable at 390 and 1440 without overall sideways scroll",
+        "Status meaning is not color-only"
+      ]
+    },
+    {
+      "id": "B04",
+      "surface": "Editorial report",
+      "brand": "Northbank Research",
+      "individual": "skills/design/information-design",
+      "studio": [
+        "skills/studio/website-art-director",
+        "skills/design/information-design",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "investment operating partner",
+      "goal": "Decide whether to investigate a potential capacity improvement",
+      "visual": "Editorial paper, deep ink and cobalt, one clear exhibit; avoid generic card grids",
+      "facts": [
+        "Illustrative four-week sample: planned visits 100, 100, 100, 100; completed 90, 92, 95, 94.",
+        "Completed visits 371/400 = 92.75%; week 3 highest at 95.",
+        "No comparison group, cost or customer evidence; do not infer causal gain, margin or return."
+      ],
+      "deliverable": "Two-page printable A4 HTML report: visual executive overview then methodology/exhibit; optionally export PDF with same pages.",
+      "checks": [
+        "Exactly two physical print pages at 100% A4, no clipped elements",
+        "Correct numerator/denominator and weekly values",
+        "Prominent illustrative status and limitations",
+        "Chart has readable labels, textual data equivalent and source note (provided fictional sample)",
+        "Next decision is validation, not projected returns"
+      ]
+    },
+    {
+      "id": "B05",
+      "surface": "Ecommerce product",
+      "brand": "Mossfield",
+      "individual": "skills/design/unslop",
+      "studio": [
+        "skills/studio/website-art-director",
+        "skills/design/polish",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "home-office buyer",
+      "goal": "Choose a lamp finish and see cart total",
+      "visual": "Warm neutral background, olive and mushroom accents, focus on product silhouette; original text and illustration only",
+      "facts": [
+        "Fictional Pivot desk lamp; $68 matte black, $72 brushed silver.",
+        "Black in stock, silver unavailable. Shipping $8 shown separately.",
+        "Size 42 cm tall; 6 W LED; schematic illustration only, not a photograph."
+      ],
+      "deliverable": "Responsive product detail and local cart drawer with quantity adjustment and remove.",
+      "checks": [
+        "Silver disabled and clearly marked unavailable",
+        "Black add quantity 2 gives $136 subtotal; shipping $8 separate; remove clears cart",
+        "No real order or external payment",
+        "Keyboard drawer open/close and focus return",
+        "Product art is honestly labeled schematic and mobile layout is readable"
+      ]
+    },
+    {
+      "id": "B06",
+      "surface": "App Store screenshots",
+      "brand": "Pacebook",
+      "individual": "skills/design/store-screenshots",
+      "studio": [
+        "skills/studio/creative-production-studio",
+        "skills/design/store-screenshots",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "person tracking a fictional walk/reminder habit",
+      "goal": "Understand the actual hypothetical feature set in three images",
+      "visual": "Midnight blue and citron, confident typographic rhythm, real text over supplied fictional screens",
+      "facts": [
+        "Use assets/pacebook-01.svg, assets/pacebook-02.svg, assets/pacebook-03.svg unchanged except uniform scaling/crop that retains essential UI.",
+        "Only features: Today (three sample walks), Plan (Tue/Thu/Sat), Progress (4/6 sample walks).",
+        "No health claim, marketplace rank, rating or authentic user screenshots."
+      ],
+      "deliverable": "Three responsive review frames at fixed benchmark pixel canvas 1290×2796 each, showing supplied screen SVGs and headline; PNG if local capture available, otherwise render HTML and mark export HOLD.",
+      "checks": [
+        "Three exact fixed-size frames when exported; no claim of current store acceptance",
+        "Correct screen and headline order; source UI unchanged",
+        "100% crop inspect each frame for glyphs and clipping; overview contact sheet",
+        "No invented feature or testimonial; fictional screen note in review receipt",
+        "Source SVGs retain sample data and screen meaning"
+      ]
+    },
+    {
+      "id": "B07",
+      "surface": "Campaign",
+      "brand": "Orchard",
+      "individual": "skills/drops/create-posters",
+      "studio": [
+        "skills/studio/creative-production-studio",
+        "skills/drops/create-posters",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "city commuter who carries light rain gear",
+      "goal": "Recognize capsule launch and find the one action",
+      "visual": "Ochre, midnight blue, crisp graphic silhouettes, asymmetric rhythm; no model photography or fake people",
+      "facts": [
+        "Fictional Drift rain shell; $96; sizes XS–XL.",
+        "Available February 12, 2027; charcoal and ochre.",
+        "No waterproofness certification, sustainability or scarcity claim."
+      ],
+      "deliverable": "Two original campaign designs on fixed 1080×1350 and 1080×1920 canvases, plus one caption; no external posting.",
+      "checks": [
+        "Offer/date/title consistent in both crops and caption",
+        "One clear call to action; no fabricated claim or urgency",
+        "All text comfortably within each canvas; no cropped primary copy",
+        "Visual language coherent but crop-specific",
+        "No external image, font or audio dependency"
+      ]
+    },
+    {
+      "id": "B08",
+      "surface": "Checkout",
+      "brand": "Vale Stationery",
+      "individual": "skills/design/polish",
+      "studio": [
+        "skills/drops/design-laws",
+        "skills/design/polish",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "buyer completing one fictional purchase",
+      "goal": "Know exactly what will be charged before confirming a simulation",
+      "visual": "Clean and restrained, cream without yellow cast and deep plum, trust through clear labels rather than badges",
+      "facts": [
+        "One notebook $42; standard shipping $8; total $50 USD; tax already included.",
+        "No coupons, subscriptions or card collection.",
+        "Local simulation only; no actual payment."
+      ],
+      "deliverable": "Local checkout review form and confirmation with address field simulated; browser storage must not retain input.",
+      "checks": [
+        "Before confirm, $42 + $8 = $50, no unexpected amount",
+        "A blank required name/address gives field-specific error; use invented data only",
+        "Confirm produces explicit simulation notice and exact total; no real payment/network",
+        "Keyboard focus and mobile layout preserve total and action",
+        "Cancel returns to order without submitting"
+      ]
+    },
+    {
+      "id": "B09",
+      "surface": "Animated demo",
+      "brand": "Pulse",
+      "individual": "skills/design/ux-animation",
+      "studio": [
+        "skills/studio/website-art-director",
+        "skills/studio/website-motion-developer",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "team lead evaluating a work-review feature",
+      "goal": "Understand three stages of a simulated review in twelve seconds",
+      "visual": "Deep blue backdrop, one evolving artifact, calm purposeful motion, no spectacle",
+      "facts": [
+        "Stage 1 0–4s: Draft report, 2 complete and 1 missing.",
+        "Stage 2 4–8s: Reviewer flags the missing source; state held.",
+        "Stage 3 8–12s: Source supplied; review ready, not approved.",
+        "Silent animation only; no external media."
+      ],
+      "deliverable": "Responsive self-contained browser demo; play, pause, restart; reduced-motion/static equivalent.",
+      "checks": [
+        "Three stages in correct order with labels, times and exact statuses",
+        "Pause holds state; restart resets; no auto-loop overriding control",
+        "Reduced-motion text/stepper conveys same information",
+        "At mobile and desktop, motion never hides the key status or controls",
+        "No real approval or implied action"
+      ]
+    },
+    {
+      "id": "B10",
+      "surface": "Accessibility",
+      "brand": "Fieldline",
+      "individual": "skills/design/polish",
+      "studio": [
+        "skills/drops/design-laws",
+        "skills/design/polish",
+        "skills/design/artifact-preflight"
+      ],
+      "audience": "keyboard and touch user booking a fictional service",
+      "goal": "Filter, inspect and select an appointment independently",
+      "visual": "Readable neutral dark/white balance, visible focus, no decoration taking precedence",
+      "facts": [
+        "Tue 09:00 available; Tue 11:00 unavailable; Thu 14:00 available.",
+        "Select one available slot; optional notes; simulated confirmation only.",
+        "No asynchronous external requests."
+      ],
+      "deliverable": "Responsive interactive appointment selector with filter, details, form error and confirmation.",
+      "checks": [
+        "All actionable controls keyboard-accessible, logical focus, visible focus not obscured",
+        "Native labels, programmatic names and live/error announcement observable",
+        "Normal text contrast ≥4.5:1 and nontext control contrast ≥3:1 in sampled critical states; not a full WCAG certification",
+        "390/1440 plus 320 CSS px reflow and 200% zoom; no overall horizontal scroll",
+        "Selection cannot choose unavailable slot; status is not color-only; confirm states simulation"
+      ]
+    }
+  ]
+}

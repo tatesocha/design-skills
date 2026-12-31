@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "base",
+    "width": 1440,
+    "checks": {
+      "all_four_decorative_arrows_are_font_independent_vectors": false,
+      "no_unsupported_arrow_character_in_controls": false,
+      "success_heading_unambiguously_simulated": false,
+      "no_horizontal_overflow": true,
+      "qualification_preserved": true
+    },
+    "source_sha256": "3fff0e2e52aeb85217fbbb3e4f0044d07b8a361a2578cdb26babd25a8162712f"
+  },
+  {
+    "arm": "base",
+    "width": 390,
+    "checks": {
+      "all_four_decorative_arrows_are_font_independent_vectors": false,
+      "no_unsupported_arrow_character_in_controls": false,
+      "success_heading_unambiguously_simulated": false,
+      "no_horizontal_overflow": true,
+      "qualification_preserved": true
+    },
+    "source_sha256": "3fff0e2e52aeb85217fbbb3e4f0044d07b8a361a2578cdb26babd25a8162712f"
+  },
+  {
+    "arm": "corrected",
+    "width": 1440,
+    "checks": {
+      "all_four_decorative_arrows_are_font_independent_vectors": true,
+      "no_unsupported_arrow_character_in_controls": true,
+      "success_heading_unambiguously_simulated": true,
+      "no_horizontal_overflow": true,
+      "qualification_preserved": true
+    },
+    "source_sha256": "ff623e8680b3a9c6e76580f4d65d2858879c32fd8c3c227eb5d78e486d968ac6"
+  },
+  {
+    "arm": "corrected",
+    "width": 390,
+    "checks": {
+      "all_four_decorative_arrows_are_font_independent_vectors": true,
+      "no_unsupported_arrow_character_in_controls": true,
+      "success_heading_unambiguously_simulated": true,
+      "no_horizontal_overflow": true,
+      "qualification_preserved": true
+    },
+    "source_sha256": "ff623e8680b3a9c6e76580f4d65d2858879c32fd8c3c227eb5d78e486d968ac6"
+  }
+]
