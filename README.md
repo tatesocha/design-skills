@@ -64,8 +64,14 @@ Design Skills turns that decision into a coherent, usable and verifiable experie
 [Engineering Playbook](https://github.com/tatesocha/engineering-playbook) implements the experience, checks the result and governs release.
 Research then measures the outcome and revisits assumptions.
 
-The three repositories work independently. The shared principle is accountable delegation: keep the human's decision,
+Each playbook works independently. The shared principle is accountable delegation: keep the human's decision,
 source evidence, creative direction and actual shipped output connected without requiring every tool for every task.
+
+[Product Management Playbook](https://github.com/tatesocha/product-management-playbook) owns the decision,
+outcome contract and reconsideration. Recurring verified design and review friction can propose a skill improvement
+through the shared [evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md); use the same
+approved baseline, current candidate, untouched checks and independent reviewer. Preserve craft, accessibility,
+motion and release requirements rather than optimizing them away. The design preflight retains its own authority.
 
 ## Install
 
