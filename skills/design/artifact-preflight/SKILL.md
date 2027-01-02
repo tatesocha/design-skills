@@ -43,6 +43,14 @@ No visual checker or automatic accessibility scan can stand in for manual review
 
 Have a fresh reviewer inspect the pinned deliverable against the plan (not merely the author’s source or claims), verify critical paths, and capture the exact outputs and observations. Each check records actual tool/runtime/viewport/device, evidence location, which coverage units were reviewed, explicit outcome and unresolved boundary. Re-run changed checks and retained regressions after fixes. A failed or missing required check remains HOLD, and optional unverified checks stay visible.
 
+When a verified design failure or repeated review friction warrants a reusable improvement, follow the engineering
+playbook's [evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md) from the existing
+preflight receipt. Record the precise failure, compare the exact current before/after renders and interactions with the
+approved baseline, and test a proposed skill change on untouched representative artifacts. Include applicable visual
+quality, responsive layout, keyboard/accessibility, normal and reduced motion, retained behavior and actual delivery
+checks; a faster or prettier result does not waive any of them. An independent reviewer may promote the tested skill
+revision as a learning, not authorize release. Keep private captures and owner feedback in the existing private record.
+
 Use the included standard-library structural checker only if helpful:
 `python3 scripts/check_preflight.py plan.json receipt.json --expected-plan-sha256 <pinned-sha> --artifact-root /path/to/exports`
 It verifies byte digests when an authorized local artifact root is supplied, plan coverage and required check reports. It does **not** render, test assistive tech, measure motion, judge visual quality, validate sources, or authorize publication. A structural pass is not release permission.
